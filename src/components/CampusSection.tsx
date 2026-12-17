@@ -1,18 +1,16 @@
 import React, { useState } from 'react';
 import { SiteContent } from '../i18n/content';
 import { useRevealOnce } from '../hooks/useRevealOnce';
+import {
+  BENIN_DEPARTMENT_PATHS,
+  BENIN_LAGOON_PATHS,
+  BENIN_OUTLINE_PATH,
+} from '../utils/beninMapPaths';
 
 interface CampusSectionProps {
   content: SiteContent['campus'];
   reducedMotion: boolean;
 }
-
-/**
- * Simplified Benin border polygon derived from Benin geographic outline
- * (Malanville/Niger NE, Pendjari/Atakora NW, Mono/Ouémé coastal south).
- */
-const BENIN_OUTLINE_PATH =
-  'M 148 164 L 190 124 L 244 82 L 296 36 L 348 54 L 336 106 L 308 134 L 294 188 L 304 236 L 280 286 L 274 344 L 282 406 L 288 468 L 248 476 L 204 478 L 154 480 L 148 446 L 160 398 L 166 346 L 162 292 L 152 246 L 122 212 L 106 178 Z';
 
 export const CampusSection: React.FC<CampusSectionProps> = ({
   content,
@@ -31,6 +29,12 @@ export const CampusSection: React.FC<CampusSectionProps> = ({
 
   const activeCampus =
     content.items.find((c) => c.id === activeId) ?? content.items[0];
+
+  // Render active campus pin last so its halo sits above nearby Cotonou pins
+  const orderedPins = [
+    ...content.items.filter((c) => c.id !== activeId),
+    ...content.items.filter((c) => c.id === activeId),
+  ];
 
   return (
     <section
@@ -55,49 +59,109 @@ export const CampusSection: React.FC<CampusSectionProps> = ({
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-start">
           {/* Map column: first on mobile (max 60vh), right on desktop */}
           <div className="order-1 lg:order-2 flex flex-col items-center">
-            <div className="w-full max-w-[460px] max-h-[60vh] lg:max-h-none aspect-square bg-white border border-[#14181A]/12 rounded-sm p-5 sm:p-7 flex flex-col justify-between">
+            <div className="w-full max-w-[420px] max-h-[60vh] lg:max-h-none aspect-[4/5] bg-white border border-[#14181A]/12 rounded-sm p-5 sm:p-6 flex flex-col justify-between">
               <svg
-                viewBox="0 0 400 520"
+                viewBox="55 12 290 488"
                 className="w-full h-full max-h-[46vh] lg:max-h-none"
                 role="img"
                 aria-label={content.mapAriaLabel}
               >
-                {/* Subtle geographic coordinate grid */}
-                <g stroke="#14181A" strokeOpacity="0.06" strokeWidth="1">
-                  <line x1="80" y1="0" x2="80" y2="520" />
-                  <line x1="200" y1="0" x2="200" y2="520" />
-                  <line x1="320" y1="0" x2="320" y2="520" />
-                  <line x1="0" y1="130" x2="400" y2="130" />
-                  <line x1="0" y1="260" x2="400" y2="260" />
-                  <line x1="0" y1="390" x2="400" y2="390" />
+                <defs>
+                  <clipPath id="benin-country-clip">
+                    <path d={BENIN_OUTLINE_PATH} />
+                  </clipPath>
+                </defs>
+
+                {/* Subtle cartographic coordinate grid */}
+                <g stroke="#14181A" strokeOpacity="0.055" strokeWidth="1">
+                  <line x1="115" y1="12" x2="115" y2="500" />
+                  <line x1="200" y1="12" x2="200" y2="500" />
+                  <line x1="285" y1="12" x2="285" y2="500" />
+                  <line x1="55" y1="120" x2="345" y2="120" />
+                  <line x1="55" y1="245" x2="345" y2="245" />
+                  <line x1="55" y1="370" x2="345" y2="370" />
                 </g>
 
-                {/* Benin simplified silhouette */}
+                {/* Country base fill */}
                 <path
                   d={BENIN_OUTLINE_PATH}
                   fill="#0B2A1C"
-                  fillOpacity="0.06"
+                  fillOpacity="0.065"
+                />
+
+                {/* 12 Departments internal borders clipped inside Benin */}
+                <g clipPath="url(#benin-country-clip)">
+                  {BENIN_DEPARTMENT_PATHS.map((d, index) => (
+                    <path
+                      key={index}
+                      d={d}
+                      fill="none"
+                      stroke="#0B2A1C"
+                      strokeOpacity="0.18"
+                      strokeWidth="0.9"
+                      strokeLinejoin="round"
+                    />
+                  ))}
+                  {BENIN_LAGOON_PATHS.map((d, index) => (
+                    <path
+                      key={`lagoon-${index}`}
+                      d={d}
+                      fill="#00743A"
+                      fillOpacity="0.14"
+                      stroke="#00743A"
+                      strokeOpacity="0.35"
+                      strokeWidth="0.7"
+                      strokeLinejoin="round"
+                    />
+                  ))}
+                </g>
+
+                {/* Crisp outer border of Benin */}
+                <path
+                  d={BENIN_OUTLINE_PATH}
+                  fill="none"
                   stroke="#0B2A1C"
-                  strokeOpacity="0.45"
-                  strokeWidth="2"
+                  strokeOpacity="0.62"
+                  strokeWidth="1.8"
                   strokeLinejoin="round"
                 />
 
+                {/* Geographic city reference labels with crisp halo */}
+                <g
+                  fill="#14181A"
+                  fillOpacity="0.78"
+                  stroke="#FFFFFF"
+                  strokeWidth="3.5"
+                  strokeLinejoin="round"
+                  paintOrder="stroke"
+                  fontFamily="'IBM Plex Sans', sans-serif"
+                  fontSize="10.5"
+                  fontWeight="500"
+                >
+                  <text x="234" y="250">Parakou</text>
+                  <text x="172" y="407" textAnchor="end">Bohicon</text>
+                  <text x="142" y="451" textAnchor="end">Lokossa</text>
+                  <text x="240" y="457">Porto-Novo</text>
+                  <text x="206" y="481" textAnchor="middle">Cotonou</text>
+                </g>
+
                 {/* Coastal label */}
                 <text
-                  x="220"
-                  y="504"
+                  x="200"
+                  y="496"
                   textAnchor="middle"
                   fill="#4A524E"
+                  fillOpacity="0.82"
                   fontFamily="'IBM Plex Sans', sans-serif"
-                  fontSize="11"
+                  fontSize="9.5"
                   letterSpacing="2"
                 >
                   GOLFE DU BÉNIN
                 </text>
 
                 {/* Campus Markers */}
-                {content.items.map((item, idx) => {
+                {orderedPins.map((item) => {
+                  const idx = content.items.findIndex((c) => c.id === item.id);
                   const isActive = item.id === activeId;
                   const isPulsing = item.id === pulseId && !reducedMotion;
                   return (
@@ -118,14 +182,15 @@ export const CampusSection: React.FC<CampusSectionProps> = ({
                         <circle
                           cx={item.svgX}
                           cy={item.svgY}
-                          r={isActive ? 13 : 9}
+                          r={isActive ? 12 : 8}
                           fill={isActive ? '#B5121B' : '#00743A'}
-                          fillOpacity={isActive ? 0.18 : 0.12}
+                          fillOpacity={isActive ? 0.2 : 0.14}
+                          pointerEvents="none"
                         />
                         <circle
                           cx={item.svgX}
                           cy={item.svgY}
-                          r={isActive ? 6.5 : 4.5}
+                          r={isActive ? 5.8 : 4.2}
                           fill={isActive ? '#B5121B' : '#00743A'}
                           stroke="#FFFFFF"
                           strokeWidth="1.5"

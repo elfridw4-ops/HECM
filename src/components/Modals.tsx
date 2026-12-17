@@ -500,6 +500,16 @@ export const Modals: React.FC<ModalsProps> = ({
         {/* News Article Reader */}
         {modal.type === 'article' && (
           <div className="mt-5 space-y-4">
+            <div className="aspect-[3/2] w-full overflow-hidden rounded-sm bg-[#0B2A1C]">
+              <img
+                src={modal.article.imageSrc}
+                alt={modal.article.altText}
+                width={1200}
+                height={800}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
             <div className="flex items-center gap-2 text-[13px] font-medium text-[#4A524E]">
               <span>{modal.article.date}</span>
               <span aria-hidden="true">·</span>

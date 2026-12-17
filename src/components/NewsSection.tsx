@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { NewsArticleData, SiteContent } from '../i18n/content';
 import { useRevealOnce } from '../hooks/useRevealOnce';
@@ -8,6 +8,45 @@ interface NewsSectionProps {
   onOpenArticle: (article: NewsArticleData) => void;
   reducedMotion: boolean;
 }
+
+const ArticlePhoto: React.FC<{
+  article: NewsArticleData;
+  className?: string;
+}> = ({ article, className = '' }) => {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div
+        className={`w-full h-full bg-[#0B2A1C] text-[#F6F3EC] p-4 flex flex-col justify-between ${className}`}
+        role="img"
+        aria-label={article.altText}
+      >
+        <span className="text-[11px] tracking-[0.1em] uppercase text-[#F6F3EC]/70">
+          {article.category} · {article.date}
+        </span>
+        <span className="font-display text-[20px] leading-tight">
+          HECM — École Leader
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={article.imageSrc}
+      alt={article.altText}
+      width={1200}
+      height={800}
+      loading="lazy"
+      decoding="async"
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className={`w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] group-focus-within:scale-[1.03] ${className}`}
+      style={{ transitionTimingFunction: 'var(--ease-sceau)' }}
+    />
+  );
+};
 
 export const NewsSection: React.FC<NewsSectionProps> = ({
   content,
@@ -68,40 +107,7 @@ export const NewsSection: React.FC<NewsSectionProps> = ({
             }}
           >
             <div className="aspect-[3/2] w-full overflow-hidden bg-[#0B2A1C]">
-              <svg
-                viewBox="0 0 900 600"
-                className="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]"
-                style={{ transitionTimingFunction: 'var(--ease-sceau)' }}
-                role="img"
-                aria-label={lead.altText}
-              >
-                <rect width="900" height="600" fill="#0B2A1C" />
-                <g stroke="#F6F3EC" strokeOpacity="0.1" fill="none">
-                  <ellipse cx="450" cy="300" rx="280" ry="125" />
-                  <ellipse cx="450" cy="300" rx="210" ry="90" stroke="#00A54F" strokeOpacity="0.4" />
-                </g>
-                <text
-                  x="48"
-                  y="72"
-                  fill="#F6F3EC"
-                  fillOpacity="0.7"
-                  fontFamily="'IBM Plex Sans', sans-serif"
-                  fontSize="16"
-                  letterSpacing="2"
-                >
-                  {lead.category.toUpperCase()} · {lead.date.toUpperCase()}
-                </text>
-                <text
-                  x="48"
-                  y="536"
-                  fill="#F6F3EC"
-                  fillOpacity="0.82"
-                  fontFamily="'EB Garamond', Georgia, serif"
-                  fontSize="42"
-                >
-                  HECM — ÉCOLE LEADER
-                </text>
-              </svg>
+              <ArticlePhoto article={lead} />
             </div>
 
             <div className="p-7 lg:p-8">
@@ -143,44 +149,50 @@ export const NewsSection: React.FC<NewsSectionProps> = ({
             {secondary.map((article, idx) => (
               <article
                 key={article.id}
-                className={`group relative flex-1 bg-white border border-[#14181A]/12 rounded-sm p-6 lg:p-7 flex flex-col justify-between reveal-item ${
+                className={`group relative flex-1 bg-white border border-[#14181A]/12 rounded-sm overflow-hidden flex flex-col sm:flex-row sm:items-center sm:p-5 sm:gap-5 reveal-item ${
                   visible ? 'is-visible' : ''
                 }`}
                 style={{
                   transitionDelay: visible ? `${200 + idx * 60}ms` : '0ms',
                 }}
               >
-                <div>
-                  <div className="flex items-center gap-2 text-[13px] font-medium text-[#4A524E]">
-                    <time dateTime="2024-05">{article.date}</time>
-                    <span aria-hidden="true">·</span>
-                    <span>{article.category}</span>
-                  </div>
-
-                  <h3 className="mt-2 font-display text-[26px] leading-[1.2] text-[#14181A]">
-                    <a
-                      href={`#article-${article.id}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onOpenArticle(article);
-                      }}
-                      className="after:absolute after:inset-0 focus-ring-light rounded-sm outline-none"
-                    >
-                      {article.title}
-                    </a>
-                  </h3>
-
-                  <p className="mt-2.5 text-[15px] leading-[1.55] text-[#4A524E]">
-                    {article.excerpt}
-                  </p>
+                <div className="aspect-[3/2] w-full sm:w-44 xl:w-[228px] shrink-0 overflow-hidden bg-[#0B2A1C] sm:rounded-sm">
+                  <ArticlePhoto article={article} className="object-center" />
                 </div>
 
-                <div className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-[#00743A] group-hover:text-[#00552B]">
-                  <span>{content.readLabel}</span>
-                  <ArrowRight
-                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 group-focus-within:translate-x-1"
-                    aria-hidden="true"
-                  />
+                <div className="p-6 sm:p-0 flex-1 flex flex-col justify-between self-stretch">
+                  <div>
+                    <div className="flex items-center gap-2 text-[13px] font-medium text-[#4A524E]">
+                      <time dateTime="2024-05">{article.date}</time>
+                      <span aria-hidden="true">·</span>
+                      <span>{article.category}</span>
+                    </div>
+
+                    <h3 className="mt-2 font-display text-[23px] leading-[1.2] text-[#14181A]">
+                      <a
+                        href={`#article-${article.id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onOpenArticle(article);
+                        }}
+                        className="after:absolute after:inset-0 focus-ring-light rounded-sm outline-none"
+                      >
+                        {article.title}
+                      </a>
+                    </h3>
+
+                    <p className="mt-2 text-[15px] leading-[1.55] text-[#4A524E]">
+                      {article.excerpt}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 inline-flex items-center gap-2 text-[15px] font-semibold text-[#00743A] group-hover:text-[#00552B]">
+                    <span>{content.readLabel}</span>
+                    <ArrowRight
+                      className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 group-focus-within:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </div>
                 </div>
               </article>
             ))}

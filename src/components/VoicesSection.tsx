@@ -9,6 +9,67 @@ interface VoicesSectionProps {
   reducedMotion: boolean;
 }
 
+const VideoPosterPreview: React.FC<{
+  video: VoiceVideoData;
+  index: number;
+}> = ({ video, index }) => {
+  const [tier, setTier] = useState<'maxres' | 'hq' | 'svg'>(
+    video.youtubeId ? 'maxres' : 'svg'
+  );
+
+  if (tier === 'svg' || !video.youtubeId) {
+    return (
+      <svg
+        viewBox="0 0 640 400"
+        className="w-full h-full"
+        role="img"
+        aria-label={video.altText}
+      >
+        <rect width="640" height="400" fill="#0B2A1C" />
+        <g
+          transform={`translate(${480 - index * 90}, 200)`}
+          stroke="#F6F3EC"
+          strokeOpacity="0.11"
+          fill="none"
+        >
+          <ellipse cx="0" cy="0" rx="160" ry="70" />
+          <ellipse cx="0" cy="0" rx="115" ry="50" />
+          <ellipse
+            cx="0"
+            cy="0"
+            rx="70"
+            ry="30"
+            stroke="#00A54F"
+            strokeOpacity="0.35"
+          />
+        </g>
+      </svg>
+    );
+  }
+
+  const thumbUrl =
+    tier === 'maxres'
+      ? `https://i.ytimg.com/vi/${video.youtubeId}/maxresdefault.jpg`
+      : `https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`;
+
+  return (
+    <img
+      src={thumbUrl}
+      alt={video.altText}
+      width={1280}
+      height={720}
+      loading="lazy"
+      decoding="async"
+      referrerPolicy="no-referrer"
+      onError={() => {
+        setTier((prev) => (prev === 'maxres' ? 'hq' : 'svg'));
+      }}
+      className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03] group-focus-within:scale-[1.03]"
+      style={{ transitionTimingFunction: 'var(--ease-sceau)' }}
+    />
+  );
+};
+
 export const VoicesSection: React.FC<VoicesSectionProps> = ({
   content,
   onOpenVideo,
@@ -72,80 +133,35 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
                       title={video.title}
                       src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
                       className="w-full h-full border-0"
-                      allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                      allow="autoplay; encrypted-media; picture-in-picture"
                       referrerPolicy="strict-origin-when-cross-origin"
                       allowFullScreen
                     />
                   ) : (
                     <>
-                      {/* Architectural poster preview (zero external tracker until click) */}
-                      <div
-                        className="absolute inset-0 transition-transform duration-300 group-hover:scale-[1.03]"
-                        style={{ transitionTimingFunction: 'var(--ease-sceau)' }}
-                      >
-                        <svg
-                          viewBox="0 0 640 400"
-                          className="w-full h-full"
-                          role="img"
-                          aria-label={video.altText}
-                        >
-                          <rect width="640" height="400" fill="#0B2A1C" />
-                          <g
-                            transform={`translate(${480 - idx * 90}, 200)`}
-                            stroke="#F6F3EC"
-                            strokeOpacity="0.11"
-                            fill="none"
-                          >
-                            <ellipse cx="0" cy="0" rx="160" ry="70" />
-                            <ellipse cx="0" cy="0" rx="115" ry="50" />
-                            <ellipse
-                              cx="0"
-                              cy="0"
-                              rx="70"
-                              ry="30"
-                              stroke="#00A54F"
-                              strokeOpacity="0.35"
-                            />
-                          </g>
-                          <line
-                            x1="28"
-                            y1="32"
-                            x2="612"
-                            y2="32"
-                            stroke="#F6F3EC"
-                            strokeOpacity="0.16"
-                          />
-                          <text
-                            x="28"
-                            y="56"
-                            fill="#F6F3EC"
-                            fillOpacity="0.7"
-                            fontFamily="'IBM Plex Sans', sans-serif"
-                            fontSize="14"
-                            letterSpacing="1.6"
-                          >
-                            HECM · YOUTUBE-NOCOOKIE
-                          </text>
-                          <text
-                            x="584"
-                            y="56"
-                            textAnchor="end"
-                            fill="#F6F3EC"
-                            fillOpacity="0.75"
-                            fontFamily="'IBM Plex Sans', sans-serif"
-                            fontSize="14"
-                          >
-                            {video.duration}
-                          </text>
-                        </svg>
+                      {/* Real YouTube preview frame (zero player iframe/script until click) */}
+                      <div className="absolute inset-0">
+                        <VideoPosterPreview video={video} index={idx} />
                       </div>
+
+                      {/* Subtle scrim + top-right index tag for clean preview contrast */}
+                      <div
+                        className="pointer-events-none absolute inset-0 bg-[#0B2A1C]/20 transition-opacity duration-200 group-hover:opacity-80"
+                        aria-hidden="true"
+                      />
+                      <span
+                        className="pointer-events-none absolute top-3 right-3 px-2 py-0.5 rounded-sm bg-[#0B2A1C]/80 text-[#F6F3EC] text-[11px] font-medium tracking-[0.06em] uppercase tabular-nums"
+                        aria-hidden="true"
+                      >
+                        {video.duration}
+                      </span>
 
                       {/* Click-to-load Play button */}
                       <button
                         type="button"
                         onClick={() => handlePlay(video)}
                         aria-label={`${content.playLabel} : ${video.title}`}
-                        className="btn-hecm absolute inset-0 w-full h-full flex items-center justify-center bg-[#0B2A1C]/20 hover:bg-[#0B2A1C]/35 cursor-pointer focus-ring-dark"
+                        className="btn-hecm absolute inset-0 w-full h-full flex items-center justify-center bg-[#0B2A1C]/10 hover:bg-[#0B2A1C]/30 cursor-pointer focus-ring-dark"
                       >
                         <span className="inline-flex items-center gap-2.5 bg-[#F6F3EC] text-[#14181A] font-semibold text-[15px] px-5 py-3 min-h-[44px] rounded-sm shadow-md">
                           <Play
@@ -160,10 +176,10 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
                 </div>
 
                 <figcaption className="mt-4">
-                  <h3 className="font-display text-[26px] leading-[1.2] text-[#14181A]">
+                  <h3 className="font-display text-[25px] leading-[1.2] text-[#14181A]">
                     {video.title}
                   </h3>
-                  <p className="mt-1 text-[15px] leading-[1.5] text-[#4A524E]">
+                  <p className="mt-1.5 text-[15px] leading-[1.5] text-[#4A524E]">
                     {video.subtitle}
                   </p>
                 </figcaption>

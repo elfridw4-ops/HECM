@@ -35,6 +35,7 @@ export interface NewsArticleData {
   excerpt: string;
   fullText: string[];
   isLead?: boolean;
+  imageSrc: string;
   altText: string;
 }
 
@@ -184,8 +185,8 @@ export const CAMPUSES_BENIN: CampusItem[] = [
     address: 'Quartier Akpakpa · Adresse complète à confirmer',
     statusNote: 'Adresse de rue en cours de vérification',
     confirmed: false,
-    svgX: 252,
-    svgY: 470,
+    svgX: 217,
+    svgY: 465,
   },
   {
     id: 'cadjehoun',
@@ -194,8 +195,8 @@ export const CAMPUSES_BENIN: CampusItem[] = [
     address: 'Quartier Cadjèhoun · 01 BP 3842 Cotonou (siège)',
     statusNote: 'Boîte postale commune aux campus',
     confirmed: true,
-    svgX: 230,
-    svgY: 474,
+    svgX: 204,
+    svgY: 465,
   },
   {
     id: 'calavi',
@@ -204,8 +205,8 @@ export const CAMPUSES_BENIN: CampusItem[] = [
     address: 'Axe universitaire · Adresse exacte à confirmer',
     statusNote: 'Coordonnées exactes à valider',
     confirmed: false,
-    svgX: 222,
-    svgY: 454,
+    svgX: 200,
+    svgY: 453,
   },
   {
     id: 'porto-novo',
@@ -214,8 +215,8 @@ export const CAMPUSES_BENIN: CampusItem[] = [
     address: 'Centre-ville · Adresse exacte à confirmer',
     statusNote: 'Coordonnées exactes à valider',
     confirmed: false,
-    svgX: 274,
-    svgY: 462,
+    svgX: 227,
+    svgY: 455,
   },
   {
     id: 'bohicon',
@@ -224,8 +225,8 @@ export const CAMPUSES_BENIN: CampusItem[] = [
     address: 'Zou · Adresse exacte à confirmer',
     statusNote: 'Coordonnées exactes à valider',
     confirmed: false,
-    svgX: 204,
-    svgY: 365,
+    svgX: 184,
+    svgY: 404,
   },
   {
     id: 'lokossa',
@@ -234,8 +235,8 @@ export const CAMPUSES_BENIN: CampusItem[] = [
     address: 'Mono · Adresse exacte à confirmer',
     statusNote: 'Coordonnées exactes à valider',
     confirmed: false,
-    svgX: 158,
-    svgY: 444,
+    svgX: 161,
+    svgY: 448,
   },
   {
     id: 'parakou',
@@ -244,8 +245,8 @@ export const CAMPUSES_BENIN: CampusItem[] = [
     address: 'Borgou · Adresse exacte à confirmer',
     statusNote: 'Coordonnées exactes à valider',
     confirmed: false,
-    svgX: 252,
-    svgY: 202,
+    svgX: 223,
+    svgY: 247,
   },
 ];
 
@@ -461,7 +462,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       title: 'Près de chez vous, partout au Bénin.',
       adminNote:
         'Note d’inventaire : 7 implantations figurent au registre courant (10 annoncées sur d’autres supports). Seules les localités identifiées sont listées ci-dessus ; les adresses de rue exactes seront affichées après confirmation du siège (01 BP 3842 Cotonou).',
-      mapAriaLabel: 'Carte schématique des campus HECM au Bénin',
+      mapAriaLabel: 'Carte géographique du Bénin présentant les campus HECM',
       registerHeading: 'Registre des campus au Bénin',
       items: CAMPUSES_BENIN,
     },
@@ -469,32 +470,32 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       kicker: 'Voix de l’école',
       title: 'Voyez l’école vivre.',
       privacyNote:
-        'Lecture protégée : aucun lecteur tiers ni traceur n’est chargé avant votre clic.',
+        'Lecture protégée : le lecteur YouTube ne se charge qu’au clic sur « Lire ».',
       playLabel: 'Lire',
       items: [
         {
-          id: 'vie-campus',
-          title: 'Vie de campus',
-          subtitle: 'Rencontres académiques, associations étudiantes et travaux en groupe.',
+          id: 'journee-integration',
+          title: 'Journée d’intégration — 19ème édition',
+          subtitle: 'Accueil des nouveaux étudiants, découvertes des parcours et vie associative.',
           duration: 'Vidéo 01',
           youtubeId: 'exncmWZexro',
-          altText: 'Vidéo : Vie de campus, chaîne YouTube de l’école',
+          altText: 'Aperçu vidéo : HECM — Journée d’intégration 19ème édition',
         },
         {
-          id: 'remise-diplomes',
-          title: 'Remise de diplômes',
-          subtitle: 'Célébration des promotions sortantes et passage vers le réseau des anciens.',
+          id: 'soiree-excellence',
+          title: 'Soirée de l’Excellence — 19ème édition',
+          subtitle: 'Mise à l’honneur des majors de promotion et du réseau des diplômés.',
           duration: 'Vidéo 02',
           youtubeId: 'jnQbhPRzCjg',
-          altText: 'Vidéo : Remise de diplômes, chaîne YouTube de l’école',
+          altText: 'Aperçu vidéo : HECM — 19ème édition de la Soirée de l’Excellence',
         },
         {
-          id: 'journee-integration',
-          title: 'Journée d’intégration',
-          subtitle: 'Accueil des nouveaux admis et découverte des parcours sur les campus.',
+          id: 'campus-porto-novo',
+          title: 'Campus de Porto-Novo',
+          subtitle: 'Immersion au sein des infrastructures académiques de l’École Leader à Porto-Novo.',
           duration: 'Vidéo 03',
           youtubeId: 'xKM3KOu0iAw',
-          altText: 'Vidéo : Journée d’intégration, chaîne YouTube de l’école',
+          altText: 'Aperçu vidéo : Campus HECM Porto-Novo',
         },
       ],
     },
@@ -514,7 +515,8 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           category: 'Vie étudiante',
           excerpt:
             'Étudiants, anciens diplômés et partenaires se sont réunis pour célébrer la 24ème édition annuelle de la soirée HECM.',
-          altText: '24ème édition de la soirée HECM — archive institutionnelle',
+          imageSrc: '/assets/actualites/24eme-edition-soiree-hecm.jpg',
+          altText: 'Célébration du jubilé d’argent 1999-2024 et 24ème édition de la soirée HECM',
           fullText: [
             'La 24ème édition de la soirée HECM a rassemblé les promotions en cours, le corps enseignant et les représentants du tissu économique béninois autour d’un temps fort de cohésion et de valorisation des talents.',
             'Cet événement annuel met en lumière les projets portés par les associations étudiantes et renforce le lien entre les campus et les anciens diplômés.',
@@ -527,7 +529,8 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           category: 'Corps professoral',
           excerpt:
             'L’établissement renforce son encadrement académique avec l’arrivée de deux jeunes docteurs au sein du corps permanent.',
-          altText: 'Recrutement de deux jeunes docteurs permanents à HECM',
+          imageSrc: '/assets/actualites/recrutement-enseignants-docteurs.jpg',
+          altText: 'Remise officielle de distinctions aux deux docteurs permanents recrutés à HECM',
           fullText: [
             'Dans le cadre du renforcement continu de la qualité pédagogique, HECM accueille deux nouveaux enseignants-chercheurs titulaires d’un doctorat pour accompagner les cycles Licence et Master.',
             'Leur intégration consolide l’encadrement des travaux de recherche appliquée et des mémoires de fin de cycle.',
@@ -541,7 +544,8 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           category: 'Engagement',
           excerpt:
             'Une initiative solidaire pilotée par les étudiants de l’École Leader a permis de réunir plus de 2 millions de FCFA.',
-          altText: 'Mobilisation étudiante HECM de plus de 2 millions de FCFA',
+          imageSrc: '/assets/actualites/mobilisation-etudiants-hecm.jpg',
+          altText: 'Présentation à la presse de l’initiative solidaire menée avec HECM — École Leader',
           fullText: [
             'Portée par les représentants étudiants sur les différents campus, cette campagne de solidarité a dépassé les 2 millions de FCFA mobilisés grâce à l’implication collective des promotions.',
             'Cette action illustre la place accordée à la responsabilité citoyenne et à la conduite de projets concrets dès le premier cycle.',
@@ -844,7 +848,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       title: 'Close to you, across Benin.',
       adminNote:
         'Inventory note: 7 campuses are listed in the current register (10 mentioned on other pages). Exact street addresses will be published once confirmed by headquarters (01 BP 3842 Cotonou).',
-      mapAriaLabel: 'Schematic map of HECM campuses across Benin',
+      mapAriaLabel: 'Geographic map of Benin showing HECM campuses',
       registerHeading: 'Benin campus register',
       items: CAMPUSES_BENIN.map((c) => ({
         ...c,
@@ -860,32 +864,32 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       kicker: 'School voices',
       title: 'See the school come alive.',
       privacyNote:
-        'Privacy-first playback: no third-party player or tracker loads until you click.',
+        'Privacy-first playback: the YouTube player loads only when you click “Play”.',
       playLabel: 'Play',
       items: [
         {
-          id: 'vie-campus',
-          title: 'Campus life',
-          subtitle: 'Academic sessions, student clubs and collaborative workshops.',
+          id: 'journee-integration',
+          title: 'Integration Day — 19th Edition',
+          subtitle: 'Welcoming incoming students, academic orientation and campus associations.',
           duration: 'Video 01',
           youtubeId: 'exncmWZexro',
-          altText: 'Video: Campus life, official school YouTube channel',
+          altText: 'Video preview: HECM — 19th Integration Day',
         },
         {
-          id: 'remise-diplomes',
-          title: 'Graduation',
-          subtitle: 'Celebrating graduating cohorts and welcoming them to the alumni network.',
+          id: 'soiree-excellence',
+          title: 'Evening of Excellence — 19th Edition',
+          subtitle: 'Honouring top graduating cohorts and connecting them with the alumni network.',
           duration: 'Video 02',
           youtubeId: 'jnQbhPRzCjg',
-          altText: 'Video: Graduation, official school YouTube channel',
+          altText: 'Video preview: HECM — 19th Evening of Excellence',
         },
         {
-          id: 'journee-integration',
-          title: 'Integration day',
-          subtitle: 'Welcoming incoming students and introducing campus pathways.',
+          id: 'campus-porto-novo',
+          title: 'Porto-Novo Campus',
+          subtitle: 'Inside the academic facilities of École Leader in Porto-Novo.',
           duration: 'Video 03',
           youtubeId: 'xKM3KOu0iAw',
-          altText: 'Video: Integration day, official school YouTube channel',
+          altText: 'Video preview: HECM Porto-Novo Campus',
         },
       ],
     },
@@ -905,7 +909,8 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           category: 'Student life',
           excerpt:
             'Students, alumni and corporate partners gathered to celebrate the 24th annual HECM evening.',
-          altText: '24th edition of the HECM Gala Evening — institutional archive',
+          imageSrc: '/assets/actualites/24eme-edition-soiree-hecm.jpg',
+          altText: 'HECM 1999-2024 silver jubilee and 24th edition Gala Evening celebration',
           fullText: [
             'The 24th edition of the HECM Evening brought together current cohorts, faculty and business leaders from Benin to celebrate academic achievement and community life.',
             'Each year, the event highlights student-led initiatives and strengthens ties between campuses and alumni.',
@@ -918,7 +923,8 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           category: 'Faculty',
           excerpt:
             'The institution strengthens academic supervision with two newly appointed permanent PhD lecturers.',
-          altText: 'Appointment of two permanent PhD faculty members at HECM',
+          imageSrc: '/assets/actualites/recrutement-enseignants-docteurs.jpg',
+          altText: 'Official presentation to the two permanent PhD faculty members at HECM',
           fullText: [
             'As part of its commitment to academic rigour, HECM has welcomed two permanent PhD-holding lecturers across its Bachelor’s and Master’s programmes.',
             'Their appointment reinforces applied research supervision and final-year thesis mentoring.',
@@ -931,7 +937,8 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           category: 'Community',
           excerpt:
             'A student-led solidarity drive at HECM raised more than 2 million CFA francs.',
-          altText: 'HECM student solidarity campaign raising over 2 million CFA francs',
+          imageSrc: '/assets/actualites/mobilisation-etudiants-hecm.jpg',
+          altText: 'Press briefing on the solidarity initiative led with HECM — École Leader',
           fullText: [
             'Organised by student representatives across campuses, the solidarity campaign exceeded 2 million CFA francs thanks to collective cohort mobilisation.',
             'The initiative reflects HECM’s emphasis on civic responsibility and hands-on project leadership from the first cycle.',
