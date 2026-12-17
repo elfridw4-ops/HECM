@@ -1,0 +1,114 @@
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import { ProgrammeCardData, SiteContent } from '../i18n/content';
+import { useRevealOnce } from '../hooks/useRevealOnce';
+
+interface FormationsSectionProps {
+  content: SiteContent['formations'];
+  onSelectProgramme: (programme: ProgrammeCardData) => void;
+  reducedMotion: boolean;
+}
+
+export const FormationsSection: React.FC<FormationsSectionProps> = ({
+  content,
+  onSelectProgramme,
+  reducedMotion,
+}) => {
+  const { ref, visible } = useRevealOnce<HTMLElement>(reducedMotion);
+
+  return (
+    <section
+      id="formations"
+      ref={ref}
+      aria-labelledby="formations-heading"
+      className="bg-white text-[#14181A] py-24 px-[4.4%]"
+    >
+      <div className="max-w-[1320px] mx-auto">
+        <div
+          className={`max-w-[680px] reveal-item ${visible ? 'is-visible' : ''}`}
+        >
+          <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-[#00743A]">
+            {content.kicker}
+          </p>
+          <h2
+            id="formations-heading"
+            className="mt-2 font-display text-[clamp(2rem,3.4vw,3.1rem)] leading-[1.12] tracking-[-0.015em] text-[#14181A] [text-wrap:balance]"
+          >
+            {content.title}
+          </h2>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {content.cards.map((card, idx) => (
+            <article
+              key={card.id}
+              className={`group relative flex flex-col justify-between bg-[#F6F3EC]/55 border border-[#14181A]/14 hover:border-[#00743A] focus-within:border-[#00743A] rounded-sm p-8 min-h-[340px] lg:min-h-[400px] reveal-item ${
+                visible ? 'is-visible' : ''
+              } hover:-translate-y-[3px] focus-within:-translate-y-[3px] active:scale-[0.98]`}
+              style={{
+                transitionDelay: visible ? `${100 + idx * 60}ms` : '0ms',
+                transitionProperty: 'opacity, transform, border-color',
+                transitionDuration: '200ms',
+                transitionTimingFunction: 'var(--ease-sceau)',
+              }}
+            >
+              <div>
+                <h3 className="font-display text-[36px] lg:text-[44px] leading-[1.06] tracking-[-0.015em] text-[#14181A]">
+                  <a
+                    href={`#formations-${card.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectProgramme(card);
+                    }}
+                    className="after:absolute after:inset-0 focus-ring-light rounded-sm outline-none"
+                  >
+                    {card.title}
+                  </a>
+                </h3>
+
+                <p className="mt-4 text-[17px] leading-[1.55] text-[#4A524E]">
+                  {card.tagline}
+                </p>
+
+                <hr className="my-6 border-[#14181A]/12" />
+
+                <dl className="space-y-2.5 text-[15px]">
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <dt className="font-medium text-[#14181A] shrink-0">
+                      {card.durationLabel}
+                    </dt>
+                    <dd className="text-[#4A524E] sm:text-right">{card.durationValue}</dd>
+                  </div>
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <dt className="font-medium text-[#14181A] shrink-0">
+                      {card.fieldsLabel}
+                    </dt>
+                    <dd className="text-[#4A524E] sm:text-right">{card.fieldsValue}</dd>
+                  </div>
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <dt className="font-medium text-[#14181A] shrink-0">
+                      {card.feesLabel}
+                    </dt>
+                    <dd className="text-[#4A524E] sm:text-right">{card.feesValue}</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="mt-8 pt-2 inline-flex items-center gap-2 text-[15px] font-semibold text-[#00743A] group-hover:text-[#00552B]">
+                <span>{card.ctaLabel}</span>
+                <ArrowRight
+                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p className="mt-8 text-[14px] text-[#4A524E] max-w-[70ch]">
+          {content.catalogNote}
+        </p>
+      </div>
+    </section>
+  );
+};

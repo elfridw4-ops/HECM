@@ -1,0 +1,11 @@
+# HECM — École Leader
+
+> Établissement d'enseignement supérieur fondé en 1999 au Bénin. Formations Licence et Master orientées emploi, inscription en ligne et réseau d'entreprises partenaires.
+
+## Sections principales
+- [Accueil & Chiffres clés](#hero) : 25+ années d'existence depuis 1999, 50 000+ apprenants formés.
+- [Passeport HECM](#passeport) : Parcours en 4 étapes validées (Licence, Stage ou alternance, Master ou mobilité, Premier poste).
+- [Formations](#formations) : Licence, Master et catalogue des filières.
+- [Admissions](#admissions) : Escalier d'admission en 4 étapes et frais d'inscription.
+- [Campus](#campus) : Réseau des campus au Bénin.
+- [Actualités](#actualites) : Journal de campus et vie de l'école.

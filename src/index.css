@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+:root {
+  --hecm-green: #00A54F;
+  --hecm-palmier: #00743A;
+  --hecm-foret: #00552B;
+  --hecm-nuit: #0B2A1C;
+  --hecm-rouge: #EE1C23;
+  --hecm-brique: #B5121B;
+  --hecm-brique-hover: #960E16;
+  --hecm-rouge-clair: #FF5A5F;
+  --hecm-ivoire: #F6F3EC;
+  --hecm-encre: #14181A;
+  --hecm-ardoise: #4A524E;
+  --header-h: 88px;
+  --ease-sceau: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-encre: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  color: var(--hecm-encre);
+  background-color: var(--hecm-ivoire);
+}
+
+body {
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-weight: 600;
+}
+
+.font-body {
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scroll margin for anchored sections under 88px fixed header */
+section[id],
+main[id] {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+/* Focus rings adapted to surface polarity */
+.focus-ring-light:focus-visible {
+  outline: 2px solid var(--hecm-palmier);
+  outline-offset: 3px;
+}
+
+.focus-ring-dark:focus-visible {
+  outline: 2px solid var(--hecm-ivoire);
+  outline-offset: 3px;
+}
+
+/* Tactile button press and micro-lift — explicit properties only (never transition: all) */
+.btn-hecm {
+  transition-property: transform, background-color, border-color, color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-sceau);
+}
+
+.btn-hecm:hover {
+  transform: translateY(-2px);
+}
+
+.btn-hecm:active {
+  transform: scale(0.97);
+}
+
+/* Nav link animated underline from left */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: var(--hecm-palmier);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition-property: transform;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-sceau);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after,
+.nav-link-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Section reveal helper */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition-property: opacity, transform;
+  transition-duration: 500ms;
+  transition-timing-function: var(--ease-sceau);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero initial entrance keyframes */
+@keyframes hero-photo-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-cta-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes header-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes map-pin-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-hero-photo {
+  animation: hero-photo-in 800ms var(--ease-sceau) both;
+}
+
+.animate-hero-line {
+  animation: hero-line-in 600ms var(--ease-sceau) both;
+}
+
+.animate-hero-fade {
+  animation: hero-fade-in 500ms var(--ease-sceau) both;
+}
+
+.animate-hero-cta {
+  animation: hero-cta-in 400ms var(--ease-sceau) both;
+}
+
+.animate-header-in {
+  animation: header-drop-in 400ms var(--ease-sceau) both;
+}
+
+.animate-pin-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-pin-pulse 300ms var(--ease-sceau) 1;
+}
+
+/* Mobile footer accordion smooth grid transition */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition-property: grid-template-rows;
+  transition-duration: 250ms;
+  transition-timing-function: var(--ease-encre);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-photo,
+  .animate-hero-line,
+  .animate-hero-fade,
+  .animate-hero-cta,
+  .animate-header-in,
+  .animate-pin-pulse {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .btn-hecm,
+  .nav-link-underline::after,
+  .accordion-panel {
+    transition-duration: 0.01ms !important;
+  }
+
+  .btn-hecm:hover {
+    transform: none;
+  }
+}
