@@ -1,11 +1,21 @@
 # HECM — École Leader
 
-> Établissement d'enseignement supérieur fondé en 1999 au Bénin. Formations Licence et Master orientées emploi, inscription en ligne et réseau d'entreprises partenaires.
+> Haute École de Commerce et de Management, fondée en 1999 au Bénin par Aké Natondé. 10 campus officiels, 13 filières Licence, 7 spécialités Master, plateforme e-learning, centre de test ICDL et membre de la CCIB.
+
+## Coordonnées officielles
+- Siège social : 01 BP 3842 Jéricho, Cotonou, République du Bénin
+- Téléphones : +229 01 21 32 48 89 / +229 01 95 42 41 71
+- E-mail : contact@hecm-afrique.net
+- Site officiel : https://www.hecm-afrique.net
+- Portail d'inscription : https://hecm.inscription.africawebstudent.org/
+- Plateforme e-learning : https://www.hecm-elearning.net
+- Chaîne YouTube : https://www.youtube.com/@hecmofficiel5368
 
 ## Sections principales
-- [Accueil & Chiffres clés](#hero) : 25+ années d'existence depuis 1999, 50 000+ apprenants formés.
-- [Passeport HECM](#passeport) : Parcours en 4 étapes validées (Licence, Stage ou alternance, Master ou mobilité, Premier poste).
-- [Formations](#formations) : Licence, Master et catalogue des filières.
-- [Admissions](#admissions) : Escalier d'admission en 4 étapes et frais d'inscription.
-- [Campus](#campus) : Réseau des campus au Bénin.
-- [Actualités](#actualites) : Journal de campus et vie de l'école.
+- [Accueil & Chiffres clés](#hero) : 25+ années d'existence (depuis 1999), 50 000+ apprenants formés, 10 campus officiels au Bénin.
+- [Passeport HECM](#passeport) : Parcours en 4 étapes validées (Licence, Stage ou alternance, Master ou mobilité 1-2-1 Chine, Premier poste).
+- [Formations](#formations) : 13 filières Licence, 7 spécialités Master, mobilité 1-2-1 Université Polytechnique de Shandong et laboratoire LACQE.
+- [Admissions](#admissions) : Escalier d'admission en 4 étapes, droit d'inscription (35 000 F CFA) et portail d'inscription officiel.
+- [Campus](#campus) : Jéricho (siège), Akpakpa, Abomey-Calavi, Atrokpocodji, Porto-Novo, Bohicon, Aplahoué, Parakou, Natitingou et Kandi.
+- [Voix de l'école](#voix) : Vidéos officielles YouTube en lecture protégée au clic.
+- [Actualités](#actualites) : Dépêches vérifiées de hecm-afrique.net.

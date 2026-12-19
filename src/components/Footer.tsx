@@ -1,21 +1,17 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { Locale, SiteContent } from '../i18n/content';
+import { SiteContent } from '../i18n/content';
 import { HecmLogo } from './HecmLogo';
 
 interface FooterProps {
-  locale: Locale;
   content: SiteContent['footer'];
-  onChangeLocale: (next: Locale) => void;
   onOpenEnrol: () => void;
   onOpenAdviser: () => void;
   onOpenLegal: (kind: 'privacy' | 'legal') => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
-  locale,
   content,
-  onChangeLocale,
   onOpenEnrol,
   onOpenAdviser,
   onOpenLegal,
@@ -88,6 +84,8 @@ export const Footer: React.FC<FooterProps> = ({
                       <li key={link.label}>
                         <a
                           href={link.href}
+                          target={link.external ? '_blank' : undefined}
+                          rel={link.external ? 'noopener noreferrer' : undefined}
                           onClick={(e) => handleLinkClick(e, link.action)}
                           className="inline-block py-1 text-[15px] text-[#F6F3EC]/80 hover:text-[#F6F3EC] underline-offset-4 hover:underline focus-ring-dark"
                           style={{
@@ -96,6 +94,11 @@ export const Footer: React.FC<FooterProps> = ({
                           }}
                         >
                           {link.label}
+                          {link.external && (
+                            <span aria-hidden="true" className="ml-1 text-[12px]">
+                              ↗
+                            </span>
+                          )}
                         </a>
                       </li>
                     ))}
@@ -106,7 +109,7 @@ export const Footer: React.FC<FooterProps> = ({
           })}
         </div>
 
-        {/* Bottom bar: Copyright left, Legal + FR|EN right */}
+        {/* Bottom bar: Copyright left, Legal links right */}
         <div className="pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[14px] text-[#F6F3EC]/75">
           <p>{content.copyright}</p>
 
@@ -121,30 +124,6 @@ export const Footer: React.FC<FooterProps> = ({
                 {item.label}
               </button>
             ))}
-
-            <div className="inline-flex items-center gap-1 pl-2 border-l border-[#F6F3EC]/20">
-              <button
-                type="button"
-                onClick={() => onChangeLocale('fr')}
-                aria-pressed={locale === 'fr'}
-                className={`px-2 py-1 min-h-[44px] sm:min-h-0 rounded cursor-pointer focus-ring-dark ${
-                  locale === 'fr' ? 'text-[#F6F3EC] font-semibold underline' : 'text-[#F6F3EC]/70 hover:text-[#F6F3EC]'
-                }`}
-              >
-                FR
-              </button>
-              <span aria-hidden="true">/</span>
-              <button
-                type="button"
-                onClick={() => onChangeLocale('en')}
-                aria-pressed={locale === 'en'}
-                className={`px-2 py-1 min-h-[44px] sm:min-h-0 rounded cursor-pointer focus-ring-dark ${
-                  locale === 'en' ? 'text-[#F6F3EC] font-semibold underline' : 'text-[#F6F3EC]/70 hover:text-[#F6F3EC]'
-                }`}
-              >
-                EN
-              </button>
-            </div>
           </div>
         </div>
       </div>

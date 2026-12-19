@@ -115,7 +115,7 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
           {content.items.map((video, idx) => {
             const isLoaded = Boolean(loadedIds[video.id] && video.youtubeId);
 
@@ -124,7 +124,7 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
                 key={video.id}
                 className={`group reveal-item ${visible ? 'is-visible' : ''}`}
                 style={{
-                  transitionDelay: visible ? `${100 + idx * 60}ms` : '0ms',
+                  transitionDelay: visible ? `${80 + idx * 50}ms` : '0ms',
                 }}
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-[#0B2A1C] border border-[#14181A]/12">
@@ -144,28 +144,28 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
                         <VideoPosterPreview video={video} index={idx} />
                       </div>
 
-                      {/* Subtle scrim + top-right index tag for clean preview contrast */}
+                      {/* Subtle scrim + top-right tag for clean preview contrast */}
                       <div
                         className="pointer-events-none absolute inset-0 bg-[#0B2A1C]/20 transition-opacity duration-200 group-hover:opacity-80"
                         aria-hidden="true"
                       />
                       <span
-                        className="pointer-events-none absolute top-3 right-3 px-2 py-0.5 rounded-sm bg-[#0B2A1C]/80 text-[#F6F3EC] text-[11px] font-medium tracking-[0.06em] uppercase tabular-nums"
+                        className="pointer-events-none absolute top-3 right-3 px-2 py-0.5 rounded-sm bg-[#0B2A1C]/82 text-[#F6F3EC] text-[11px] font-medium tracking-[0.06em] uppercase tabular-nums"
                         aria-hidden="true"
                       >
-                        {video.duration}
+                        {video.date ? `${video.duration} · ${video.date}` : video.duration}
                       </span>
 
-                      {/* Click-to-load Play button */}
+                      {/* Click-to-load Play button anchored bottom-left to keep faces clear */}
                       <button
                         type="button"
                         onClick={() => handlePlay(video)}
                         aria-label={`${content.playLabel} : ${video.title}`}
-                        className="btn-hecm absolute inset-0 w-full h-full flex items-center justify-center bg-[#0B2A1C]/10 hover:bg-[#0B2A1C]/30 cursor-pointer focus-ring-dark"
+                        className="btn-hecm absolute inset-0 w-full h-full flex items-end justify-start p-3 bg-[#0B2A1C]/5 hover:bg-[#0B2A1C]/25 cursor-pointer focus-ring-dark"
                       >
-                        <span className="inline-flex items-center gap-2.5 bg-[#F6F3EC] text-[#14181A] font-semibold text-[15px] px-5 py-3 min-h-[44px] rounded-sm shadow-md">
+                        <span className="inline-flex items-center gap-2 bg-[#F6F3EC] text-[#14181A] font-semibold text-[14px] px-4 py-2 min-h-[40px] rounded-sm shadow-md">
                           <Play
-                            className="w-4 h-4 fill-[#B5121B] text-[#B5121B]"
+                            className="w-3.5 h-3.5 fill-[#B5121B] text-[#B5121B]"
                             aria-hidden="true"
                           />
                           <span>{content.playLabel}</span>
@@ -176,7 +176,7 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
                 </div>
 
                 <figcaption className="mt-4">
-                  <h3 className="font-display text-[25px] leading-[1.2] text-[#14181A]">
+                  <h3 className="font-display text-[23px] leading-[1.2] text-[#14181A]">
                     {video.title}
                   </h3>
                   <p className="mt-1.5 text-[15px] leading-[1.5] text-[#4A524E]">
@@ -186,6 +186,18 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
               </figure>
             );
           })}
+        </div>
+
+        <div className="mt-10 flex justify-end">
+          <a
+            href={content.channelUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#00743A] hover:text-[#00552B] underline-offset-4 hover:underline py-2 focus-ring-light"
+          >
+            <span>{content.channelLabel}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </section>

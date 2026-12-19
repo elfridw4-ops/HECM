@@ -47,7 +47,7 @@ export const AdmissionsSection: React.FC<AdmissionsSectionProps> = ({
                 <dt className="text-[13px] uppercase tracking-[0.06em] text-[#F6F3EC]/70">
                   {content.feeLabel}
                 </dt>
-                <dd className="mt-1 font-display text-[28px] leading-tight text-[#F6F3EC] tabular-nums">
+                <dd className="mt-1 font-display text-[26px] leading-tight text-[#F6F3EC] tabular-nums">
                   {content.feeValue}
                 </dd>
               </div>
@@ -57,6 +57,21 @@ export const AdmissionsSection: React.FC<AdmissionsSectionProps> = ({
                 </dt>
                 <dd className="mt-1 text-[16px] text-[#F6F3EC]/88">
                   {content.calendarValue}
+                </dd>
+                <dd className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-[#F6F3EC]/82 tabular-nums">
+                  <a
+                    href={content.contactPhoneHref}
+                    className="hover:text-[#F6F3EC] underline-offset-4 hover:underline focus-ring-dark"
+                  >
+                    {content.contactPhone}
+                  </a>
+                  <span aria-hidden="true" className="text-[#F6F3EC]/35">·</span>
+                  <a
+                    href={`mailto:${content.contactEmail}`}
+                    className="hover:text-[#F6F3EC] underline-offset-4 hover:underline focus-ring-dark"
+                  >
+                    {content.contactEmail}
+                  </a>
                 </dd>
               </div>
             </dl>
@@ -76,6 +91,25 @@ export const AdmissionsSection: React.FC<AdmissionsSectionProps> = ({
               >
                 {content.secondaryCta}
               </button>
+            </div>
+
+            <div className="mt-5 pt-4 border-t border-[#F6F3EC]/14 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px]">
+              <a
+                href={content.portalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#F6F3EC]/90 hover:text-white underline underline-offset-4 focus-ring-dark"
+              >
+                {content.portalLabel} ↗
+              </a>
+              <a
+                href={content.elearningUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#F6F3EC]/80 hover:text-white underline underline-offset-4 focus-ring-dark"
+              >
+                {content.elearningLabel} ↗
+              </a>
             </div>
           </div>
         </div>

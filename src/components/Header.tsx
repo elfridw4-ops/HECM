@@ -7,7 +7,6 @@ interface HeaderProps {
   locale: Locale;
   content: SiteContent['header'];
   activeSection: string;
-  onChangeLocale: (next: Locale) => void;
   onOpenEnrol: () => void;
   drawerOpen: boolean;
   onDrawerOpenChange: (open: boolean) => void;
@@ -17,7 +16,6 @@ export const Header: React.FC<HeaderProps> = ({
   locale,
   content,
   activeSection,
-  onChangeLocale,
   onOpenEnrol,
   drawerOpen,
   onDrawerOpenChange,
@@ -142,44 +140,8 @@ export const Header: React.FC<HeaderProps> = ({
             })}
           </nav>
 
-          {/* Zone 3: Language switcher + Primary CTA + Mobile menu trigger */}
+          {/* Zone 3: Primary CTA + Mobile menu trigger */}
           <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-            <div
-              role="group"
-              aria-label={content.langSwitchLabel}
-              className="hidden sm:inline-flex items-center text-[14px] font-medium text-[#4A524E]"
-            >
-              <button
-                type="button"
-                onClick={() => onChangeLocale('fr')}
-                aria-pressed={locale === 'fr'}
-                className={`px-2 py-2 min-h-[44px] min-w-[36px] rounded cursor-pointer focus-ring-light ${
-                  locale === 'fr'
-                    ? 'text-[#14181A] font-semibold underline decoration-[#00743A] decoration-2 underline-offset-4'
-                    : 'text-[#4A524E] hover:text-[#14181A]'
-                }`}
-                style={{ transitionProperty: 'color', transitionDuration: '200ms' }}
-              >
-                FR
-              </button>
-              <span aria-hidden="true" className="text-[#14181A]/25 select-none">
-                |
-              </span>
-              <button
-                type="button"
-                onClick={() => onChangeLocale('en')}
-                aria-pressed={locale === 'en'}
-                className={`px-2 py-2 min-h-[44px] min-w-[36px] rounded cursor-pointer focus-ring-light ${
-                  locale === 'en'
-                    ? 'text-[#14181A] font-semibold underline decoration-[#00743A] decoration-2 underline-offset-4'
-                    : 'text-[#4A524E] hover:text-[#14181A]'
-                }`}
-                style={{ transitionProperty: 'color', transitionDuration: '200ms' }}
-              >
-                EN
-              </button>
-            </div>
-
             <button
               type="button"
               onClick={onOpenEnrol}
@@ -272,39 +234,7 @@ export const Header: React.FC<HeaderProps> = ({
             </nav>
           </div>
 
-          <div className="pt-6 border-t border-[#14181A]/10 space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-[14px] text-[#4A524E]">
-                {locale === 'fr' ? 'Langue' : 'Language'}
-              </span>
-              <div className="inline-flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => onChangeLocale('fr')}
-                  aria-pressed={locale === 'fr'}
-                  className={`min-h-[44px] min-w-[44px] px-3 rounded text-[15px] font-medium cursor-pointer focus-ring-light ${
-                    locale === 'fr'
-                      ? 'bg-[#0B2A1C] text-[#F6F3EC]'
-                      : 'text-[#14181A] hover:bg-[#F6F3EC]'
-                  }`}
-                >
-                  FR
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onChangeLocale('en')}
-                  aria-pressed={locale === 'en'}
-                  className={`min-h-[44px] min-w-[44px] px-3 rounded text-[15px] font-medium cursor-pointer focus-ring-light ${
-                    locale === 'en'
-                      ? 'bg-[#0B2A1C] text-[#F6F3EC]'
-                      : 'text-[#14181A] hover:bg-[#F6F3EC]'
-                  }`}
-                >
-                  EN
-                </button>
-              </div>
-            </div>
-
+          <div className="pt-6 border-t border-[#14181A]/10">
             <button
               type="button"
               onClick={() => {

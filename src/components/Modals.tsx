@@ -55,7 +55,7 @@ export const Modals: React.FC<ModalsProps> = ({
     email: '',
     phone: '',
     cycle: 'licence',
-    campus: campuses[1]?.id ?? 'cadjehoun',
+    campus: campuses[0]?.id ?? 'jericho',
     message: '',
   });
   const [errors, setErrors] = useState<FormFieldErrors>({});
@@ -545,7 +545,7 @@ export const Modals: React.FC<ModalsProps> = ({
                   title={modal.video.title}
                   src={`https://www.youtube-nocookie.com/embed/${modal.video.youtubeId}?autoplay=1&rel=0`}
                   className="w-full h-full border-0"
-                  allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                  allow="autoplay; encrypted-media; picture-in-picture"
                   referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
                 />

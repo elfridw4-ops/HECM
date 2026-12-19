@@ -5,6 +5,9 @@ export interface CampusItem {
   name: string;
   city: string;
   address: string;
+  phone?: string;
+  phoneHref?: string;
+  imageSrc?: string;
   statusNote: string;
   confirmed: boolean;
   /** Coordinates normalized to Benin SVG viewBox (0..400 x 0..540) */
@@ -44,6 +47,7 @@ export interface VoiceVideoData {
   title: string;
   subtitle: string;
   duration: string;
+  date?: string;
   youtubeId: string | null;
   altText: string;
 }
@@ -105,6 +109,13 @@ export interface SiteContent {
     feeValue: string;
     calendarLabel: string;
     calendarValue: string;
+    portalLabel: string;
+    portalUrl: string;
+    elearningLabel: string;
+    elearningUrl: string;
+    contactPhone: string;
+    contactPhoneHref: string;
+    contactEmail: string;
     primaryCta: string;
     secondaryCta: string;
   };
@@ -121,6 +132,8 @@ export interface SiteContent {
     title: string;
     privacyNote: string;
     playLabel: string;
+    channelLabel: string;
+    channelUrl: string;
     items: VoiceVideoData[];
   };
   news: {
@@ -136,7 +149,12 @@ export interface SiteContent {
     columns: Array<{
       id: string;
       title: string;
-      links: Array<{ label: string; href: string; action?: 'enrol' | 'legal' | 'programme' | 'adviser' }>;
+      links: Array<{
+        label: string;
+        href: string;
+        action?: 'enrol' | 'legal' | 'programme' | 'adviser';
+        external?: boolean;
+      }>;
     }>;
     legalLinks: Array<{ id: 'privacy' | 'legal'; label: string }>;
     copyright: string;
@@ -179,74 +197,132 @@ export interface SiteContent {
 
 export const CAMPUSES_BENIN: CampusItem[] = [
   {
+    id: 'jericho',
+    name: 'Campus Jéricho',
+    city: 'Cotonou (Siège)',
+    address: '01 BP 3842 Jéricho, Cotonou',
+    phone: '+229 01 21 32 48 89 / +229 01 95 42 41 71',
+    phoneHref: 'tel:+2290121324889',
+    imageSrc: '/assets/campus/jericho.jpg',
+    statusNote: 'Siège social et campus mère',
+    confirmed: true,
+    svgX: 207.6,
+    svgY: 463.8,
+  },
+  {
     id: 'akpakpa',
     name: 'Campus Akpakpa',
     city: 'Cotonou',
-    address: 'Quartier Akpakpa · Adresse complète à confirmer',
-    statusNote: 'Adresse de rue en cours de vérification',
-    confirmed: false,
-    svgX: 217,
-    svgY: 465,
-  },
-  {
-    id: 'cadjehoun',
-    name: 'Campus Cadjèhoun',
-    city: 'Cotonou',
-    address: 'Quartier Cadjèhoun · 01 BP 3842 Cotonou (siège)',
-    statusNote: 'Boîte postale commune aux campus',
+    address: 'Près de l’église Sainte-Thérèse de l’Enfant-Jésus',
+    phone: '+229 01 63 63 05 60 / +229 01 63 63 05 59',
+    phoneHref: 'tel:+2290163630560',
+    imageSrc: '/assets/campus/akpakpa.jpg',
+    statusNote: 'Campus officiel · hecm-afrique.net',
     confirmed: true,
-    svgX: 204,
-    svgY: 465,
+    svgX: 210.7,
+    svgY: 463.6,
   },
   {
-    id: 'calavi',
+    id: 'abomey-calavi',
     name: 'Campus Abomey-Calavi',
     city: 'Abomey-Calavi',
-    address: 'Axe universitaire · Adresse exacte à confirmer',
-    statusNote: 'Coordonnées exactes à valider',
-    confirmed: false,
-    svgX: 200,
-    svgY: 453,
+    address: 'Gbodjè, face aux 50 villas',
+    phone: '+229 01 63 63 05 68 / +229 01 63 63 05 67',
+    phoneHref: 'tel:+2290163630568',
+    imageSrc: '/assets/campus/abomey-calavi.jpg',
+    statusNote: 'Campus officiel · hecm-afrique.net',
+    confirmed: true,
+    svgX: 203.1,
+    svgY: 457.7,
+  },
+  {
+    id: 'atrokpocodji',
+    name: 'Campus Atrokpocodji',
+    city: 'Abomey-Calavi',
+    address: 'Carrefour du Séminaire Saint-Jean-Eudes',
+    phone: '+229 01 63 63 05 68 / +229 01 63 63 05 67',
+    phoneHref: 'tel:+2290163630568',
+    imageSrc: '/assets/campus/atrokpocodji.jpg',
+    statusNote: 'Campus officiel · hecm-afrique.net',
+    confirmed: true,
+    svgX: 199.1,
+    svgY: 460.9,
   },
   {
     id: 'porto-novo',
     name: 'Campus Porto-Novo',
     city: 'Porto-Novo',
-    address: 'Centre-ville · Adresse exacte à confirmer',
-    statusNote: 'Coordonnées exactes à valider',
-    confirmed: false,
-    svgX: 227,
-    svgY: 455,
+    address: 'Quartier Avakpa',
+    phone: '+229 01 63 63 05 51 / +229 01 95 15 02 45',
+    phoneHref: 'tel:+2290163630551',
+    imageSrc: '/assets/campus/porto-novo.jpg',
+    statusNote: 'Campus officiel · hecm-afrique.net',
+    confirmed: true,
+    svgX: 223.0,
+    svgY: 454.1,
   },
   {
     id: 'bohicon',
     name: 'Campus Bohicon',
     city: 'Bohicon',
-    address: 'Zou · Adresse exacte à confirmer',
-    statusNote: 'Coordonnées exactes à valider',
-    confirmed: false,
-    svgX: 184,
-    svgY: 404,
+    address: 'Face au Lycée Technique',
+    phone: '+229 01 63 63 05 64 / +229 01 63 63 05 62',
+    phoneHref: 'tel:+2290163630564',
+    imageSrc: '/assets/campus/bohicon.jpg',
+    statusNote: 'Campus officiel · hecm-afrique.net',
+    confirmed: true,
+    svgX: 182.1,
+    svgY: 404.4,
   },
   {
-    id: 'lokossa',
-    name: 'Campus Lokossa',
-    city: 'Lokossa',
-    address: 'Mono · Adresse exacte à confirmer',
-    statusNote: 'Coordonnées exactes à valider',
-    confirmed: false,
-    svgX: 161,
-    svgY: 448,
+    id: 'aplahoue',
+    name: 'Campus Aplahoué',
+    city: 'Aplahoué',
+    address: 'Département du Couffo · Ligne à confirmer',
+    imageSrc: '/assets/campus/aplahoue.jpg',
+    statusNote: 'Campus officiel · Contact local à confirmer',
+    confirmed: true,
+    svgX: 153.8,
+    svgY: 422.3,
   },
   {
     id: 'parakou',
     name: 'Campus Parakou',
     city: 'Parakou',
-    address: 'Borgou · Adresse exacte à confirmer',
-    statusNote: 'Coordonnées exactes à valider',
-    confirmed: false,
-    svgX: 223,
-    svgY: 247,
+    address: 'Quartier Wansirou',
+    phone: '+229 01 95 96 44 97 / +229 01 63 63 05 58',
+    phoneHref: 'tel:+2290195964497',
+    imageSrc: '/assets/campus/parakou.jpg',
+    statusNote: 'Campus officiel · hecm-afrique.net',
+    confirmed: true,
+    svgX: 223.1,
+    svgY: 246.9,
+  },
+  {
+    id: 'natitingou',
+    name: 'Campus Natitingou',
+    city: 'Natitingou',
+    address: 'Département de l’Atacora',
+    phone: '+229 01 63 63 05 36 / +229 01 55 50 66 68',
+    phoneHref: 'tel:+2290163630536',
+    imageSrc: '/assets/campus/natitingou.jpg',
+    statusNote: 'Campus officiel · hecm-afrique.net',
+    confirmed: true,
+    svgX: 132.1,
+    svgY: 176.3,
+  },
+  {
+    id: 'kandi',
+    name: 'Campus Kandi',
+    city: 'Kandi',
+    address: 'Département de l’Alibori',
+    phone: '+229 01 63 63 05 55 / +229 01 63 63 05 53',
+    phoneHref: 'tel:+2290163630555',
+    imageSrc: '/assets/campus/kandi.jpg',
+    statusNote: 'Campus officiel · hecm-afrique.net',
+    confirmed: true,
+    svgX: 245.5,
+    svgY: 115.7,
   },
 ];
 
@@ -286,8 +362,8 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       stats: [
         { value: '25+', label: 'années d’existence (depuis 1999)' },
         { value: '50 000+', label: 'apprenants formés' },
-        { value: '07–10', label: 'campus au Bénin (à confirmer)' },
-        { value: '25+', label: 'programmes annoncés' },
+        { value: '10', label: 'campus officiels au Bénin' },
+        { value: '20', label: 'filières Licence & Master vérifiées' },
       ],
       graphicAlt:
         'Composition institutionnelle HECM — École Leader sur fond Vert Nuit avec motif de rosace du Passeport.',
@@ -303,7 +379,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           badge: 'Étape 01 · Bénin',
           title: 'Licence.',
           description:
-            'Une formation orientée emploi, au plus près de chez vous.',
+            'Une formation orientée emploi et certifiée (centre de test ICDL), au plus près de chez vous.',
           stampTop: 'VALIDÉ · ÉTAPE 01',
           stampWord: 'LICENCE',
           scrollTarget: 0.32,
@@ -313,7 +389,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           badge: 'Étape 02 · Réseau',
           title: 'Stage ou alternance.',
           description:
-            'Entreprises et partenaires, dès le premier cycle.',
+            'Entreprises et partenaires (membre de la CCIB), dès le premier cycle.',
           stampTop: 'VALIDÉ · ÉTAPE 02',
           stampWord: 'STAGE',
           scrollTarget: 0.5,
@@ -323,7 +399,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           badge: 'Étape 03 · International',
           title: 'Master ou mobilité.',
           description:
-            'Poursuivre ses études, ici ou à l’étranger.',
+            'Master professionnel ou mobilité internationale 1‑2‑1 avec l’Université Polytechnique de Shandong (Chine).',
           stampTop: 'VALIDÉ · ÉTAPE 03',
           stampWord: 'MASTER',
           scrollTarget: 0.68,
@@ -350,71 +426,72 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       kicker: 'Formations',
       title: 'Trouvez la formation qui mène quelque part.',
       catalogNote:
-        'La liste détaillée des spécialités par campus est publiée après confirmation annuelle du secrétariat académique.',
+        'Cours en présentiel (jour et soir) ou en e-learning sur hecm-elearning.net. Centre de test ICDL accrédité (compétences numériques) et membre de la Chambre de Commerce et d’Industrie du Bénin (CCIB).',
       cards: [
         {
           id: 'licence',
           title: 'Licence',
           tagline:
-            'Le premier cycle, bâti sur les compétences attendues par les entreprises.',
-          durationLabel: 'Durée',
-          durationValue: '3 ans (6 semestres · à confirmer par filière)',
-          fieldsLabel: 'Domaines',
-          fieldsValue: 'Commerce, Gestion, Finance, Informatique, Droit',
-          feesLabel: 'Frais',
-          feesValue: 'Droit d’inscription 35 000 F CFA (scolarité à valider)',
-          ctaLabel: 'Découvrir les parcours',
+            'Le premier cycle (13 filières officielles), bâti sur les compétences attendues par les entreprises.',
+          durationLabel: 'Durée & mode',
+          durationValue: '3 ans (BAC+3) · Présentiel jour/soir ou e-learning',
+          fieldsLabel: 'Filières',
+          fieldsValue: 'FCA, BFA, MCC, GRH, TL, EGP, TH, JL, AD, GI, RIT, CQGA, AB',
+          feesLabel: 'Frais indicatifs',
+          feesValue: 'Inscription 35 000 F CFA · Scolarité env. 415 000 à 436 000 F CFA/an (à confirmer)',
+          ctaLabel: 'Découvrir les 13 filières',
           details: [
-            'Tronc commun méthodologique et outils professionnels dès la L1.',
-            'Projets appliqués et mise en situation professionnelle encadrée.',
-            'Stage obligatoire intégré au cursus avant la soutenance de fin de cycle.',
+            'Gestion & finance : Finance Comptabilité et Audit (FCA), Banque Finance et Assurance (BFA), Marketing Communication et Commerce (MCC), Gestion des Ressources Humaines (GRH), Transport et Logistique (TL), Entrepreneuriat et Gestion des Projets (EGP).',
+            'Services & communication : Tourisme et Hôtellerie (TH), Journalisme (JL), Assistant de Direction (AD).',
+            'Sciences & technologies : Génie Informatique (GI), Réseaux Informatiques et Télécommunications (RIT), Contrôle Qualité Génie Agroalimentaire (CQGA), Analyses Biomédicales (AB).',
           ],
           outcomes: [
-            'Insertion directe sur des fonctions opérationnelles',
-            'Poursuite en Master professionnel ou mobilité académique',
+            'Certification numérique ICDL et stage obligatoire intégré',
+            'Insertion opérationnelle ou poursuite en Master / mobilité 1‑2‑1',
           ],
         },
         {
           id: 'master',
           title: 'Master',
           tagline:
-            'Se spécialiser et viser un poste de responsabilité.',
-          durationLabel: 'Durée',
-          durationValue: '2 ans (4 semestres · à confirmer par filière)',
-          fieldsLabel: 'Domaines',
-          fieldsValue: 'Management, Audit, Marketing stratégique, Systèmes d’information',
+            'Se spécialiser parmi 7 parcours professionnels et viser un poste de responsabilité.',
+          durationLabel: 'Durée & mode',
+          durationValue: '2 ans (BAC+5) · Présentiel soir ou e-learning',
+          fieldsLabel: 'Spécialités',
+          fieldsValue: 'Audit, Marketing, Projets, RH, Banque, Fiscalité, Génie Informatique',
           feesLabel: 'Frais',
-          feesValue: 'Grille tarifaire à confirmer auprès de l’administration',
-          ctaLabel: 'Découvrir les parcours',
+          feesValue: 'Selon spécialité · Échelonnement à confirmer auprès de la scolarité',
+          ctaLabel: 'Découvrir les 7 spécialités',
           details: [
-            'Séminaires animés par des praticiens et enseignants permanents.',
-            'Études de cas sectorielles ancrées dans le tissu économique ouest-africain.',
-            'Mémoire professionnel et accompagnement vers les fonctions d’encadrement.',
+            'Audit et Contrôle de Gestion · Marketing Stratégique et Publicité · Management des Projets.',
+            'Administration et Gestion des Ressources Humaines · Banque et Assurance · Fiscalité.',
+            'Génie Informatique, encadrement par docteurs permanents et mémoire professionnel.',
           ],
           outcomes: [
-            'Postes de cadre, chef de projet, auditeur ou analyste',
-            'Accès au réseau des diplômés et partenaires entreprises',
+            'Postes de cadre, chef de projet, auditeur, fiscaliste ou ingénieur SI',
+            'Réseau des anciens (50 000+ formés) et entreprises partenaires CCIB',
           ],
         },
         {
           id: 'toutes',
-          title: 'Toutes les filières',
+          title: 'Mobilité & e-learning',
           tagline:
-            'Plus de 25 programmes annoncés pour répondre aux besoins du marché.',
-          durationLabel: 'Durée',
-          durationValue: 'Parcours Licence & Master (à renseigner par filière)',
-          fieldsLabel: 'Domaines',
-          fieldsValue: 'Catalogue complet en cours de consolidation officielle',
-          feesLabel: 'Frais',
-          feesValue: 'À valider selon le cycle et le campus d’affectation',
-          ctaLabel: 'Découvrir les parcours',
+            'Ouverture internationale, plateforme à distance et nouveau laboratoire LACQE.',
+          durationLabel: 'Dispositif',
+          durationValue: 'Formule 1‑2‑1 Chine · Plateforme hecm-elearning.net',
+          fieldsLabel: 'Partenariat 2026',
+          fieldsValue: 'Université Polytechnique de Shandong (robotique & informatique)',
+          feesLabel: 'Orientation',
+          feesValue: 'Conditions détaillées auprès du siège (Jéricho, Cotonou)',
+          ctaLabel: 'Voir le dispositif complet',
           details: [
-            'La liste exhaustive et les maquettes pédagogiques actualisées sont communiquées par le secrétariat général.',
-            'Les filtres par domaine seront activés dès validation officielle du répertoire complet.',
+            'Programme international 1‑2‑1 : 1re année à HECM (fondamentaux, chinois, anglais), 2 ans à l’Université Polytechnique de Shandong (Chine), puis diplomation — première cohorte de 6 étudiants partie fin août 2026.',
+            'Plateforme officielle e-learning (hecm-elearning.net) permettant de suivre les cours à distance.',
+            'Laboratoire d’analyses des eaux LACQE inauguré fin 2025 pour la pratique scientifique.',
           ],
           outcomes: [
-            'Orientation personnalisée avec un conseiller d’admission',
-            'Pré-inscription en ligne ouverte pour la prochaine rentrée',
+            'Expérience internationale et double culture académique',
+            'Accompagnement à l’inscription via le portail officiel HECM',
           ],
         },
       ],
@@ -429,41 +506,48 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           num: '01',
           title: 'Choisir sa filière.',
           description:
-            'Comparer les parcours, les durées et les débouchés.',
+            'Comparer les 13 Licences, 7 Masters, la formule e-learning et la mobilité 1‑2‑1.',
         },
         {
           num: '02',
           title: 'Préparer son dossier.',
           description:
-            'Les pièces à fournir, listées une fois, clairement.',
+            'Diplôme / attestation, relevés de notes et pièces d’état civil selon le cycle.',
         },
         {
           num: '03',
           title: 'S’inscrire en ligne.',
           description:
-            'Le portail d’inscription, accessible depuis chaque page.',
+            'Dépôt sur le portail officiel HECM ou pré-inscription rapide ci-dessous.',
         },
         {
           num: '04',
           title: 'Rejoindre la rentrée.',
           description:
-            'Accueil, intégration et début des cours.',
+            'Accueil sur l’un des 10 campus, journée d’intégration et début des cours.',
         },
       ],
       feeLabel: 'Droit d’inscription',
-      feeValue: '35 000 F CFA (tarif de référence à valider)',
-      calendarLabel: 'Calendrier',
-      calendarValue: 'Dates de rentrée à confirmer par le secrétariat',
-      primaryCta: 'S’inscrire en ligne',
+      feeValue: '35 000 F CFA (scolarité indicative : env. 415 000–436 000 F CFA/an, à confirmer)',
+      calendarLabel: 'Siège & scolarité',
+      calendarValue: '01 BP 3842 Jéricho, Cotonou · Dates exactes selon la filière',
+      portalLabel: 'Portail officiel d’inscription',
+      portalUrl: 'https://hecm.inscription.africawebstudent.org/',
+      elearningLabel: 'Plateforme e-learning',
+      elearningUrl: 'https://www.hecm-elearning.net',
+      contactPhone: '+229 01 21 32 48 89',
+      contactPhoneHref: 'tel:+2290121324889',
+      contactEmail: 'contact@hecm-afrique.net',
+      primaryCta: 'Pré-inscription rapide',
       secondaryCta: 'Parler à un conseiller',
     },
     campus: {
       kicker: 'Campus',
       title: 'Près de chez vous, partout au Bénin.',
       adminNote:
-        'Note d’inventaire : 7 implantations figurent au registre courant (10 annoncées sur d’autres supports). Seules les localités identifiées sont listées ci-dessus ; les adresses de rue exactes seront affichées après confirmation du siège (01 BP 3842 Cotonou).',
-      mapAriaLabel: 'Carte géographique du Bénin présentant les campus HECM',
-      registerHeading: 'Registre des campus au Bénin',
+        'Les 10 campus et leurs lignes directes proviennent du registre officiel hecm-afrique.net (siège : 01 BP 3842 Jéricho, Cotonou). Le numéro local d’Aplahoué reste à confirmer.',
+      mapAriaLabel: 'Carte géographique du Bénin présentant les 10 campus officiels HECM',
+      registerHeading: 'Registre officiel des 10 campus HECM au Bénin',
       items: CAMPUSES_BENIN,
     },
     voices: {
@@ -472,12 +556,41 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       privacyNote:
         'Lecture protégée : le lecteur YouTube ne se charge qu’au clic sur « Lire ».',
       playLabel: 'Lire',
+      channelLabel: 'Voir la chaîne YouTube officielle (@hecmofficiel5368)',
+      channelUrl: 'https://www.youtube.com/@hecmofficiel5368',
       items: [
+        {
+          id: 'partenariat-shandong',
+          title: 'Partenariat HECM — Université polytechnique de Shandong',
+          subtitle: 'Présentation du programme de mobilité 1‑2‑1 vers la Chine (robotique et systèmes informatiques).',
+          duration: 'Mobilité',
+          date: 'Sept. 2026',
+          youtubeId: 'EB2Yi1I3cY4',
+          altText: 'Aperçu vidéo : Partenariat HECM — Université polytechnique de Shandong',
+        },
+        {
+          id: 'laboratoire-lacqe',
+          title: 'Inauguration du laboratoire LACQE',
+          subtitle: 'Ouverture du laboratoire d’analyses des eaux au service des filières scientifiques et agroalimentaires.',
+          duration: 'Campus',
+          date: 'Déc. 2025',
+          youtubeId: 'NHW1vj9w79A',
+          altText: 'Aperçu vidéo : Inauguration du laboratoire LACQE à HECM',
+        },
+        {
+          id: 'soiree-excellence-26',
+          title: 'Soirée de l’Excellence — 26ème édition',
+          subtitle: 'Célébration annuelle des majors de promotion, des partenaires et du réseau HECM.',
+          duration: 'Gala',
+          date: 'Oct. 2025',
+          youtubeId: 'qYo2CTRsoZA',
+          altText: 'Aperçu vidéo : Soirée de l’Excellence HECM — 26ème édition',
+        },
         {
           id: 'journee-integration',
           title: 'Journée d’intégration — 19ème édition',
           subtitle: 'Accueil des nouveaux étudiants, découvertes des parcours et vie associative.',
-          duration: 'Vidéo 01',
+          duration: 'Intégration',
           youtubeId: 'exncmWZexro',
           altText: 'Aperçu vidéo : HECM — Journée d’intégration 19ème édition',
         },
@@ -485,15 +598,15 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           id: 'soiree-excellence',
           title: 'Soirée de l’Excellence — 19ème édition',
           subtitle: 'Mise à l’honneur des majors de promotion et du réseau des diplômés.',
-          duration: 'Vidéo 02',
+          duration: 'Archive',
           youtubeId: 'jnQbhPRzCjg',
           altText: 'Aperçu vidéo : HECM — 19ème édition de la Soirée de l’Excellence',
         },
         {
           id: 'campus-porto-novo',
           title: 'Campus de Porto-Novo',
-          subtitle: 'Immersion au sein des infrastructures académiques de l’École Leader à Porto-Novo.',
-          duration: 'Vidéo 03',
+          subtitle: 'Immersion au sein des infrastructures académiques de l’École Leader à Porto-Novo (Avakpa).',
+          duration: 'Visite',
           youtubeId: 'xKM3KOu0iAw',
           altText: 'Aperçu vidéo : Campus HECM Porto-Novo',
         },
@@ -505,7 +618,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       readLabel: 'Lire',
       allNewsLabel: 'Toutes les actualités',
       archiveNote:
-        'Dépêches issues du site institutionnel (mai 2024) dans l’attente des prochaines publications du secrétariat.',
+        'Dépêches vérifiées sur hecm-afrique.net (actualités n°16, 17 et 18) dans l’attente des prochains communiqués du secrétariat.',
       articles: [
         {
           id: 'soiree-hecm-24',
@@ -514,12 +627,12 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           date: 'Mai 2024',
           category: 'Vie étudiante',
           excerpt:
-            'Étudiants, anciens diplômés et partenaires se sont réunis pour célébrer la 24ème édition annuelle de la soirée HECM.',
+            'Parrainée par Christian Mondjenagni (PDG d’ETE SA — eau minérale FIFA de Sainte Luce), la 24ème soirée a réuni étudiants, diplômés et partenaires.',
           imageSrc: '/assets/actualites/24eme-edition-soiree-hecm.jpg',
           altText: 'Célébration du jubilé d’argent 1999-2024 et 24ème édition de la soirée HECM',
           fullText: [
-            'La 24ème édition de la soirée HECM a rassemblé les promotions en cours, le corps enseignant et les représentants du tissu économique béninois autour d’un temps fort de cohésion et de valorisation des talents.',
-            'Cet événement annuel met en lumière les projets portés par les associations étudiantes et renforce le lien entre les campus et les anciens diplômés.',
+            'Tenue le 28 octobre 2023 (dépêche publiée en mai 2024), la 24ème édition de la soirée HECM était parrainée par M. Christian Mondjenagni, PDG de Eau et Technologie Environnement (ETE SA), productrice de l’eau minérale FIFA de Sainte Luce (certifiée ISO 22000:2018 à Tori-Bossito).',
+            'À cette occasion, le partenaire s’est engagé à accueillir des étudiants de l’École Leader en stage au sein de ses équipes, illustrant le lien concret entre les campus et le tissu industriel béninois.',
           ],
         },
         {
@@ -528,27 +641,27 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           date: 'Mai 2024',
           category: 'Corps professoral',
           excerpt:
-            'L’établissement renforce son encadrement académique avec l’arrivée de deux jeunes docteurs au sein du corps permanent.',
+            'Les Drs Clabessi Toussaint (HECM Kandi) et Lokonon Ezéchiel (HECM Akpakpa) ont prêté serment devant le conseil scientifique.',
           imageSrc: '/assets/actualites/recrutement-enseignants-docteurs.jpg',
           altText: 'Remise officielle de distinctions aux deux docteurs permanents recrutés à HECM',
           fullText: [
-            'Dans le cadre du renforcement continu de la qualité pédagogique, HECM accueille deux nouveaux enseignants-chercheurs titulaires d’un doctorat pour accompagner les cycles Licence et Master.',
-            'Leur intégration consolide l’encadrement des travaux de recherche appliquée et des mémoires de fin de cycle.',
+            'La prestation de serment a été reçue par le Dr Pascal Agbangnan, Maître de Conférences CAMES et vice-président du conseil scientifique de HECM — École Leader.',
+            'Le Dr Clabessi Toussaint (sciences de gestion) est nommé directeur des études à HECM Kandi et le Dr Lokonon Ezéchiel (économie industrielle) prend la direction des études à HECM Akpakpa, renforçant l’encadrement des cycles Licence et Master.',
           ],
         },
         {
           id: 'mobilisation-2m',
           title:
-            'Les étudiants de l’École Leader mobilisent plus de 2 millions de FCFA',
+            'Les étudiants mobilisent 2 047 500 FCFA pour le Fonds Zéro Palu',
           date: 'Mai 2024',
           category: 'Engagement',
           excerpt:
-            'Une initiative solidaire pilotée par les étudiants de l’École Leader a permis de réunir plus de 2 millions de FCFA.',
+            'En lien avec Speak Up Africa et le PNLP, les promotions de l’École Leader ont réuni 2 047 500 FCFA contre le paludisme.',
           imageSrc: '/assets/actualites/mobilisation-etudiants-hecm.jpg',
           altText: 'Présentation à la presse de l’initiative solidaire menée avec HECM — École Leader',
           fullText: [
-            'Portée par les représentants étudiants sur les différents campus, cette campagne de solidarité a dépassé les 2 millions de FCFA mobilisés grâce à l’implication collective des promotions.',
-            'Cette action illustre la place accordée à la responsabilité citoyenne et à la conduite de projets concrets dès le premier cycle.',
+            'Représentés lors du discours officiel par Halil Bakary, les étudiants de l’École Leader ont mobilisé la somme de 2 047 500 FCFA au profit du Fonds Zéro Palu.',
+            'Conduite en lien avec Speak Up Africa et le Programme National de Lutte contre le Paludisme (PNLP), cette campagne illustre l’engagement citoyen porté par les promotions sur les différents campus.',
           ],
         },
       ],
@@ -560,36 +673,54 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           id: 'formations',
           title: 'Formations',
           links: [
-            { label: 'Licence', href: '#formations' },
-            { label: 'Master', href: '#formations' },
-            { label: 'Toutes les filières', href: '#formations' },
+            { label: 'Licence (13 filières)', href: '#formations' },
+            { label: 'Master (7 spécialités)', href: '#formations' },
+            {
+              label: 'Plateforme e-learning',
+              href: 'https://www.hecm-elearning.net',
+              external: true,
+            },
           ],
         },
         {
           id: 'admissions',
           title: 'Admissions',
           links: [
-            { label: 'Étapes', href: '#admissions' },
-            { label: 'Calendrier', href: '#admissions' },
-            { label: 'S’inscrire en ligne', href: '#admissions', action: 'enrol' },
+            { label: 'Étapes d’admission', href: '#admissions' },
+            {
+              label: 'Portail officiel d’inscription',
+              href: 'https://hecm.inscription.africawebstudent.org/',
+              external: true,
+            },
+            { label: 'Pré-inscription rapide', href: '#admissions', action: 'enrol' },
           ],
         },
         {
           id: 'ecole',
           title: 'École',
           links: [
-            { label: 'Présentation', href: '#passeport' },
-            { label: 'Campus', href: '#campus' },
+            { label: 'Passeport HECM', href: '#passeport' },
+            { label: 'Les 10 campus', href: '#campus' },
             { label: 'Actualités', href: '#actualites' },
+            {
+              label: 'Chaîne YouTube officielle',
+              href: 'https://www.youtube.com/@hecmofficiel5368',
+              external: true,
+            },
           ],
         },
         {
           id: 'contact',
           title: 'Contact',
           links: [
-            { label: 'Téléphone (à valider)', href: '#admissions', action: 'adviser' },
-            { label: 'E-mail (à valider)', href: '#admissions', action: 'adviser' },
-            { label: 'Webmail', href: '#admissions', action: 'adviser' },
+            { label: '+229 01 21 32 48 89', href: 'tel:+2290121324889' },
+            { label: '+229 01 95 42 41 71', href: 'tel:+2290195424171' },
+            { label: 'contact@hecm-afrique.net', href: 'mailto:contact@hecm-afrique.net' },
+            {
+              label: 'hecm-afrique.net',
+              href: 'https://www.hecm-afrique.net',
+              external: true,
+            },
           ],
         },
       ],
@@ -606,7 +737,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         'Déposez votre demande de pré-inscription pour recevoir la liste des pièces justificatives et confirmer votre campus.',
       adviserTitle: 'Parler à un conseiller',
       adviserSubtitle:
-        'Posez votre question sur les filières, le calendrier ou les droits d’inscription (35 000 F CFA à confirmer).',
+        'Posez votre question sur les filières, le calendrier ou les droits d’inscription (35 000 F CFA). Ou appelez le +229 01 21 32 48 89.',
       fullNameLabel: 'Nom et prénoms',
       fullNamePlaceholder: 'Ex. : Afiavi Kouassi',
       emailLabel: 'Adresse e-mail',
@@ -635,14 +766,14 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       ],
       legalTitle: 'Mentions légales',
       legalBody: [
-        'Éditeur : HECM — École Leader (Haute École de Commerce et de Management), fondée en 1999.',
-        'Adresse postale du siège : 01 BP 3842 Cotonou, République du Bénin. Les coordonnées téléphoniques, e-mails officiels et textes réglementaires finaux sont en cours de validation par la direction et un conseil juridique local.',
+        'Éditeur : HECM — École Leader (Haute École de Commerce et de Management), fondée en 1999 par Aké Natondé. Membre de la Chambre de Commerce et d’Industrie du Bénin (CCIB) et centre de test accrédité ICDL.',
+        'Siège social : 01 BP 3842 Jéricho, Cotonou, République du Bénin. Téléphones : +229 01 21 32 48 89 / +229 01 95 42 41 71 · E-mail : contact@hecm-afrique.net · Site officiel : hecm-afrique.net.',
       ],
       youtubeNotice:
         'Lecteur youtube-nocookie.com prêt : dès que l’identifiant officiel de la vidéo YouTube ou TikTok du campus est renseigné par l’administration, le flux vidéo se charge ici uniquement après ce clic.',
       openChannelLabel: 'Fermer l’aperçu vidéo',
-      programmeModalOutcomes: 'Débouchés visés',
-      programmeModalModules: 'Points clés du parcours',
+      programmeModalOutcomes: 'Débouchés & atouts',
+      programmeModalModules: 'Filières & points clés du parcours',
     },
   },
   en: {
@@ -840,6 +971,13 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       feeValue: '35,000 CFA francs (to be confirmed)',
       calendarLabel: 'Calendar',
       calendarValue: 'Intake dates to be provided by the secretariat',
+      portalLabel: 'Official enrolment portal',
+      portalUrl: 'https://hecm.inscription.africawebstudent.org/',
+      elearningLabel: 'E-learning platform',
+      elearningUrl: 'https://www.hecm-elearning.net',
+      contactPhone: '+229 01 21 32 48 89',
+      contactPhoneHref: 'tel:+2290121324889',
+      contactEmail: 'contact@hecm-afrique.net',
       primaryCta: 'Enrol online',
       secondaryCta: 'Speak to an adviser',
     },
@@ -847,18 +985,10 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       kicker: 'Campuses',
       title: 'Close to you, across Benin.',
       adminNote:
-        'Inventory note: 7 campuses are listed in the current register (10 mentioned on other pages). Exact street addresses will be published once confirmed by headquarters (01 BP 3842 Cotonou).',
-      mapAriaLabel: 'Geographic map of Benin showing HECM campuses',
-      registerHeading: 'Benin campus register',
-      items: CAMPUSES_BENIN.map((c) => ({
-        ...c,
-        address: c.confirmed
-          ? 'Cadjèhoun District · 01 BP 3842 Cotonou (HQ)'
-          : `${c.city} · Exact street address to be confirmed`,
-        statusNote: c.confirmed
-          ? 'Shared postal box across campuses'
-          : 'Street coordinates awaiting verification',
-      })),
+        'All 10 campuses and direct lines come from the official hecm-afrique.net directory (HQ: 01 BP 3842 Jéricho, Cotonou).',
+      mapAriaLabel: 'Geographic map of Benin showing the 10 official HECM campuses',
+      registerHeading: 'Official Benin campus register',
+      items: CAMPUSES_BENIN,
     },
     voices: {
       kicker: 'School voices',
@@ -866,12 +996,41 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       privacyNote:
         'Privacy-first playback: the YouTube player loads only when you click “Play”.',
       playLabel: 'Play',
+      channelLabel: 'Official YouTube channel (@hecmofficiel5368)',
+      channelUrl: 'https://www.youtube.com/@hecmofficiel5368',
       items: [
+        {
+          id: 'partenariat-shandong',
+          title: 'HECM — Shandong Polytechnic University Partnership',
+          subtitle: 'Overview of the 1-2-1 mobility track to China.',
+          duration: 'Mobility',
+          date: 'Sept. 2026',
+          youtubeId: 'EB2Yi1I3cY4',
+          altText: 'Video preview: HECM — Shandong Polytechnic University',
+        },
+        {
+          id: 'laboratoire-lacqe',
+          title: 'LACQE Laboratory Inauguration',
+          subtitle: 'Launch of the water analysis laboratory for science tracks.',
+          duration: 'Campus',
+          date: 'Dec. 2025',
+          youtubeId: 'NHW1vj9w79A',
+          altText: 'Video preview: LACQE laboratory inauguration at HECM',
+        },
+        {
+          id: 'soiree-excellence-26',
+          title: 'Evening of Excellence — 26th Edition',
+          subtitle: 'Celebrating top graduates, partners and the HECM community.',
+          duration: 'Gala',
+          date: 'Oct. 2025',
+          youtubeId: 'qYo2CTRsoZA',
+          altText: 'Video preview: HECM 26th Evening of Excellence',
+        },
         {
           id: 'journee-integration',
           title: 'Integration Day — 19th Edition',
           subtitle: 'Welcoming incoming students, academic orientation and campus associations.',
-          duration: 'Video 01',
+          duration: 'Student life',
           youtubeId: 'exncmWZexro',
           altText: 'Video preview: HECM — 19th Integration Day',
         },
@@ -879,7 +1038,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           id: 'soiree-excellence',
           title: 'Evening of Excellence — 19th Edition',
           subtitle: 'Honouring top graduating cohorts and connecting them with the alumni network.',
-          duration: 'Video 02',
+          duration: 'Archive',
           youtubeId: 'jnQbhPRzCjg',
           altText: 'Video preview: HECM — 19th Evening of Excellence',
         },
@@ -887,7 +1046,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           id: 'campus-porto-novo',
           title: 'Porto-Novo Campus',
           subtitle: 'Inside the academic facilities of École Leader in Porto-Novo.',
-          duration: 'Video 03',
+          duration: 'Tour',
           youtubeId: 'xKM3KOu0iAw',
           altText: 'Video preview: HECM Porto-Novo Campus',
         },

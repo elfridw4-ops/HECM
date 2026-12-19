@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Locale, SITE_CONTENT } from './i18n/content';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -11,16 +11,8 @@ import { NewsSection } from './components/NewsSection';
 import { Footer } from './components/Footer';
 import { ActiveModal, Modals } from './components/Modals';
 
-function getInitialLocale(): Locale {
-  if (typeof window === 'undefined') return 'fr';
-  const params = new URLSearchParams(window.location.search);
-  const q = params.get('lang');
-  if (q === 'en' || q === 'fr') return q;
-  return 'fr';
-}
-
 export default function App() {
-  const [locale, setLocale] = useState<Locale>(getInitialLocale);
+  const locale: Locale = 'fr';
   const [activeSection, setActiveSection] = useState<string>('');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [modal, setModal] = useState<ActiveModal>(null);
@@ -38,19 +30,11 @@ export default function App() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Sync <html lang> and document <title> with active locale
+  // Sync <html lang> and document <title>
   useEffect(() => {
     document.documentElement.lang = locale;
     document.title = content.meta.title;
   }, [locale, content.meta.title]);
-
-  // Persist locale in URL (?lang=)
-  const handleChangeLocale = useCallback((next: Locale) => {
-    setLocale(next);
-    const url = new URL(window.location.href);
-    url.searchParams.set('lang', next);
-    window.history.replaceState({}, '', url.toString());
-  }, []);
 
   // Track visible section for header aria-current="page"
   useEffect(() => {
@@ -102,7 +86,6 @@ export default function App() {
         locale={locale}
         content={content.header}
         activeSection={activeSection}
-        onChangeLocale={handleChangeLocale}
         onOpenEnrol={() => setModal({ type: 'enrol' })}
         drawerOpen={drawerOpen}
         onDrawerOpenChange={setDrawerOpen}
@@ -158,9 +141,7 @@ export default function App() {
 
       <div {...(isOverlayOpen ? { inert: true as unknown as boolean } : {})}>
         <Footer
-          locale={locale}
           content={content.footer}
-          onChangeLocale={handleChangeLocale}
           onOpenEnrol={() => setModal({ type: 'enrol' })}
           onOpenAdviser={() => setModal({ type: 'adviser' })}
           onOpenLegal={(kind) => setModal({ type: 'legal', kind })}

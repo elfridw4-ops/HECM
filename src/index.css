@@ -226,6 +226,13 @@ main[id] {
   overflow: hidden;
 }
 
+@media (min-width: 1024px) {
+  .accordion-panel {
+    display: block;
+    grid-template-rows: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
