@@ -52,6 +52,16 @@ export interface VoiceVideoData {
   altText: string;
 }
 
+export interface ShortReelData {
+  id: string;
+  title: string;
+  campus: string;
+  tag: string;
+  posterSrc: string;
+  youtubeId: string;
+  altText: string;
+}
+
 export interface SiteContent {
   meta: {
     title: string;
@@ -86,6 +96,10 @@ export interface SiteContent {
       stampTop: string;
       stampWord: string;
       scrollTarget: number;
+      imageSrc: string;
+      altText: string;
+      photoCaption: string;
+      proofHighlight: string;
     }>;
     primaryCta: string;
     secondaryCta: string;
@@ -132,6 +146,13 @@ export interface SiteContent {
     title: string;
     privacyNote: string;
     playLabel: string;
+    closePlayerLabel: string;
+    reelsTitle: string;
+    tiktokBannerTitle: string;
+    tiktokBannerNote: string;
+    tiktokLinks: Array<{ label: string; href: string }>;
+    reels: ShortReelData[];
+    reportsTitle: string;
     channelLabel: string;
     channelUrl: string;
     items: VoiceVideoData[];
@@ -372,7 +393,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       kicker: 'Passeport HECM',
       title: 'Un parcours, pas seulement un diplôme.',
       intro:
-        'Chaque étape de votre parcours est validée, de la Licence à votre premier poste.',
+        'Chaque étape est balisée sur nos campus et documentée jusqu’à l’insertion professionnelle.',
       steps: [
         {
           index: '01',
@@ -383,6 +404,10 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           stampTop: 'VALIDÉ · ÉTAPE 01',
           stampWord: 'LICENCE',
           scrollTarget: 0.32,
+          imageSrc: '/assets/passeport/etape-01-licence.jpg',
+          altText: 'Étudiants en uniforme officiel HECM sur le campus au Bénin',
+          photoCaption: 'Promotion de premier cycle sur les campus HECM au Bénin.',
+          proofHighlight: '13 filières · Centre de test ICDL · 10 campus',
         },
         {
           index: '02',
@@ -393,6 +418,10 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           stampTop: 'VALIDÉ · ÉTAPE 02',
           stampWord: 'STAGE',
           scrollTarget: 0.5,
+          imageSrc: '/assets/passeport/etape-02-pratique.jpg',
+          altText: 'Séance pratique encadrée sur poste informatique entre HECM et partenaires',
+          photoCaption: 'Mise en pratique encadrée et accompagnement par les équipes pédagogiques.',
+          proofHighlight: 'Stages en entreprise · Partenaires CCIB · Projets appliqués',
         },
         {
           index: '03',
@@ -403,22 +432,30 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           stampTop: 'VALIDÉ · ÉTAPE 03',
           stampWord: 'MASTER',
           scrollTarget: 0.68,
+          imageSrc: '/assets/passeport/etape-03-mobilite.jpg',
+          altText: 'Cohorte de six étudiants béninois de HECM en partance pour Shandong en Chine',
+          photoCaption: 'Cohorte HECM — Université Polytechnique de Shandong (formule 1‑2‑1, août 2026).',
+          proofHighlight: '7 spécialités Master · Programme 1‑2‑1 Chine · E‑learning',
         },
         {
           index: '04',
           badge: 'Étape 04 · Carrière',
           title: 'Premier poste.',
           description:
-            'L’insertion, le réseau des anciens et la suite.',
+            'L’insertion, le réseau des anciens et l’accompagnement vers les fonctions d’encadrement.',
           stampTop: 'VALIDÉ · ÉTAPE 04',
           stampWord: 'CARRIÈRE',
           scrollTarget: 0.86,
+          imageSrc: '/assets/passeport/etape-04-carriere.jpg',
+          altText: 'Remise officielle de distinctions académiques en toges vert et blanc HECM',
+          photoCaption: 'Remise officielle de distinctions académiques et reconnaissance de l’École Leader.',
+          proofHighlight: '50 000+ anciens formés · Encadrement doctoral · Depuis 1999',
         },
       ],
       primaryCta: 'S’inscrire maintenant',
       secondaryCta: 'Voir les formations',
-      progressLabel: 'Progression du passeport HECM',
-      notebookHeader: 'CARNET DE PARCOURS',
+      progressLabel: 'Étape sélectionnée',
+      notebookHeader: 'PARCOURS VÉRIFIÉ',
       notebookSubtitle: 'Haute École de Commerce et de Management · Bénin',
       finalSealLabel: 'Parcours validé · Sceau officiel HECM',
     },
@@ -554,8 +591,61 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       kicker: 'Voix de l’école',
       title: 'Voyez l’école vivre.',
       privacyNote:
-        'Lecture protégée : le lecteur YouTube ne se charge qu’au clic sur « Lire ».',
+        'Lecture protégée : les lecteurs vidéo ne se chargent qu’au clic sur « Lire ».',
       playLabel: 'Lire',
+      closePlayerLabel: 'Fermer le lecteur',
+      reelsTitle: 'Formats courts · L’énergie TikTok & campus',
+      tiktokBannerTitle: 'L’esprit HECM sur TikTok',
+      tiktokBannerNote:
+        'Journées d’intégration, ambiance en uniforme et vie étudiante circulent chaque semaine sur TikTok.',
+      tiktokLinks: [
+        { label: '#hecm', href: 'https://www.tiktok.com/tag/hecm' },
+        { label: '#ecoleleader', href: 'https://www.tiktok.com/tag/ecoleleader' },
+        { label: '@hecmofficiel', href: 'https://www.tiktok.com/@hecmofficiel' },
+        {
+          label: 'Explorer sur TikTok',
+          href: 'https://www.tiktok.com/search?q=HECM%20Ecole%20Leader%20Benin',
+        },
+      ],
+      reels: [
+        {
+          id: 'reel-uniforme',
+          title: 'Fierté & uniforme HECM',
+          campus: 'Vie étudiante · Campus',
+          tag: 'Ambiance',
+          posterSrc: '/assets/voix/tiktok-uniforme.jpg',
+          youtubeId: 'ST62m92uJaw',
+          altText: 'Étudiants en chemise blanche et cravate rayée HECM chantant sur le campus',
+        },
+        {
+          id: 'reel-abomey-bohicon',
+          title: 'Journée d’intégration — Abomey & Bohicon',
+          campus: 'Bohicon · Édition 2025',
+          tag: 'Intégration',
+          posterSrc: '/assets/voix/tiktok-integration-abomey.jpg',
+          youtubeId: 'j-O8Sbi96fQ',
+          altText: 'Ambiance festive lors de la journée d’intégration HECM à Abomey et Bohicon',
+        },
+        {
+          id: 'reel-parakou',
+          title: 'Journée d’intégration — HECM Parakou',
+          campus: 'Parakou · Édition 2026',
+          tag: 'Campus Nord',
+          posterSrc: '/assets/voix/tiktok-integration-parakou.jpg',
+          youtubeId: 'Hg1sVC2f3L8',
+          altText: 'Temps fort de la journée d’intégration HECM Parakou 2026',
+        },
+        {
+          id: 'reel-rentree-l1',
+          title: 'Rentrée des Licences 1',
+          campus: '10 campus · 2025–2026',
+          tag: 'Rentrée',
+          posterSrc: '/assets/voix/tiktok-rentree-l1.jpg',
+          youtubeId: 'BxugsxKbQWI',
+          altText: 'Rassemblement des nouveaux étudiants de Licence 1 dans la cour du campus HECM',
+        },
+      ],
+      reportsTitle: 'Reportages & vie académique',
       channelLabel: 'Voir la chaîne YouTube officielle (@hecmofficiel5368)',
       channelUrl: 'https://www.youtube.com/@hecmofficiel5368',
       items: [
@@ -821,7 +911,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       kicker: 'HECM Passport',
       title: 'A pathway, not just a degree.',
       intro:
-        'Every step of your journey is validated, from your Bachelor’s to your first job.',
+        'Every step of your journey is documented across our campuses, through to your first role.',
       steps: [
         {
           index: '01',
@@ -831,6 +921,10 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           stampTop: 'VALIDATED · STEP 01',
           stampWord: 'BACHELOR',
           scrollTarget: 0.32,
+          imageSrc: '/assets/passeport/etape-01-licence.jpg',
+          altText: 'HECM students in official uniform on campus in Benin',
+          photoCaption: 'Undergraduate cohort across HECM campuses in Benin.',
+          proofHighlight: '13 tracks · ICDL test centre · 10 campuses',
         },
         {
           index: '02',
@@ -840,6 +934,10 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           stampTop: 'VALIDATED · STEP 02',
           stampWord: 'INTERNSHIP',
           scrollTarget: 0.5,
+          imageSrc: '/assets/passeport/etape-02-pratique.jpg',
+          altText: 'Hands-on computer session between HECM and academic partners',
+          photoCaption: 'Supervised practical projects with corporate partners.',
+          proofHighlight: 'Company internships · CCIB member · Applied projects',
         },
         {
           index: '03',
@@ -849,6 +947,10 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           stampTop: 'VALIDATED · STEP 03',
           stampWord: 'MASTER’S',
           scrollTarget: 0.68,
+          imageSrc: '/assets/passeport/etape-03-mobilite.jpg',
+          altText: 'Cohort of six HECM students departing for Shandong Polytechnic University in China',
+          photoCaption: 'HECM — Shandong Polytechnic University 1‑2‑1 mobility cohort (2026).',
+          proofHighlight: '7 Master’s tracks · 1‑2‑1 China mobility · E‑learning',
         },
         {
           index: '04',
@@ -858,12 +960,16 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           stampTop: 'VALIDATED · STEP 04',
           stampWord: 'CAREER',
           scrollTarget: 0.86,
+          imageSrc: '/assets/passeport/etape-04-carriere.jpg',
+          altText: 'Official academic recognition ceremony in HECM green and white robes',
+          photoCaption: 'Official recognition ceremony and École Leader alumni network.',
+          proofHighlight: '50,000+ alumni · PhD supervision · Since 1999',
         },
       ],
       primaryCta: 'Enrol now',
       secondaryCta: 'Explore programmes',
-      progressLabel: 'HECM Passport progress',
-      notebookHeader: 'PATHWAY NOTEBOOK',
+      progressLabel: 'Selected step',
+      notebookHeader: 'VERIFIED PATHWAY',
       notebookSubtitle: 'Haute École de Commerce et de Management · Benin',
       finalSealLabel: 'Pathway validated · Official HECM Seal',
     },
@@ -994,8 +1100,61 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       kicker: 'School voices',
       title: 'See the school come alive.',
       privacyNote:
-        'Privacy-first playback: the YouTube player loads only when you click “Play”.',
+        'Privacy-first playback: video players load only when you click “Play”.',
       playLabel: 'Play',
+      closePlayerLabel: 'Close player',
+      reelsTitle: 'Short vertical clips · TikTok & campus energy',
+      tiktokBannerTitle: 'HECM on TikTok',
+      tiktokBannerNote:
+        'Integration days, uniform spirit and campus life shared weekly across TikTok.',
+      tiktokLinks: [
+        { label: '#hecm', href: 'https://www.tiktok.com/tag/hecm' },
+        { label: '#ecoleleader', href: 'https://www.tiktok.com/tag/ecoleleader' },
+        { label: '@hecmofficiel', href: 'https://www.tiktok.com/@hecmofficiel' },
+        {
+          label: 'Explore on TikTok',
+          href: 'https://www.tiktok.com/search?q=HECM%20Ecole%20Leader%20Benin',
+        },
+      ],
+      reels: [
+        {
+          id: 'reel-uniforme',
+          title: 'HECM Uniform Pride',
+          campus: 'Student life · Campus',
+          tag: 'Campus vibe',
+          posterSrc: '/assets/voix/tiktok-uniforme.jpg',
+          youtubeId: 'ST62m92uJaw',
+          altText: 'Students in HECM white shirts and striped ties cheering together',
+        },
+        {
+          id: 'reel-abomey-bohicon',
+          title: 'Integration Day — Abomey & Bohicon',
+          campus: 'Bohicon · 2025 Edition',
+          tag: 'Integration',
+          posterSrc: '/assets/voix/tiktok-integration-abomey.jpg',
+          youtubeId: 'j-O8Sbi96fQ',
+          altText: 'Festive student spirit during HECM Integration Day in Abomey and Bohicon',
+        },
+        {
+          id: 'reel-parakou',
+          title: 'Integration Day — HECM Parakou',
+          campus: 'Parakou · 2026 Edition',
+          tag: 'North Campus',
+          posterSrc: '/assets/voix/tiktok-integration-parakou.jpg',
+          youtubeId: 'Hg1sVC2f3L8',
+          altText: 'Highlights from HECM Parakou 2026 Integration Day',
+        },
+        {
+          id: 'reel-rentree-l1',
+          title: 'First-Year Intake',
+          campus: '10 campuses · 2025–2026',
+          tag: 'Intake',
+          posterSrc: '/assets/voix/tiktok-rentree-l1.jpg',
+          youtubeId: 'BxugsxKbQWI',
+          altText: 'First-year Bachelor students gathered in the HECM campus courtyard',
+        },
+      ],
+      reportsTitle: 'Campus reports & milestones',
       channelLabel: 'Official YouTube channel (@hecmofficiel5368)',
       channelUrl: 'https://www.youtube.com/@hecmofficiel5368',
       items: [

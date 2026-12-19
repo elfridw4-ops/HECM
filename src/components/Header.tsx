@@ -20,16 +20,14 @@ export const Header: React.FC<HeaderProps> = ({
   drawerOpen,
   onDrawerOpenChange,
 }) => {
-  const [scrollShadowOpacity, setScrollShadowOpacity] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
-      const y = window.scrollY;
-      const ratio = Math.max(0, Math.min(1, y / 40));
-      setScrollShadowOpacity(ratio);
+      setIsScrolled(window.scrollY > 24);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -70,7 +68,11 @@ export const Header: React.FC<HeaderProps> = ({
     // Push a lightweight state so browser Back closes the drawer cleanly
     const pushedHash = '#menu';
     if (window.location.hash !== pushedHash) {
-      window.history.pushState({ hecmMenu: true }, '', window.location.pathname + window.location.search + window.location.hash);
+      window.history.pushState(
+        { hecmMenu: true },
+        '',
+        window.location.pathname + window.location.search + window.location.hash
+      );
     }
 
     document.addEventListener('keydown', handleKeyDown);
@@ -88,19 +90,17 @@ export const Header: React.FC<HeaderProps> = ({
     };
   }, [drawerOpen, onDrawerOpenChange]);
 
-  const shadowValue =
-    scrollShadowOpacity > 0.01
-      ? `0 2px 8px rgba(20, 24, 26, ${(0.12 * scrollShadowOpacity).toFixed(3)})`
-      : 'none';
-
   return (
     <>
       <header
-        className="fixed top-0 left-0 right-0 z-[100] h-[88px] bg-white border-b border-[#14181A]/8 animate-header-in"
+        className={`fixed top-0 left-0 right-0 z-[100] h-[88px] border-b animate-header-in ${
+          isScrolled
+            ? 'header-scrolled-glass shadow-[0_6px_24px_rgba(11,42,28,0.28)]'
+            : 'bg-transparent border-transparent'
+        }`}
         style={{
-          boxShadow: shadowValue,
-          transitionProperty: 'box-shadow',
-          transitionDuration: '150ms',
+          transitionProperty: 'background-color, border-color, box-shadow',
+          transitionDuration: '220ms',
           transitionTimingFunction: 'var(--ease-encre)',
         }}
         {...(drawerOpen ? { inert: true as unknown as boolean } : {})}
@@ -109,8 +109,8 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Zone 1: Brand mark */}
           <a
             href="#hero"
-            aria-label="HECM — École Leader"
-            className="inline-flex items-center shrink-0 rounded focus-ring-light min-h-[44px]"
+            aria-label="HECM — École Leader, accueil"
+            className="inline-flex items-center shrink-0 rounded focus-ring-dark min-h-[44px]"
           >
             <HecmLogo />
           </a>
@@ -127,7 +127,7 @@ export const Header: React.FC<HeaderProps> = ({
                   key={item.id}
                   href={item.href}
                   aria-current={isCurrent ? 'page' : undefined}
-                  className="nav-link-underline text-[15px] font-medium text-[#14181A] hover:text-[#00743A] whitespace-nowrap shrink-0 py-2 focus-ring-light"
+                  className="nav-link-underline text-[15px] font-medium text-[#F6F3EC] hover:text-white whitespace-nowrap shrink-0 py-2 focus-ring-dark"
                   style={{
                     animation: `hero-fade-in 300ms var(--ease-sceau) ${idx * 60}ms both`,
                     transitionProperty: 'color',
@@ -145,7 +145,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onOpenEnrol}
-              className="btn-hecm inline-flex items-center justify-center bg-[#B5121B] hover:bg-[#960E16] text-white text-[15px] font-semibold px-5 py-2.5 min-h-[44px] rounded whitespace-nowrap shrink-0 cursor-pointer focus-ring-light"
+              className="btn-hecm inline-flex items-center justify-center bg-[#B5121B] hover:bg-[#960E16] text-white text-[15px] font-semibold px-5 py-2.5 min-h-[44px] rounded whitespace-nowrap shrink-0 cursor-pointer shadow-sm focus-ring-dark"
             >
               {content.enrolCta}
             </button>
@@ -157,7 +157,7 @@ export const Header: React.FC<HeaderProps> = ({
               aria-label={content.openMenuLabel}
               aria-expanded={drawerOpen}
               aria-controls="mobile-nav-drawer"
-              className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-[#14181A] hover:bg-[#F6F3EC] cursor-pointer focus-ring-light"
+              className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-[#F6F3EC] hover:bg-[#F6F3EC]/12 cursor-pointer focus-ring-dark"
               style={{ transitionProperty: 'background-color', transitionDuration: '200ms' }}
             >
               <Menu className="w-6 h-6" aria-hidden="true" />

@@ -40,9 +40,9 @@ export const Footer: React.FC<FooterProps> = ({
       <div className="max-w-[1320px] mx-auto">
         {/* Desktop 5-column layout / Mobile logo + accordions */}
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10 pb-12 border-b border-[#F6F3EC]/16">
-          {/* Column 1: Logo on white surface + tagline */}
+          {/* Column 1: Official brand emblem + tagline */}
           <div className="lg:col-span-1">
-            <HecmLogo onLightPill />
+            <HecmLogo />
             <p className="mt-4 text-[15px] leading-[1.55] text-[#F6F3EC]/82 max-w-[26ch]">
               {content.tagline}
             </p>

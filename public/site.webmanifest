@@ -1,0 +1,22 @@
+{
+  "name": "HECM — École Leader",
+  "short_name": "HECM",
+  "description": "Formations Licence et Master orientées emploi au Bénin, inscription en ligne et parcours Passeport HECM depuis 1999.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#0B2A1C",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/assets/share/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/share/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

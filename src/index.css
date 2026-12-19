@@ -87,7 +87,7 @@ main[id] {
   right: 0;
   bottom: -4px;
   height: 2px;
-  background-color: var(--hecm-palmier);
+  background-color: var(--hecm-green);
   transform: scaleX(0);
   transform-origin: left center;
   transition-property: transform;
@@ -99,6 +99,20 @@ main[id] {
 .nav-link-underline:focus-visible::after,
 .nav-link-underline[aria-current="page"]::after {
   transform: scaleX(1);
+}
+
+/* Scrolled navbar translucent Vert Nuit glass + @supports opaque fallback */
+.header-scrolled-glass {
+  background: rgb(11 42 28 / 0.9);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  border-bottom-color: rgb(246 243 236 / 0.14);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .header-scrolled-glass {
+    background: #0b2a1c;
+  }
 }
 
 /* Section reveal helper */
