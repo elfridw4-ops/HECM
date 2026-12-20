@@ -7,16 +7,19 @@ interface HeroProps {
   reducedMotion: boolean;
 }
 
+const HERO_IMAGE_SRC = '/src/assets/images/hero_hecm_campus_1797643730018.jpg';
+
 /**
  * Section 2: Hero (Seuil)
- * Uses the spec's prescribed fallback composition when no real student photograph is supplied:
- * Vert Nuit (#0B2A1C) backdrop with the 36-ellipse Passport rosette motif generated in code,
- * single-depth 0.3x scroll parallax on the graphic, gradient scrim, 3-beat H1 entrance, and 4-column KPI strip.
+ * Cinematic documentary photography of HECM students framed on the right two-thirds
+ * with deep Vert Nuit (#0B2A1C) architectural shadow space on the left third,
+ * measured directional scrim for high contrast, 0.3x scroll parallax, and 4-column KPI strip.
  */
 export const Hero: React.FC<HeroProps> = ({ content, onOpenEnrol, reducedMotion }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const [parallaxY, setParallaxY] = useState(0);
   const [textFade, setTextFade] = useState(1);
+  const [photoFailed, setPhotoFailed] = useState(false);
 
   useEffect(() => {
     if (reducedMotion) {
@@ -32,13 +35,11 @@ export const Hero: React.FC<HeroProps> = ({ content, onOpenEnrol, reducedMotion 
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const total = Math.max(rect.height, 1);
-      // Progress from 0 at top of page to 1 when hero bottom passes top
       const passed = Math.max(0, -rect.top);
       const ratio = Math.min(1, passed / total);
-      // 0.3x single-depth parallax (Y 0 -> 8% of hero height)
-      setParallaxY(ratio * 8);
-      // Text fade out on 0% -> 40% scroll
-      const fadeRatio = Math.min(1, ratio / 0.4);
+      // 0.3x single-depth scroll parallax
+      setParallaxY(ratio * 7);
+      const fadeRatio = Math.min(1, ratio / 0.45);
       setTextFade(1 - fadeRatio);
     };
 
@@ -56,8 +57,6 @@ export const Hero: React.FC<HeroProps> = ({ content, onOpenEnrol, reducedMotion 
     };
   }, [reducedMotion]);
 
-  const rosetteIndices = Array.from({ length: 36 }, (_, i) => i);
-
   return (
     <section
       id="hero"
@@ -65,91 +64,98 @@ export const Hero: React.FC<HeroProps> = ({ content, onOpenEnrol, reducedMotion 
       aria-labelledby="hero-heading"
       className="relative pt-[88px] bg-[#0B2A1C] text-[#F6F3EC] overflow-x-clip"
     >
-      {/* Upper hero stage: min 560px mobile, 720px desktop (minus 128px stats bar = 592px stage or full 720px block) */}
-      <div className="relative min-h-[460px] lg:min-h-[592px] flex items-end lg:items-center overflow-hidden">
-        {/* Layer -1/0: Vert Nuit architectural rosette backdrop (generated in code, no AI image prompt) */}
+      {/* Mobile-only clean unobstructed photo stage (keeps faces clear of headline text) */}
+      <div className="lg:hidden relative aspect-[16/10] w-full overflow-hidden bg-[#0B2A1C]">
+        {photoFailed ? (
+          <div
+            role="img"
+            aria-label={content.graphicAlt}
+            className="w-full h-full bg-gradient-to-br from-[#0B2A1C] via-[#00552B] to-[#0B2A1C]"
+          />
+        ) : (
+          <img
+            src={HERO_IMAGE_SRC}
+            alt={content.graphicAlt}
+            width={1920}
+            height={1080}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            onError={() => setPhotoFailed(true)}
+            className="w-full h-full object-cover object-[72%_20%]"
+          />
+        )}
         <div
           aria-hidden="true"
-          className="absolute inset-0 animate-hero-photo pointer-events-none"
+          className="absolute inset-0 pointer-events-none"
           style={{
-            transform: reducedMotion ? 'none' : `translate3d(0, ${parallaxY}%, 0)`,
+            background:
+              'linear-gradient(180deg, rgba(11, 42, 28, 0.25) 0%, rgba(11, 42, 28, 0) 35%, rgba(11, 42, 28, 0.65) 85%, #0B2A1C 100%)',
+          }}
+        />
+      </div>
+
+      {/* Desktop full-bleed cinema stage + unified headline container */}
+      <div className="relative lg:min-h-[620px] flex items-center overflow-hidden">
+        {/* Desktop Layer -1/0: Full-bleed documentary campus photograph with 0.3x parallax */}
+        <div
+          className="hidden lg:block absolute inset-0 animate-hero-photo pointer-events-none"
+          style={{
+            transform: reducedMotion ? 'none' : `translate3d(0, ${parallaxY}%, 0) scale(1.04)`,
             willChange: reducedMotion ? 'auto' : 'transform',
           }}
         >
-          <svg
-            viewBox="0 0 1440 720"
-            preserveAspectRatio="xMidYMid slice"
-            className="w-full h-full"
-            role="img"
-            aria-label={content.graphicAlt}
-          >
-            <rect width="1440" height="720" fill="#0B2A1C" />
-            {/* Subtle structural latitude/meridian lines */}
-            <g stroke="#F6F3EC" strokeOpacity="0.05" strokeWidth="1" fill="none">
-              <ellipse cx="1030" cy="360" rx="520" ry="300" />
-              <ellipse cx="1030" cy="360" rx="390" ry="225" />
-              <ellipse cx="1030" cy="360" rx="260" ry="150" />
-            </g>
-            {/* 36-ellipse Passport rosette anchored on right 2/3 */}
-            <g transform="translate(1030, 360)">
-              {rosetteIndices.map((idx) => (
-                <g key={idx} transform={`rotate(${idx * 10})`}>
-                  <ellipse
-                    cx="0"
-                    cy="-135"
-                    rx="46"
-                    ry="130"
-                    fill="none"
-                    stroke={idx % 3 === 0 ? '#00A54F' : '#F6F3EC'}
-                    strokeOpacity={idx % 3 === 0 ? '0.24' : '0.11'}
-                    strokeWidth="1.25"
-                  />
-                </g>
-              ))}
-              {/* Central HECM geometric seal echo */}
-              <ellipse
-                cx="0"
-                cy="0"
-                rx="96"
-                ry="34"
-                fill="#0B2A1C"
-                stroke="#00A54F"
-                strokeOpacity="0.45"
-                strokeWidth="1.5"
-              />
-              <rect x="-56" y="24" width="112" height="14" fill="#B5121B" fillOpacity="0.6" />
-            </g>
-          </svg>
+          {photoFailed ? (
+            <div
+              role="img"
+              aria-label={content.graphicAlt}
+              className="w-full h-full bg-gradient-to-br from-[#0B2A1C] via-[#00552B] to-[#0B2A1C]"
+            />
+          ) : (
+            <img
+              src={HERO_IMAGE_SRC}
+              alt={content.graphicAlt}
+              width={1920}
+              height={1080}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={() => setPhotoFailed(true)}
+              className="w-full h-full object-cover object-[74%_26%]"
+            />
+          )}
         </div>
 
-        {/* Scrim gradient: horizontal on desktop, vertical on mobile */}
+        {/* Desktop directional contrast scrims */}
         <div
           aria-hidden="true"
           className="hidden lg:block absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(90deg, #0B2A1C 0%, rgba(11, 42, 28, 0.86) 45%, rgba(11, 42, 28, 0) 85%)',
+              'linear-gradient(90deg, #0B2A1C 0%, rgba(11, 42, 28, 0.94) 36%, rgba(11, 42, 28, 0.58) 54%, rgba(11, 42, 28, 0.14) 72%, rgba(11, 42, 28, 0) 100%)',
           }}
         />
         <div
           aria-hidden="true"
-          className="lg:hidden absolute inset-0 pointer-events-none"
+          className="hidden lg:block absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(180deg, rgba(11, 42, 28, 0.32) 0%, rgba(11, 42, 28, 0.88) 52%, #0B2A1C 100%)',
+              'linear-gradient(180deg, rgba(11, 42, 28, 0.48) 0%, rgba(11, 42, 28, 0) 22%, rgba(11, 42, 28, 0) 78%, rgba(11, 42, 28, 0.42) 100%)',
           }}
         />
 
-        {/* Layer 2: Calm-third left content */}
+        {/* Calm-left editorial typography */}
         <div
-          className="relative z-10 w-full px-[4.4%] py-14 lg:py-20"
+          className="relative z-10 w-full px-[4.4%] pt-5 pb-12 lg:py-20"
           style={{
             opacity: reducedMotion ? 1 : textFade,
           }}
         >
-          <div className="max-w-[660px]">
+          <div className="max-w-[620px]">
             <p
-              className="text-[14px] font-medium tracking-[0.08em] uppercase text-[#F6F3EC]/80 mb-5 animate-hero-fade"
+              className="text-[14px] font-medium tracking-[0.08em] uppercase text-[#F6F3EC]/85 mb-4 animate-hero-fade"
               style={{ animationDelay: '100ms' }}
             >
               <span translate="no">HECM</span>
@@ -158,7 +164,7 @@ export const Hero: React.FC<HeroProps> = ({ content, onOpenEnrol, reducedMotion 
 
             <h1
               id="hero-heading"
-              className="font-display text-[#F6F3EC] text-[clamp(2.65rem,4.6vw,4.5rem)] leading-[1.06] tracking-[-0.015em] [text-wrap:balance]"
+              className="font-display text-[#F6F3EC] text-[clamp(2.55rem,4.5vw,4.35rem)] leading-[1.06] tracking-[-0.015em] [text-wrap:balance] drop-shadow-[0_2px_12px_rgba(11,42,28,0.45)]"
             >
               {content.titleLines.map((line, idx) => (
                 <span
@@ -172,27 +178,27 @@ export const Hero: React.FC<HeroProps> = ({ content, onOpenEnrol, reducedMotion 
             </h1>
 
             <p
-              className="mt-6 text-[18px] leading-[1.6] text-[#F6F3EC]/90 max-w-[54ch] animate-hero-fade"
+              className="mt-5 text-[18px] leading-[1.6] text-[#F6F3EC]/92 max-w-[48ch] animate-hero-fade"
               style={{ animationDelay: '500ms' }}
             >
               {content.subtitle}
             </p>
 
             <div
-              className="mt-9 flex flex-wrap items-center gap-4 animate-hero-cta"
+              className="mt-8 flex flex-wrap items-center gap-4 animate-hero-cta"
               style={{ animationDelay: '650ms' }}
             >
               <button
                 type="button"
                 onClick={onOpenEnrol}
-                className="btn-hecm inline-flex items-center justify-center bg-[#B5121B] hover:bg-[#960E16] text-white font-semibold text-[16px] px-7 py-3.5 min-h-[48px] rounded whitespace-nowrap shrink-0 cursor-pointer focus-ring-dark"
+                className="btn-hecm inline-flex items-center justify-center bg-[#B5121B] hover:bg-[#960E16] text-white font-semibold text-[16px] px-7 py-3.5 min-h-[48px] rounded whitespace-nowrap shrink-0 cursor-pointer shadow-sm focus-ring-dark"
               >
                 {content.primaryCta}
               </button>
 
               <a
                 href="#formations"
-                className="btn-hecm inline-flex items-center justify-center border border-[#F6F3EC]/45 text-[#F6F3EC] hover:bg-[#F6F3EC]/12 font-medium text-[16px] px-6 py-3.5 min-h-[48px] rounded whitespace-nowrap shrink-0 focus-ring-dark"
+                className="btn-hecm inline-flex items-center justify-center bg-[#0B2A1C]/45 hover:bg-[#0B2A1C]/70 border border-[#F6F3EC]/45 text-[#F6F3EC] font-medium text-[16px] px-6 py-3.5 min-h-[48px] rounded whitespace-nowrap shrink-0 focus-ring-dark"
               >
                 {content.secondaryCta}
               </a>

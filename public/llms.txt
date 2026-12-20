@@ -18,4 +18,4 @@
 - [Admissions](#admissions) : Escalier d'admission en 4 étapes, droit d'inscription (35 000 F CFA) et portail d'inscription officiel.
 - [Campus](#campus) : Jéricho (siège), Akpakpa, Abomey-Calavi, Atrokpocodji, Porto-Novo, Bohicon, Aplahoué, Parakou, Natitingou et Kandi.
 - [Voix de l'école](#voix) : Vidéos officielles YouTube en lecture protégée au clic.
-- [Actualités](#actualites) : Dépêches vérifiées de hecm-afrique.net.
+- [Journal & Actualités](/actualites) : Dépêches officielles, vie étudiante et partenariats de HECM — École Leader.

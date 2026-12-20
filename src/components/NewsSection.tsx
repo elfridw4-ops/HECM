@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { NewsArticleData, SiteContent } from '../i18n/content';
 import { useRevealOnce } from '../hooks/useRevealOnce';
+import { buildNewsUrl } from '../utils/newsRouter';
 
 interface NewsSectionProps {
   content: SiteContent['news'];
-  onOpenArticle: (article: NewsArticleData) => void;
+  onNavigate: (url: string) => void;
   reducedMotion: boolean;
 }
 
@@ -50,12 +51,21 @@ const ArticlePhoto: React.FC<{
 
 export const NewsSection: React.FC<NewsSectionProps> = ({
   content,
-  onOpenArticle,
+  onNavigate,
   reducedMotion,
 }) => {
   const { ref, visible } = useRevealOnce<HTMLElement>(reducedMotion);
-  const lead = content.articles[0];
-  const secondary = content.articles.slice(1);
+  const featured = content.articles.slice(0, 3);
+  const lead = featured[0];
+  const secondary = featured.slice(1);
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, url: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigate(url);
+  };
+
+  if (!lead) return null;
 
   return (
     <section
@@ -83,14 +93,13 @@ export const NewsSection: React.FC<NewsSectionProps> = ({
           </div>
 
           <a
-            href={`#news-${lead.id}`}
-            onClick={(e) => {
-              e.preventDefault();
-              onOpenArticle(lead);
-            }}
+            href={buildNewsUrl()}
+            onClick={(e) => handleLinkClick(e, buildNewsUrl())}
             className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#00743A] hover:text-[#00552B] py-2 min-h-[44px] focus-ring-light"
           >
-            <span>{content.allNewsLabel}</span>
+            <span>
+              {content.allNewsLabel} ({content.articles.length})
+            </span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>
@@ -111,19 +120,18 @@ export const NewsSection: React.FC<NewsSectionProps> = ({
             </div>
 
             <div className="p-7 lg:p-8">
-              <div className="flex items-center gap-2 text-[13px] font-medium text-[#4A524E]">
-                <time dateTime="2024-05">{lead.date}</time>
+              <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#4A524E]">
+                <time dateTime={lead.isoDate}>{lead.date}</time>
                 <span aria-hidden="true">·</span>
                 <span>{lead.category}</span>
+                <span aria-hidden="true">·</span>
+                <span className="tabular-nums">{lead.readTimeMinutes}&nbsp;min</span>
               </div>
 
               <h3 className="mt-2 font-display text-[30px] lg:text-[36px] leading-[1.15] tracking-[-0.015em] text-[#14181A]">
                 <a
-                  href={`#article-${lead.id}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onOpenArticle(lead);
-                  }}
+                  href={buildNewsUrl(lead.id)}
+                  onClick={(e) => handleLinkClick(e, buildNewsUrl(lead.id))}
                   className="after:absolute after:inset-0 focus-ring-light rounded-sm outline-none"
                 >
                   {lead.title}
@@ -162,19 +170,16 @@ export const NewsSection: React.FC<NewsSectionProps> = ({
 
                 <div className="p-6 sm:p-0 flex-1 flex flex-col justify-between self-stretch">
                   <div>
-                    <div className="flex items-center gap-2 text-[13px] font-medium text-[#4A524E]">
-                      <time dateTime="2024-05">{article.date}</time>
+                    <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#4A524E]">
+                      <time dateTime={article.isoDate}>{article.date}</time>
                       <span aria-hidden="true">·</span>
                       <span>{article.category}</span>
                     </div>
 
                     <h3 className="mt-2 font-display text-[23px] leading-[1.2] text-[#14181A]">
                       <a
-                        href={`#article-${article.id}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onOpenArticle(article);
-                        }}
+                        href={buildNewsUrl(article.id)}
+                        onClick={(e) => handleLinkClick(e, buildNewsUrl(article.id))}
                         className="after:absolute after:inset-0 focus-ring-light rounded-sm outline-none"
                       >
                         {article.title}

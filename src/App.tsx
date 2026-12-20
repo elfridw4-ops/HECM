@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Locale, SITE_CONTENT } from './i18n/content';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -8,11 +8,19 @@ import { AdmissionsSection } from './components/AdmissionsSection';
 import { CampusSection } from './components/CampusSection';
 import { VoicesSection } from './components/VoicesSection';
 import { NewsSection } from './components/NewsSection';
+import { NewsPage } from './components/NewsPage';
 import { Footer } from './components/Footer';
 import { ActiveModal, Modals } from './components/Modals';
+import { AppRoute, parseAppRoute } from './utils/newsRouter';
+
+function getInitialRoute(): AppRoute {
+  if (typeof window === 'undefined') return { view: 'home' };
+  return parseAppRoute(window.location.pathname, window.location.search);
+}
 
 export default function App() {
   const locale: Locale = 'fr';
+  const [route, setRoute] = useState<AppRoute>(getInitialRoute);
   const [activeSection, setActiveSection] = useState<string>('');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [modal, setModal] = useState<ActiveModal>(null);
@@ -30,12 +38,97 @@ export default function App() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Sync <html lang>, document <title>, canonical URL, and og:url
+  // Listen to browser Back/Forward history navigation
+  useEffect(() => {
+    const onPopState = () => {
+      setRoute(parseAppRoute(window.location.pathname, window.location.search));
+      setDrawerOpen(false);
+      setModal(null);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Central SPA navigation helper supporting /, /#section, /actualites, and /actualites/<slug>
+  const navigateTo = useCallback(
+    (target: string) => {
+      setDrawerOpen(false);
+
+      // Handle hash targets like "/#formations" or "#formations"
+      const hashIndex = target.indexOf('#');
+      if (hashIndex !== -1) {
+        const pathPart = target.slice(0, hashIndex) || '/';
+        const hashId = target.slice(hashIndex + 1);
+        const nextRoute = parseAppRoute(pathPart, '');
+
+        window.history.pushState({}, '', `${pathPart}#${hashId}`);
+        setRoute(nextRoute);
+
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            const el = document.getElementById(hashId);
+            if (el) {
+              el.scrollIntoView({
+                behavior: reducedMotion ? 'auto' : 'smooth',
+              });
+            }
+          });
+        });
+        return;
+      }
+
+      const [pathnamePart, searchPart = ''] = target.split('?');
+      const nextUrl = searchPart ? `${pathnamePart}?${searchPart}` : pathnamePart;
+      window.history.pushState({}, '', nextUrl);
+      setRoute(parseAppRoute(pathnamePart, searchPart));
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    },
+    [reducedMotion]
+  );
+
+  // Sync <html lang>, document <title>, description, og:meta, canonical, and article NewsArticle JSON-LD
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = content.meta.title;
 
-    const currentUrl = window.location.origin + window.location.pathname;
+    const currentArticle =
+      route.view === 'news-article'
+        ? content.news.articles.find((a) => a.id === route.slug) ?? null
+        : null;
+
+    let pageTitle = content.meta.title;
+    let pageDescription = content.meta.description;
+    let ogImage = '/assets/share/og-hecm.jpg';
+
+    if (route.view === 'news-index') {
+      pageTitle = `${content.news.journalTitle} | HECM — École Leader`;
+      pageDescription = content.news.journalSubtitle;
+    } else if (route.view === 'news-article' && currentArticle) {
+      pageTitle = `${currentArticle.title} | Actualités HECM`;
+      pageDescription = currentArticle.excerpt;
+      ogImage = currentArticle.imageSrc;
+    } else if (route.view === 'news-article') {
+      pageTitle = `${content.news.notFoundTitle} | Actualités HECM`;
+    }
+
+    document.title = pageTitle;
+
+    const setMeta = (selector: string, attr: 'name' | 'property', key: string, value: string) => {
+      let el = document.querySelector<HTMLMetaElement>(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.content = value;
+    };
+
+    setMeta('meta[name="description"]', 'name', 'description', pageDescription);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', pageTitle);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', pageDescription);
+    setMeta('meta[property="og:image"]', 'property', 'og:image', ogImage);
+
+    const currentUrl =
+      window.location.origin + window.location.pathname + window.location.search;
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');
@@ -43,18 +136,50 @@ export default function App() {
       document.head.appendChild(canonical);
     }
     canonical.href = currentUrl;
+    setMeta('meta[property="og:url"]', 'property', 'og:url', currentUrl);
 
-    let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
-    if (!ogUrl) {
-      ogUrl = document.createElement('meta');
-      ogUrl.setAttribute('property', 'og:url');
-      document.head.appendChild(ogUrl);
+    // Article structured data
+    const jsonLdId = 'hecm-article-jsonld';
+    const existingScript = document.getElementById(jsonLdId);
+    if (currentArticle) {
+      const ld = existingScript ?? document.createElement('script');
+      ld.id = jsonLdId;
+      ld.setAttribute('type', 'application/ld+json');
+      ld.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'NewsArticle',
+        headline: currentArticle.title,
+        description: currentArticle.excerpt,
+        datePublished: currentArticle.isoDate,
+        articleSection: currentArticle.category,
+        image: currentArticle.imageSrc,
+        author: {
+          '@type': 'Organization',
+          name: currentArticle.author,
+        },
+        publisher: {
+          '@type': 'EducationalOrganization',
+          name: 'HECM — École Leader',
+          logo: {
+            '@type': 'ImageObject',
+            url: '/assets/brand/hecm-logo-officiel.png',
+          },
+        },
+        mainEntityOfPage: currentUrl,
+      });
+      if (!existingScript) document.head.appendChild(ld);
+    } else if (existingScript) {
+      existingScript.remove();
     }
-    ogUrl.content = currentUrl;
-  }, [locale, content.meta.title]);
+  }, [locale, route, content]);
 
   // Track visible section for header aria-current="page"
   useEffect(() => {
+    if (route.view !== 'home') {
+      setActiveSection('actualites');
+      return;
+    }
+
     const sectionIds = ['hero', 'formations', 'admissions', 'campus', 'passeport', 'actualites'];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
@@ -78,7 +203,7 @@ export default function App() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [route]);
 
   // Auto-dismiss live toast
   useEffect(() => {
@@ -103,6 +228,8 @@ export default function App() {
         locale={locale}
         content={content.header}
         activeSection={activeSection}
+        forceSolid={route.view === 'news-article'}
+        onNavigateTarget={navigateTo}
         onOpenEnrol={() => setModal({ type: 'enrol' })}
         drawerOpen={drawerOpen}
         onDrawerOpenChange={setDrawerOpen}
@@ -113,52 +240,68 @@ export default function App() {
         className="flex-1"
         {...(isOverlayOpen ? { inert: true as unknown as boolean } : {})}
       >
-        <Hero
-          content={content.hero}
-          onOpenEnrol={() => setModal({ type: 'enrol' })}
-          reducedMotion={reducedMotion}
-        />
+        {route.view === 'home' ? (
+          <>
+            <Hero
+              content={content.hero}
+              onOpenEnrol={() => setModal({ type: 'enrol' })}
+              reducedMotion={reducedMotion}
+            />
 
-        <PassportSection
-          content={content.passport}
-          onOpenEnrol={() => setModal({ type: 'enrol' })}
-          reducedMotion={reducedMotion}
-        />
+            <PassportSection
+              content={content.passport}
+              onOpenEnrol={() => setModal({ type: 'enrol' })}
+              reducedMotion={reducedMotion}
+            />
 
-        <FormationsSection
-          content={content.formations}
-          onSelectProgramme={(programme) => setModal({ type: 'programme', programme })}
-          reducedMotion={reducedMotion}
-        />
+            <FormationsSection
+              content={content.formations}
+              onSelectProgramme={(programme) => setModal({ type: 'programme', programme })}
+              reducedMotion={reducedMotion}
+            />
 
-        <AdmissionsSection
-          content={content.admissions}
-          onOpenEnrol={() => setModal({ type: 'enrol' })}
-          onOpenAdviser={() => setModal({ type: 'adviser' })}
-          reducedMotion={reducedMotion}
-        />
+            <AdmissionsSection
+              content={content.admissions}
+              onOpenEnrol={() => setModal({ type: 'enrol' })}
+              onOpenAdviser={() => setModal({ type: 'adviser' })}
+              reducedMotion={reducedMotion}
+            />
 
-        <CampusSection
-          content={content.campus}
-          reducedMotion={reducedMotion}
-        />
+            <CampusSection
+              content={content.campus}
+              reducedMotion={reducedMotion}
+            />
 
-        <VoicesSection
-          content={content.voices}
-          onOpenVideo={(video) => setModal({ type: 'video', video })}
-          reducedMotion={reducedMotion}
-        />
+            <VoicesSection
+              content={content.voices}
+              onOpenVideo={(video) => setModal({ type: 'video', video })}
+              reducedMotion={reducedMotion}
+            />
 
-        <NewsSection
-          content={content.news}
-          onOpenArticle={(article) => setModal({ type: 'article', article })}
-          reducedMotion={reducedMotion}
-        />
+            <NewsSection
+              content={content.news}
+              onNavigate={navigateTo}
+              reducedMotion={reducedMotion}
+            />
+          </>
+        ) : (
+          <NewsPage
+            content={content.news}
+            mode={route.view === 'news-index' ? 'index' : 'article'}
+            activeCategory={route.view === 'news-index' ? route.category : undefined}
+            slug={route.view === 'news-article' ? route.slug : undefined}
+            onNavigate={navigateTo}
+            onOpenEnrol={() => setModal({ type: 'enrol' })}
+            onOpenAdviser={() => setModal({ type: 'adviser' })}
+            reducedMotion={reducedMotion}
+          />
+        )}
       </main>
 
       <div {...(isOverlayOpen ? { inert: true as unknown as boolean } : {})}>
         <Footer
           content={content.footer}
+          onNavigateTarget={navigateTo}
           onOpenEnrol={() => setModal({ type: 'enrol' })}
           onOpenAdviser={() => setModal({ type: 'adviser' })}
           onOpenLegal={(kind) => setModal({ type: 'legal', kind })}

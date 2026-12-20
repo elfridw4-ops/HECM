@@ -7,6 +7,8 @@ interface HeaderProps {
   locale: Locale;
   content: SiteContent['header'];
   activeSection: string;
+  forceSolid?: boolean;
+  onNavigateTarget?: (target: string) => void;
   onOpenEnrol: () => void;
   drawerOpen: boolean;
   onDrawerOpenChange: (open: boolean) => void;
@@ -16,6 +18,8 @@ export const Header: React.FC<HeaderProps> = ({
   locale,
   content,
   activeSection,
+  forceSolid = false,
+  onNavigateTarget,
   onOpenEnrol,
   drawerOpen,
   onDrawerOpenChange,
@@ -65,7 +69,6 @@ export const Header: React.FC<HeaderProps> = ({
       onDrawerOpenChange(false);
     };
 
-    // Push a lightweight state so browser Back closes the drawer cleanly
     const pushedHash = '#menu';
     if (window.location.hash !== pushedHash) {
       window.history.pushState(
@@ -90,11 +93,34 @@ export const Header: React.FC<HeaderProps> = ({
     };
   }, [drawerOpen, onDrawerOpenChange]);
 
+  const resolveHref = (item: SiteContent['header']['navItems'][number]) =>
+    item.id === 'actualites' ? '/actualites' : `/${item.href}`;
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    target: string
+  ) => {
+    if (
+      !onNavigateTarget ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey ||
+      e.button !== 0
+    ) {
+      return;
+    }
+    e.preventDefault();
+    onNavigateTarget(target);
+  };
+
+  const showGlassBar = isScrolled || forceSolid;
+
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-[100] h-[88px] border-b animate-header-in ${
-          isScrolled
+          showGlassBar
             ? 'header-scrolled-glass shadow-[0_6px_24px_rgba(11,42,28,0.28)]'
             : 'bg-transparent border-transparent'
         }`}
@@ -108,7 +134,8 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="h-full w-full px-[4.4%] flex items-center justify-between gap-8">
           {/* Zone 1: Brand mark */}
           <a
-            href="#hero"
+            href="/"
+            onClick={(e) => handleNavClick(e, '/')}
             aria-label="HECM — École Leader, accueil"
             className="inline-flex items-center shrink-0 rounded focus-ring-dark min-h-[44px]"
           >
@@ -122,10 +149,12 @@ export const Header: React.FC<HeaderProps> = ({
           >
             {content.navItems.map((item, idx) => {
               const isCurrent = activeSection === item.id;
+              const target = resolveHref(item);
               return (
                 <a
                   key={item.id}
-                  href={item.href}
+                  href={target}
+                  onClick={(e) => handleNavClick(e, target)}
                   aria-current={isCurrent ? 'page' : undefined}
                   className="nav-link-underline text-[15px] font-medium text-[#F6F3EC] hover:text-white whitespace-nowrap shrink-0 py-2 focus-ring-dark"
                   style={{
@@ -215,22 +244,23 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             <nav aria-label="Navigation mobile" className="mt-6 flex flex-col gap-1">
-              {content.navItems.map((item) => (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  onClick={() => onDrawerOpenChange(false)}
-                  aria-current={activeSection === item.id ? 'page' : undefined}
-                  className="flex items-center justify-between min-h-[48px] px-3 rounded text-[18px] font-medium text-[#14181A] hover:bg-[#F6F3EC] hover:text-[#00743A] focus-ring-light"
-                >
-                  <span>{item.label}</span>
-                  {item.note && (
-                    <span className="text-[12px] text-[#4A524E]">
-                      {locale === 'fr' ? 'À confirmer' : 'TBC'}
-                    </span>
-                  )}
-                </a>
-              ))}
+              {content.navItems.map((item) => {
+                const target = resolveHref(item);
+                return (
+                  <a
+                    key={item.id}
+                    href={target}
+                    onClick={(e) => {
+                      onDrawerOpenChange(false);
+                      handleNavClick(e, target);
+                    }}
+                    aria-current={activeSection === item.id ? 'page' : undefined}
+                    className="flex items-center justify-between min-h-[48px] px-3 rounded text-[18px] font-medium text-[#14181A] hover:bg-[#F6F3EC] hover:text-[#00743A] focus-ring-light"
+                  >
+                    <span>{item.label}</span>
+                  </a>
+                );
+              })}
             </nav>
           </div>
 

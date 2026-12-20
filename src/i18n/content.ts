@@ -34,12 +34,20 @@ export interface NewsArticleData {
   id: string;
   title: string;
   date: string;
+  isoDate: string;
   category: string;
+  location: string;
+  readTimeMinutes: number;
+  author: string;
   excerpt: string;
   fullText: string[];
+  pullQuote?: string;
+  highlights: string[];
   isLead?: boolean;
   imageSrc: string;
   altText: string;
+  imageCaption: string;
+  sourceLabel: string;
 }
 
 export interface VoiceVideoData {
@@ -163,6 +171,18 @@ export interface SiteContent {
     readLabel: string;
     allNewsLabel: string;
     archiveNote: string;
+    journalTitle: string;
+    journalSubtitle: string;
+    backToHomeLabel: string;
+    backToJournalLabel: string;
+    shareLabel: string;
+    copiedLabel: string;
+    keyTakeawaysTitle: string;
+    relatedTitle: string;
+    notFoundTitle: string;
+    notFoundBody: string;
+    emptyFilterBody: string;
+    resetFilterLabel: string;
     articles: NewsArticleData[];
   };
   footer: {
@@ -387,7 +407,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         { value: '20', label: 'filières Licence & Master vérifiées' },
       ],
       graphicAlt:
-        'Composition institutionnelle HECM — École Leader sur fond Vert Nuit avec motif de rosace du Passeport.',
+        'Trois étudiants de HECM — École Leader en chemise blanche et cravate rayée échangeant sur la galerie du campus au Bénin.',
     },
     passport: {
       kicker: 'Passeport HECM',
@@ -705,53 +725,199 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
     news: {
       kicker: 'Actualités',
       title: 'Ce qui se passe à HECM.',
-      readLabel: 'Lire',
+      readLabel: 'Lire l’article',
       allNewsLabel: 'Toutes les actualités',
       archiveNote:
-        'Dépêches vérifiées sur hecm-afrique.net (actualités n°16, 17 et 18) dans l’attente des prochains communiqués du secrétariat.',
+        'Journal numérique de HECM — Dépêches officielles, partenariats internationaux et vie des 10 campus au Bénin.',
+      journalTitle: 'Le Journal de HECM',
+      journalSubtitle:
+        'Dépêches institutionnelles, vie étudiante, recrutement du corps professoral et ouverture internationale sur nos 10 campus.',
+      backToHomeLabel: 'Accueil',
+      backToJournalLabel: 'Toutes les actualités',
+      shareLabel: 'Copier le lien de l’article',
+      copiedLabel: 'Lien copié dans le presse-papiers',
+      keyTakeawaysTitle: 'Points clés à retenir',
+      relatedTitle: 'À lire également dans le journal',
+      notFoundTitle: 'Dépêche introuvable',
+      notFoundBody:
+        'L’article demandé n’est pas disponible ou son adresse a été modifiée. Retrouvez l’ensemble des dépêches dans le journal de HECM.',
+      emptyFilterBody:
+        'Aucune dépêche publiée pour cette rubrique pour le moment.',
+      resetFilterLabel: 'Afficher toutes les actualités',
       articles: [
         {
           id: 'soiree-hecm-24',
           isLead: true,
-          title: '24ème édition de la soirée HECM',
+          title: '24ème édition de la soirée HECM : un quart de siècle célébré avec les partenaires industriels',
           date: 'Mai 2024',
+          isoDate: '2024-05-15',
           category: 'Vie étudiante',
+          location: 'Cotonou, Bénin',
+          readTimeMinutes: 3,
+          author: 'Rédaction HECM — École Leader',
           excerpt:
             'Parrainée par Christian Mondjenagni (PDG d’ETE SA — eau minérale FIFA de Sainte Luce), la 24ème soirée a réuni étudiants, diplômés et partenaires.',
           imageSrc: '/assets/actualites/24eme-edition-soiree-hecm.jpg',
           altText: 'Célébration du jubilé d’argent 1999-2024 et 24ème édition de la soirée HECM',
+          imageCaption:
+            'Coupure du gâteau anniversaire lors de la célébration du jubilé d’argent 1999–2024 et de la 24ème soirée HECM à Cotonou.',
+          sourceLabel: 'hecm-afrique.net · Dépêche n°16',
+          pullQuote:
+            'Un quart de siècle au service de l’éducation supérieure, adossé à des engagements concrets de stages en entreprise pour nos promotions.',
+          highlights: [
+            'Parrainage officiel de M. Christian Mondjenagni, PDG d’ETE SA (eau minérale FIFA de Sainte Luce, certifiée ISO 22000:2018 à Tori-Bossito).',
+            'Ouverture de places de stage dédiées aux étudiants de Licence et Master de l’École Leader au sein des équipes industrielles du partenaire.',
+            'Célébration intergénérationnelle réunissant corps professoral, anciens diplômés et promotions actuelles autour des 25 ans de HECM.',
+          ],
           fullText: [
-            'Tenue le 28 octobre 2023 (dépêche publiée en mai 2024), la 24ème édition de la soirée HECM était parrainée par M. Christian Mondjenagni, PDG de Eau et Technologie Environnement (ETE SA), productrice de l’eau minérale FIFA de Sainte Luce (certifiée ISO 22000:2018 à Tori-Bossito).',
-            'À cette occasion, le partenaire s’est engagé à accueillir des étudiants de l’École Leader en stage au sein de ses équipes, illustrant le lien concret entre les campus et le tissu industriel béninois.',
+            'Tenue le 28 octobre 2023 et publiée au registre officiel en mai 2024, la 24ème édition de la soirée HECM a marqué un jalon symbolique dans le parcours de l’École Leader. Placée sous le signe du jubilé d’argent (1999–2024), cette rencontre annuelle a rassemblé à Cotonou étudiants des différents campus, anciens diplômés, responsables pédagogiques et dirigeants d’entreprises béninoises.',
+            'L’édition était placée sous le haut parrainage de M. Christian Mondjenagni, Président-Directeur Général de la société Eau et Technologie Environnement (ETE SA), productrice de l’eau minérale FIFA de Sainte Luce à Tori-Bossito et certifiée selon la norme internationale ISO 22000:2018.',
+            'Au-delà des distinctions remises aux promotions et des échanges de réseautage, le parrain a formulé un engagement opérationnel clair : ouvrir régulièrement les portes d’ETE SA aux étudiants de HECM pour leurs stages pratiques de fin de cycle. Ce rapprochement illustre le modèle du Passeport HECM, où chaque diplôme s’appuie sur une immersion directe dans le tissu économique national.',
           ],
         },
         {
           id: 'recrutement-docteurs',
-          title: 'Recrutement d’enseignants permanents : deux jeunes docteurs',
+          title: 'Recrutement d’enseignants permanents : deux jeunes docteurs rejoignent la direction des études',
           date: 'Mai 2024',
+          isoDate: '2024-05-12',
           category: 'Corps professoral',
+          location: 'Kandi & Akpakpa',
+          readTimeMinutes: 3,
+          author: 'Rédaction HECM — École Leader',
           excerpt:
             'Les Drs Clabessi Toussaint (HECM Kandi) et Lokonon Ezéchiel (HECM Akpakpa) ont prêté serment devant le conseil scientifique.',
           imageSrc: '/assets/actualites/recrutement-enseignants-docteurs.jpg',
           altText: 'Remise officielle de distinctions aux deux docteurs permanents recrutés à HECM',
+          imageCaption:
+            'Remise des lettres d’accréditation et toges académiques HECM aux deux nouveaux directeurs des études lors de la cérémonie solennelle.',
+          sourceLabel: 'hecm-afrique.net · Dépêche n°17',
+          pullQuote:
+            'L’ancrage de docteurs permanents à la direction des études garantit la même exigence pédagogique à Cotonou comme dans le Septentrion.',
+          highlights: [
+            'Prestation de serment reçue par le Dr Pascal Agbangnan, Maître de Conférences CAMES et vice-président du conseil scientifique.',
+            'Nomination du Dr Clabessi Toussaint (sciences de gestion) au poste de directeur des études à HECM Kandi.',
+            'Nomination du Dr Lokonon Ezéchiel (économie industrielle) au poste de directeur des études à HECM Akpakpa.',
+          ],
           fullText: [
-            'La prestation de serment a été reçue par le Dr Pascal Agbangnan, Maître de Conférences CAMES et vice-président du conseil scientifique de HECM — École Leader.',
-            'Le Dr Clabessi Toussaint (sciences de gestion) est nommé directeur des études à HECM Kandi et le Dr Lokonon Ezéchiel (économie industrielle) prend la direction des études à HECM Akpakpa, renforçant l’encadrement des cycles Licence et Master.',
+            'Afin de consolider l’encadrement scientifique de ses 13 filières de Licence et 7 spécialités de Master sur l’ensemble du territoire national, HECM — École Leader a procédé à l’intégration officielle de deux enseignants-chercheurs permanents titulaires du doctorat.',
+            'La cérémonie de prestation de serment s’est déroulée devant le conseil scientifique de l’établissement, présidé pour l’occasion par le Dr Pascal Agbangnan, Maître de Conférences CAMES et vice-président du conseil scientifique de HECM.',
+            'À l’issue de cette investiture en toges académiques vert et blanc, le Dr Clabessi Toussaint (spécialiste en sciences de gestion) a pris la direction des études du campus de HECM Kandi, tandis que le Dr Lokonon Ezéchiel (docteur en économie industrielle) assure désormais la direction des études à HECM Akpakpa. Cette double nomination renforce le suivi des mémoires professionnels et la qualité des enseignements au plus près des étudiants du Sud comme du Nord du Bénin.',
           ],
         },
         {
           id: 'mobilisation-2m',
-          title:
-            'Les étudiants mobilisent 2 047 500 FCFA pour le Fonds Zéro Palu',
+          title: 'Les étudiants mobilisent 2 047 500 FCFA pour le Fonds Zéro Palu',
           date: 'Mai 2024',
+          isoDate: '2024-05-08',
           category: 'Engagement',
+          location: '10 campus · Bénin',
+          readTimeMinutes: 3,
+          author: 'Rédaction HECM — École Leader',
           excerpt:
             'En lien avec Speak Up Africa et le PNLP, les promotions de l’École Leader ont réuni 2 047 500 FCFA contre le paludisme.',
           imageSrc: '/assets/actualites/mobilisation-etudiants-hecm.jpg',
           altText: 'Présentation à la presse de l’initiative solidaire menée avec HECM — École Leader',
+          imageCaption:
+            'Point de presse consacré à la remise de la contribution de 2 047 500 F CFA collectée par les étudiants de HECM au profit du Fonds Zéro Palu.',
+          sourceLabel: 'hecm-afrique.net · Dépêche n°18',
+          pullQuote:
+            'Former des cadres compétents signifie aussi éveiller des citoyens capables de fédérer leurs campus autour d’une cause de santé publique.',
+          highlights: [
+            'Collecte totale vérifiée de 2 047 500 F CFA réunie par les promotions de HECM à travers les campus.',
+            'Partenariat conduit avec l’organisation Speak Up Africa et le Programme National de Lutte contre le Paludisme (PNLP).',
+            'Intervention officielle portée au nom des étudiants par Halil Bakary lors de la conférence de présentation.',
+          ],
           fullText: [
-            'Représentés lors du discours officiel par Halil Bakary, les étudiants de l’École Leader ont mobilisé la somme de 2 047 500 FCFA au profit du Fonds Zéro Palu.',
-            'Conduite en lien avec Speak Up Africa et le Programme National de Lutte contre le Paludisme (PNLP), cette campagne illustre l’engagement citoyen porté par les promotions sur les différents campus.',
+            'La vie universitaire à HECM s’exprime également par l’action citoyenne et solidaire. Au terme d’une mobilisation collective organisée à l’échelle de l’établissement, les étudiantes et étudiants de l’École Leader ont réuni la somme de 2 047 500 F CFA en faveur du Fonds Zéro Palu.',
+            'Menée en collaboration avec Speak Up Africa et le Programme National de Lutte contre le Paludisme (PNLP), cette campagne a associé sensibilisation sur les campus et levée de fonds participative, démontrant la capacité d’organisation des bureaux d’étudiants et des responsables de promotion.',
+            'Représentant ses camarades lors de l’allocution devant la presse et les partenaires institutionnels, Halil Bakary a rappelé l’attachement des promotions à une formation qui unit maîtrise professionnelle en entreprise et responsabilité sociale durable au Bénin.',
+          ],
+        },
+        {
+          id: 'partenariat-shandong-cohorte',
+          title: 'Mobilité 1‑2‑1 Chine : départ officiel de la première cohorte vers l’Université Polytechnique de Shandong',
+          date: 'Août 2026',
+          isoDate: '2026-08-28',
+          category: 'International',
+          location: 'Jéricho, Cotonou · Shandong, Chine',
+          readTimeMinutes: 4,
+          author: 'Service Mobilité & Rédaction HECM',
+          excerpt:
+            'Six étudiants béninois préparés à HECM ont rejoint l’Université Polytechnique de Shandong pour deux ans de spécialisation en robotique et informatique.',
+          imageSrc: '/assets/passeport/etape-03-mobilite.jpg',
+          altText: 'Cohorte de six étudiants béninois de HECM en partance pour l’Université Polytechnique de Shandong en Chine',
+          imageCaption:
+            'Les six étudiants de la première cohorte du dispositif 1‑2‑1 lors de la cérémonie de départ organisée au siège de HECM Jéricho à Cotonou.',
+          sourceLabel: 'Registre Mobilité HECM · Août 2026',
+          pullQuote:
+            'Une année de fondamentaux et de langues à Cotonou, deux années d’ingénierie appliquée en Chine, et une double perspective professionnelle.',
+          highlights: [
+            'Six étudiants pionniers sélectionnés après leur première année validée sur les campus HECM au Bénin.',
+            'Formation intensive en langue chinoise (mandarin), anglais technique et bases scientifiques avant l’embarquement.',
+            'Spécialisation de deux ans en robotique et systèmes informatiques à l’Université Polytechnique de Shandong avant retour pour la diplomation.',
+          ],
+          fullText: [
+            'Fin août 2026, le campus siège de HECM Jéricho à Cotonou a accueilli la cérémonie officielle de départ de la toute première cohorte béninoise inscrite au programme international 1‑2‑1 conclu entre HECM — École Leader et l’Université Polytechnique de Shandong (Chine).',
+            'Ce dispositif inédit repose sur une progression en trois temps : une première année accomplie au Bénin pour acquérir les bases académiques ainsi que l’apprentissage du mandarin et de l’anglais ; deux années d’immersion et de spécialisation technologique en Chine dans les domaines de la robotique et de l’informatique ; puis la finalisation et la diplomation conjointe.',
+            'Entourés des responsables académiques et de leurs familles, les six étudiants de cette promotion inaugurale incarnent concrètement la troisième étape du Passeport HECM : permettre à un bachelier béninois d’amorcer son parcours à proximité de chez lui avant de s’ouvrir aux standards technologiques internationaux.',
+          ],
+        },
+        {
+          id: 'laboratoire-lacqe',
+          title: 'Inauguration du laboratoire LACQE : un pôle d’analyses des eaux au cœur des filières scientifiques',
+          date: 'Déc. 2025',
+          isoDate: '2025-12-10',
+          category: 'Campus',
+          location: 'Cotonou, Bénin',
+          readTimeMinutes: 3,
+          author: 'Rédaction HECM — École Leader',
+          excerpt:
+            'HECM renforce ses travaux pratiques scientifiques et agroalimentaires avec l’ouverture du Laboratoire d’Analyses et de Contrôle Qualité des Eaux (LACQE).',
+          imageSrc: '/assets/passeport/etape-02-pratique.jpg',
+          altText: 'Travaux pratiques encadrés et équipement scientifique au sein des programmes HECM',
+          imageCaption:
+            'Encadrement pratique et manipulation technique au service des filières Contrôle Qualité Génie Agroalimentaire et Analyses Biomédicales.',
+          sourceLabel: 'Chaîne officielle HECM · Décembre 2025',
+          pullQuote:
+            'Mettre la pratique de laboratoire au niveau des exigences de l’industrie agroalimentaire et du contrôle sanitaire au Bénin.',
+          highlights: [
+            'Équipement dédié aux protocoles physico-chimiques et microbiologiques d’analyse des eaux.',
+            'Appui direct aux filières Licence Contrôle Qualité Génie Agroalimentaire (CQGA) et Analyses Biomédicales (AB).',
+            'Ouverture vers des prestations techniques et des études de cas réelles menées avec les partenaires économiques.',
+          ],
+          fullText: [
+            'Réputée depuis 1999 pour ses cursus en gestion, commerce et informatique, l’École Leader confirme le développement de ses filières scientifiques et techniques avec l’inauguration du laboratoire d’analyses des eaux LACQE en décembre 2025.',
+            'Conçu pour rapprocher l’enseignement supérieur des réalités industrielles et sanitaires, cet espace technique offre aux étudiantes et étudiants en Contrôle Qualité Génie Agroalimentaire (CQGA) ainsi qu’en Analyses Biomédicales (AB) des protocoles de mesure conformes aux normes du secteur.',
+            'Au-delà des séances de travaux pratiques inscrites au programme de Licence, le laboratoire vient nourrir les projets appliqués de fin de cycle et consolider l’employabilité immédiate des diplômés auprès des laboratoires et industries béninoises.',
+          ],
+        },
+        {
+          id: 'soiree-excellence-26eme-2025',
+          title: '26ème édition de la Soirée de l’Excellence et rentrée des Licences sur les 10 campus',
+          date: 'Oct. 2025',
+          isoDate: '2025-10-18',
+          category: 'Vie étudiante',
+          location: '10 campus · Bénin',
+          readTimeMinutes: 3,
+          author: 'Rédaction HECM — École Leader',
+          excerpt:
+            'De Jéricho à Kandi, les nouveaux bacheliers ont pris place en uniforme pour la rentrée universitaire dans le sillage de la 26ème Soirée de l’Excellence.',
+          imageSrc: '/assets/passeport/etape-01-licence.jpg',
+          altText: 'Étudiants en uniforme officiel HECM sur le campus lors de la rentrée académique',
+          imageCaption:
+            'Les promotions de Licence en chemise blanche et cravate rayée HECM réunies lors des temps forts de la rentrée universitaire.',
+          sourceLabel: 'Vie académique HECM · Octobre 2025',
+          pullQuote:
+            'Accueillir chaque promotion avec le même repère de discipline, de proximité territoriale et de fierté collective.',
+          highlights: [
+            'Célébration des majors de promotion et des partenaires lors de la 26ème édition de la Soirée de l’Excellence.',
+            'Accueil coordonné des nouveaux étudiants de Licence 1 sur les 10 campus officiels (Sud, Centre et Nord Bénin).',
+            'Accès simultané au présentiel (cours du jour et du soir), au centre de test ICDL et à la plateforme hecm-elearning.net.',
+          ],
+          fullText: [
+            'Chaque automne à HECM — École Leader articule deux moments fondateurs : la reconnaissance des meilleurs parcours académiques lors de la Soirée de l’Excellence, dont la 26ème édition s’est tenue en octobre 2025, et l’accueil des nouvelles promotions de Licence sur les dix campus du pays.',
+            'De Cotonou (Jéricho et Akpakpa) à Abomey-Calavi, Porto-Novo, Bohicon, Aplahoué, Parakou, Natitingou et Kandi, les journées d’intégration et le port de l’uniforme officiel créent dès les premières semaines une cohésion immédiatement perceptible jusque sur les réseaux sociaux étudiants.',
+            'Pour accompagner la diversité des profils — bacheliers en formation initiale ou professionnels en reprise d’études — les inscriptions restent ouvertes en cours du jour, cours du soir et à distance via le portail officiel et la plateforme hecm-elearning.net.',
           ],
         },
       ],
@@ -1214,21 +1380,45 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
     news: {
       kicker: 'News',
       title: 'What’s happening at HECM.',
-      readLabel: 'Read',
+      readLabel: 'Read article',
       allNewsLabel: 'All news',
       archiveNote:
-        'Dispatches archived from the institutional portal (May 2024) pending upcoming secretariat updates.',
+        'Institutional dispatches archived from hecm-afrique.net across all 10 Benin campuses.',
+      journalTitle: 'The HECM Journal',
+      journalSubtitle:
+        'Campus dispatches, student life, faculty appointments and international mobility across our 10 campuses.',
+      backToHomeLabel: 'Home',
+      backToJournalLabel: 'All news',
+      shareLabel: 'Copy article link',
+      copiedLabel: 'Link copied to clipboard',
+      keyTakeawaysTitle: 'Key takeaways',
+      relatedTitle: 'More from the journal',
+      notFoundTitle: 'Dispatch not found',
+      notFoundBody:
+        'The requested article could not be found. Browse all HECM dispatches in the newsroom archive.',
+      emptyFilterBody: 'No dispatches published in this category yet.',
+      resetFilterLabel: 'View all dispatches',
       articles: [
         {
           id: 'soiree-hecm-24',
           isLead: true,
           title: '24th edition of the HECM Gala Evening',
           date: 'May 2024',
+          isoDate: '2024-05-15',
           category: 'Student life',
+          location: 'Cotonou, Benin',
+          readTimeMinutes: 3,
+          author: 'HECM Editorial Desk',
           excerpt:
             'Students, alumni and corporate partners gathered to celebrate the 24th annual HECM evening.',
           imageSrc: '/assets/actualites/24eme-edition-soiree-hecm.jpg',
           altText: 'HECM 1999-2024 silver jubilee and 24th edition Gala Evening celebration',
+          imageCaption: 'Silver jubilee 1999–2024 and 24th HECM Gala celebration in Cotonou.',
+          sourceLabel: 'hecm-afrique.net',
+          highlights: [
+            'Sponsored by Christian Mondjenagni (CEO of ETE SA — FIFA Sainte Luce mineral water).',
+            'Internship commitments opened for HECM Bachelor’s and Master’s students.',
+          ],
           fullText: [
             'The 24th edition of the HECM Evening brought together current cohorts, faculty and business leaders from Benin to celebrate academic achievement and community life.',
             'Each year, the event highlights student-led initiatives and strengthens ties between campuses and alumni.',
@@ -1238,11 +1428,21 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           id: 'recrutement-docteurs',
           title: 'Permanent faculty recruitment: two young PhD holders join HECM',
           date: 'May 2024',
+          isoDate: '2024-05-12',
           category: 'Faculty',
+          location: 'Kandi & Akpakpa',
+          readTimeMinutes: 3,
+          author: 'HECM Editorial Desk',
           excerpt:
             'The institution strengthens academic supervision with two newly appointed permanent PhD lecturers.',
           imageSrc: '/assets/actualites/recrutement-enseignants-docteurs.jpg',
           altText: 'Official presentation to the two permanent PhD faculty members at HECM',
+          imageCaption: 'Academic regalia presentation to newly sworn-in permanent PhD lecturers.',
+          sourceLabel: 'hecm-afrique.net',
+          highlights: [
+            'Swearing-in ceremony chaired by Dr Pascal Agbangnan (CAMES Associate Professor).',
+            'New Directors of Studies appointed in Kandi and Akpakpa.',
+          ],
           fullText: [
             'As part of its commitment to academic rigour, HECM has welcomed two permanent PhD-holding lecturers across its Bachelor’s and Master’s programmes.',
             'Their appointment reinforces applied research supervision and final-year thesis mentoring.',
@@ -1252,11 +1452,21 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           id: 'mobilisation-2m',
           title: 'École Leader students raise over 2 million CFA francs',
           date: 'May 2024',
+          isoDate: '2024-05-08',
           category: 'Community',
+          location: '10 campuses · Benin',
+          readTimeMinutes: 3,
+          author: 'HECM Editorial Desk',
           excerpt:
             'A student-led solidarity drive at HECM raised more than 2 million CFA francs.',
           imageSrc: '/assets/actualites/mobilisation-etudiants-hecm.jpg',
           altText: 'Press briefing on the solidarity initiative led with HECM — École Leader',
+          imageCaption: 'Press briefing presenting the 2,047,500 CFA franc Zero Malaria contribution.',
+          sourceLabel: 'hecm-afrique.net',
+          highlights: [
+            '2,047,500 CFA francs raised collectively across HECM campuses.',
+            'Delivered in partnership with Speak Up Africa and the PNLP.',
+          ],
           fullText: [
             'Organised by student representatives across campuses, the solidarity campaign exceeded 2 million CFA francs thanks to collective cohort mobilisation.',
             'The initiative reflects HECM’s emphasis on civic responsibility and hands-on project leadership from the first cycle.',

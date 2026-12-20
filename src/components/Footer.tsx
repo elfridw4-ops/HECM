@@ -5,6 +5,7 @@ import { HecmLogo } from './HecmLogo';
 
 interface FooterProps {
   content: SiteContent['footer'];
+  onNavigateTarget?: (target: string) => void;
   onOpenEnrol: () => void;
   onOpenAdviser: () => void;
   onOpenLegal: (kind: 'privacy' | 'legal') => void;
@@ -12,6 +13,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({
   content,
+  onNavigateTarget,
   onOpenEnrol,
   onOpenAdviser,
   onOpenLegal,
@@ -22,16 +24,42 @@ export const Footer: React.FC<FooterProps> = ({
     setOpenColId((prev) => (prev === id ? null : id));
   };
 
+  const resolveFooterHref = (link: SiteContent['footer']['columns'][number]['links'][number]) => {
+    if (link.external || link.href.startsWith('tel:') || link.href.startsWith('mailto:')) {
+      return link.href;
+    }
+    if (link.href === '#actualites') return '/actualites';
+    if (link.href.startsWith('#')) return `/${link.href}`;
+    return link.href;
+  };
+
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    action?: 'enrol' | 'legal' | 'programme' | 'adviser'
+    link: SiteContent['footer']['columns'][number]['links'][number]
   ) => {
-    if (action === 'enrol') {
+    if (link.action === 'enrol') {
       e.preventDefault();
       onOpenEnrol();
-    } else if (action === 'adviser') {
+      return;
+    }
+    if (link.action === 'adviser') {
       e.preventDefault();
       onOpenAdviser();
+      return;
+    }
+    if (
+      onNavigateTarget &&
+      !link.external &&
+      !link.href.startsWith('tel:') &&
+      !link.href.startsWith('mailto:') &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.shiftKey &&
+      !e.altKey &&
+      e.button === 0
+    ) {
+      e.preventDefault();
+      onNavigateTarget(resolveFooterHref(link));
     }
   };
 
@@ -83,10 +111,10 @@ export const Footer: React.FC<FooterProps> = ({
                     {col.links.map((link) => (
                       <li key={link.label}>
                         <a
-                          href={link.href}
+                          href={resolveFooterHref(link)}
                           target={link.external ? '_blank' : undefined}
                           rel={link.external ? 'noopener noreferrer' : undefined}
-                          onClick={(e) => handleLinkClick(e, link.action)}
+                          onClick={(e) => handleLinkClick(e, link)}
                           className="inline-block py-1 text-[15px] text-[#F6F3EC]/80 hover:text-[#F6F3EC] underline-offset-4 hover:underline focus-ring-dark"
                           style={{
                             transitionProperty: 'color',

@@ -3,7 +3,6 @@ import { CheckCircle2, X } from 'lucide-react';
 import {
   CampusItem,
   Locale,
-  NewsArticleData,
   ProgrammeCardData,
   SiteContent,
   VoiceVideoData,
@@ -19,7 +18,6 @@ export type ActiveModal =
   | { type: 'enrol'; defaultCycle?: string }
   | { type: 'adviser' }
   | { type: 'programme'; programme: ProgrammeCardData }
-  | { type: 'article'; article: NewsArticleData }
   | { type: 'video'; video: VoiceVideoData }
   | { type: 'legal'; kind: 'privacy' | 'legal' }
   | null;
@@ -148,7 +146,6 @@ export const Modals: React.FC<ModalsProps> = ({
               {modal.type === 'enrol' && content.modals.enrolTitle}
               {modal.type === 'adviser' && content.modals.adviserTitle}
               {modal.type === 'programme' && modal.programme.title}
-              {modal.type === 'article' && modal.article.title}
               {modal.type === 'video' && modal.video.title}
               {modal.type === 'legal' &&
                 (modal.kind === 'privacy'
@@ -490,41 +487,6 @@ export const Modals: React.FC<ModalsProps> = ({
                 type="button"
                 onClick={onClose}
                 className="px-4 py-2.5 min-h-[44px] text-[15px] font-medium text-[#4A524E] hover:text-[#14181A] rounded cursor-pointer focus-ring-light"
-              >
-                {content.modals.close}
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* News Article Reader */}
-        {modal.type === 'article' && (
-          <div className="mt-5 space-y-4">
-            <div className="aspect-[3/2] w-full overflow-hidden rounded-sm bg-[#0B2A1C]">
-              <img
-                src={modal.article.imageSrc}
-                alt={modal.article.altText}
-                width={1200}
-                height={800}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-top"
-              />
-            </div>
-            <div className="flex items-center gap-2 text-[13px] font-medium text-[#4A524E]">
-              <span>{modal.article.date}</span>
-              <span aria-hidden="true">·</span>
-              <span>{modal.article.category}</span>
-            </div>
-            {modal.article.fullText.map((para, i) => (
-              <p key={i} className="text-[16px] leading-[1.65] text-[#14181A]">
-                {para}
-              </p>
-            ))}
-            <div className="pt-3">
-              <button
-                type="button"
-                onClick={onClose}
-                className="btn-hecm bg-[#0B2A1C] text-[#F6F3EC] font-medium text-[15px] px-5 py-2.5 min-h-[44px] rounded cursor-pointer focus-ring-light"
               >
                 {content.modals.close}
               </button>
