@@ -100,6 +100,10 @@ test('parseAppRoute resolves home, archive with category query, and article slug
     view: 'news-article',
     slug: 'soiree-hecm-24',
   });
+  assert.deepEqual(parseAppRoute('/admissions'), { view: 'admissions' });
+  assert.deepEqual(parseAppRoute('/admissions/'), { view: 'admissions' });
+  assert.deepEqual(parseAppRoute('/campus'), { view: 'campus' });
+  assert.deepEqual(parseAppRoute('/international/'), { view: 'international' });
 });
 
 test('buildNewsUrl builds clean root-relative paths', () => {

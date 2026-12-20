@@ -7,7 +7,10 @@ import { PassportSection } from './components/PassportSection';
 import { FormationsSection } from './components/FormationsSection';
 import { FormationsPage } from './components/FormationsPage';
 import { AdmissionsSection } from './components/AdmissionsSection';
+import { AdmissionsPage } from './components/AdmissionsPage';
 import { CampusSection } from './components/CampusSection';
+import { CampusPage } from './components/CampusPage';
+import { InternationalPage } from './components/InternationalPage';
 import { VoicesSection } from './components/VoicesSection';
 import { NewsSection } from './components/NewsSection';
 import { NewsPage } from './components/NewsPage';
@@ -124,6 +127,21 @@ export default function App() {
       ogImage = currentFormation.imageSrc;
     } else if (route.view === 'formations-detail') {
       pageTitle = 'Filière introuvable | Formations HECM';
+    } else if (route.view === 'admissions') {
+      pageTitle = 'Admissions & Inscriptions | HECM — École Leader';
+      pageDescription =
+        'Quatre étapes, frais indicatifs, pièces à fournir et pré-inscription en ligne sur les 10 campus HECM au Bénin.';
+      ogImage = '/assets/passeport/etape-01-licence.jpg';
+    } else if (route.view === 'campus') {
+      pageTitle = 'Les 10 Campus au Bénin | HECM — École Leader';
+      pageDescription =
+        'Découvrez les 10 campus officiels HECM au Bénin en images, leurs coordonnées directes, la carte interactive et la vie étudiante.';
+      ogImage = '/assets/campus/jericho.jpg';
+    } else if (route.view === 'international') {
+      pageTitle = 'International & Passeport HECM | Mobilité 1‑2‑1 Chine';
+      pageDescription =
+        'Le Passeport HECM en 4 étapes, le programme de mobilité 1‑2‑1 avec l’Université Polytechnique de Shandong, ICDL et le laboratoire LACQE.';
+      ogImage = '/assets/passeport/etape-03-mobilite.jpg';
     }
 
     document.title = pageTitle;
@@ -226,6 +244,18 @@ export default function App() {
       setActiveSection('formations');
       return;
     }
+    if (route.view === 'admissions') {
+      setActiveSection('admissions');
+      return;
+    }
+    if (route.view === 'campus') {
+      setActiveSection('campus');
+      return;
+    }
+    if (route.view === 'international') {
+      setActiveSection('international');
+      return;
+    }
 
     const sectionIds = ['hero', 'formations', 'admissions', 'campus', 'passeport', 'actualites'];
     const elements = sectionIds
@@ -261,7 +291,9 @@ export default function App() {
 
   const isOverlayOpen = drawerOpen || modal !== null;
   const isDetailWhiteHeader =
-    route.view === 'news-article' || route.view === 'formations-detail';
+    route.view === 'news-article' ||
+    route.view === 'formations-detail' ||
+    route.view === 'admissions';
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F3EC] text-[#14181A]">
@@ -315,11 +347,13 @@ export default function App() {
               content={content.admissions}
               onOpenEnrol={() => setModal({ type: 'enrol' })}
               onOpenAdviser={() => setModal({ type: 'adviser' })}
+              onNavigate={navigateTo}
               reducedMotion={reducedMotion}
             />
 
             <CampusSection
               content={content.campus}
+              onNavigate={navigateTo}
               reducedMotion={reducedMotion}
             />
 
@@ -335,6 +369,33 @@ export default function App() {
               reducedMotion={reducedMotion}
             />
           </>
+        ) : route.view === 'admissions' ? (
+          <AdmissionsPage
+            locale={locale}
+            content={content.admissions}
+            modalLabels={content.modals}
+            campuses={content.campus.items}
+            onNavigate={navigateTo}
+            onOpenAdviser={() => setModal({ type: 'adviser' })}
+            onNotify={(msg) => setToastMessage(msg)}
+          />
+        ) : route.view === 'campus' ? (
+          <CampusPage
+            campusContent={content.campus}
+            voicesContent={content.voices}
+            onNavigate={navigateTo}
+            onOpenEnrol={() => setModal({ type: 'enrol' })}
+            reducedMotion={reducedMotion}
+          />
+        ) : route.view === 'international' ? (
+          <InternationalPage
+            passportContent={content.passport}
+            voicesContent={content.voices}
+            onNavigate={navigateTo}
+            onOpenEnrol={(defaultCycle) =>
+              setModal({ type: 'enrol', defaultCycle })
+            }
+          />
         ) : route.view === 'formations-index' || route.view === 'formations-detail' ? (
           <FormationsPage
             mode={route.view === 'formations-index' ? 'index' : 'detail'}

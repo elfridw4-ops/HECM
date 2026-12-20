@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import { SiteContent } from '../i18n/content';
 import { useRevealOnce } from '../hooks/useRevealOnce';
 
@@ -6,6 +7,7 @@ interface AdmissionsSectionProps {
   content: SiteContent['admissions'];
   onOpenEnrol: () => void;
   onOpenAdviser: () => void;
+  onNavigate?: (url: string) => void;
   reducedMotion: boolean;
 }
 
@@ -13,6 +15,7 @@ export const AdmissionsSection: React.FC<AdmissionsSectionProps> = ({
   content,
   onOpenEnrol,
   onOpenAdviser,
+  onNavigate,
   reducedMotion,
 }) => {
   const { ref, visible } = useRevealOnce<HTMLElement>(reducedMotion);
@@ -109,6 +112,27 @@ export const AdmissionsSection: React.FC<AdmissionsSectionProps> = ({
                 className="text-[#F6F3EC]/80 hover:text-white underline underline-offset-4 focus-ring-dark"
               >
                 {content.elearningLabel} ↗
+              </a>
+              <a
+                href="/admissions"
+                onClick={(e) => {
+                  if (
+                    !onNavigate ||
+                    e.metaKey ||
+                    e.ctrlKey ||
+                    e.shiftKey ||
+                    e.altKey ||
+                    e.button !== 0
+                  ) {
+                    return;
+                  }
+                  e.preventDefault();
+                  onNavigate('/admissions');
+                }}
+                className="inline-flex items-center gap-1.5 font-medium text-[#00A54F] hover:text-[#F6F3EC] underline-offset-4 hover:underline focus-ring-dark"
+              >
+                <span>Détails des admissions</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>
           </div>

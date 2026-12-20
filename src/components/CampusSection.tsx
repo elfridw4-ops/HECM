@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { SiteContent } from '../i18n/content';
 import { useRevealOnce } from '../hooks/useRevealOnce';
 import {
@@ -9,11 +10,13 @@ import {
 
 interface CampusSectionProps {
   content: SiteContent['campus'];
+  onNavigate?: (url: string) => void;
   reducedMotion: boolean;
 }
 
 export const CampusSection: React.FC<CampusSectionProps> = ({
   content,
+  onNavigate,
   reducedMotion,
 }) => {
   const { ref, visible } = useRevealOnce<HTMLElement>(reducedMotion);
@@ -44,16 +47,44 @@ export const CampusSection: React.FC<CampusSectionProps> = ({
       className="bg-[#F6F3EC] text-[#14181A] py-24 px-[4.4%] border-b border-[#14181A]/10"
     >
       <div className="max-w-[1320px] mx-auto">
-        <div className={`max-w-[680px] reveal-item ${visible ? 'is-visible' : ''}`}>
-          <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-[#00743A]">
-            {content.kicker}
-          </p>
-          <h2
-            id="campus-heading"
-            className="mt-2 font-display text-[clamp(2rem,3.4vw,3.1rem)] leading-[1.12] tracking-[-0.015em] text-[#14181A] [text-wrap:balance]"
+        <div
+          className={`flex flex-col md:flex-row md:items-end md:justify-between gap-4 reveal-item ${
+            visible ? 'is-visible' : ''
+          }`}
+        >
+          <div className="max-w-[680px]">
+            <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-[#00743A]">
+              {content.kicker}
+            </p>
+            <h2
+              id="campus-heading"
+              className="mt-2 font-display text-[clamp(2rem,3.4vw,3.1rem)] leading-[1.12] tracking-[-0.015em] text-[#14181A] [text-wrap:balance]"
+            >
+              {content.title}
+            </h2>
+          </div>
+
+          <a
+            href="/campus"
+            onClick={(e) => {
+              if (
+                !onNavigate ||
+                e.metaKey ||
+                e.ctrlKey ||
+                e.shiftKey ||
+                e.altKey ||
+                e.button !== 0
+              ) {
+                return;
+              }
+              e.preventDefault();
+              onNavigate('/campus');
+            }}
+            className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#00743A] hover:text-[#00552B] py-2 min-h-[44px] whitespace-nowrap focus-ring-light"
           >
-            {content.title}
-          </h2>
+            <span>Explorer les 10 campus</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
         </div>
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">

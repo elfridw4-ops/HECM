@@ -135,7 +135,7 @@ export const PassportSection: React.FC<PassportSectionProps> = ({
                 {content.primaryCta}
               </button>
               <a
-                href="/formations"
+                href="/international"
                 onClick={(e) => {
                   if (
                     !onNavigate ||
@@ -148,11 +148,11 @@ export const PassportSection: React.FC<PassportSectionProps> = ({
                     return;
                   }
                   e.preventDefault();
-                  onNavigate('/formations');
+                  onNavigate('/international');
                 }}
-                className="btn-hecm inline-flex items-center gap-2 border border-[#00743A] text-[#00743A] hover:bg-[#00743A] hover:text-white font-medium text-[15px] px-5 py-3 min-h-[48px] rounded whitespace-nowrap shrink-0 focus-ring-light"
+                className="btn-hecm inline-flex items-center gap-2 border border-[#00743A] text-[#00743A] hover:bg-[#00552B] hover:border-[#00552B] hover:text-white font-medium text-[15px] px-5 py-3 min-h-[48px] rounded whitespace-nowrap shrink-0 focus-ring-light"
               >
-                <span>{content.secondaryCta}</span>
+                <span>Découvrir le Passeport HECM</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>

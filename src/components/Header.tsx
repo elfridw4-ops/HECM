@@ -96,6 +96,9 @@ export const Header: React.FC<HeaderProps> = ({
   const resolveHref = (item: SiteContent['header']['navItems'][number]) => {
     if (item.id === 'actualites') return '/actualites';
     if (item.id === 'formations') return '/formations';
+    if (item.id === 'admissions') return '/admissions';
+    if (item.id === 'campus') return '/campus';
+    if (item.id === 'international') return '/international';
     return `/${item.href}`;
   };
 

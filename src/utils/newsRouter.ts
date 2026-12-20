@@ -8,6 +8,9 @@ export const ALL_NEWS_CATEGORY = 'Toutes';
 
 export type AppRoute =
   | { view: 'home' }
+  | { view: 'admissions' }
+  | { view: 'campus' }
+  | { view: 'international' }
   | { view: 'news-index'; category: string }
   | { view: 'news-article'; slug: string }
   | { view: 'formations-index'; cycle: string; domain: string }
@@ -16,6 +19,18 @@ export type AppRoute =
 /** Normalize a URL pathname + query search into an application route */
 export function parseAppRoute(pathname: string, search = ''): AppRoute {
   const cleanPath = (pathname || '/').replace(/\/+$/, '') || '/';
+
+  if (cleanPath === '/admissions') {
+    return { view: 'admissions' };
+  }
+
+  if (cleanPath === '/campus') {
+    return { view: 'campus' };
+  }
+
+  if (cleanPath === '/international') {
+    return { view: 'international' };
+  }
 
   if (cleanPath === '/actualites') {
     const params = new URLSearchParams(search.startsWith('?') ? search : `?${search}`);

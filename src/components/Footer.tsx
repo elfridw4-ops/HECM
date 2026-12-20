@@ -29,6 +29,9 @@ export const Footer: React.FC<FooterProps> = ({
       return link.href;
     }
     if (link.href === '#actualites') return '/actualites';
+    if (link.href === '#admissions') return '/admissions';
+    if (link.href === '#campus') return '/campus';
+    if (link.href === '#passeport') return '/international';
     if (link.href.startsWith('#')) return `/${link.href}`;
     return link.href;
   };
