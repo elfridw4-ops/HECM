@@ -294,14 +294,6 @@ export default function App() {
             <Hero
               content={content.hero}
               onOpenEnrol={() => setModal({ type: 'enrol' })}
-              onOpenCampusTour={() => {
-                const campusVideo =
-                  content.voices.items.find((v) => v.id === 'campus-porto-novo') ??
-                  content.voices.items[0];
-                if (campusVideo) {
-                  setModal({ type: 'video', video: campusVideo });
-                }
-              }}
               onNavigate={navigateTo}
               reducedMotion={reducedMotion}
             />

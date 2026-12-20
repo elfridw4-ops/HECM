@@ -1,11 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { GraduationCap, Play } from 'lucide-react';
+import { GraduationCap } from 'lucide-react';
 import { SiteContent } from '../i18n/content';
 
 interface HeroProps {
   content: SiteContent['hero'];
   onOpenEnrol: () => void;
-  onOpenCampusTour: () => void;
   onNavigate?: (url: string) => void;
   reducedMotion: boolean;
 }
@@ -24,7 +23,6 @@ const REAL_HERO_CAMPUS = {
 export const Hero: React.FC<HeroProps> = ({
   content,
   onOpenEnrol,
-  onOpenCampusTour,
   onNavigate,
   reducedMotion,
 }) => {
@@ -201,8 +199,8 @@ export const Hero: React.FC<HeroProps> = ({
           }}
         />
 
-        {/* Foreground Content Row: Left headline & CTAs + Right Campus Tour trigger */}
-        <div className="relative z-10 w-full px-[4.4%] pt-3 pb-7 lg:pt-28 xl:pt-36 lg:pb-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 lg:gap-8">
+        {/* Foreground Content Row: Left headline & CTAs */}
+        <div className="relative z-10 w-full px-[4.4%] pt-3 pb-7 lg:pt-28 xl:pt-36 lg:pb-10">
           <div className="max-w-[590px]">
             <p
               className="inline-flex items-center gap-2 text-[13px] lg:text-[14px] font-medium tracking-[0.06em] uppercase text-[#F6F3EC]/92 mb-2.5 animate-hero-fade"
@@ -260,31 +258,6 @@ export const Hero: React.FC<HeroProps> = ({
                 {content.secondaryCta}
               </a>
             </div>
-          </div>
-
-          {/* Bottom-right Campus Tour play action */}
-          <div
-            className="flex lg:flex-col lg:items-end justify-start animate-hero-fade"
-            style={{ animationDelay: '640ms' }}
-          >
-            <button
-              type="button"
-              onClick={onOpenCampusTour}
-              aria-label="Visite du campus HECM en vidéo"
-              className="group btn-hecm inline-flex lg:flex-col items-center lg:items-center gap-3.5 lg:gap-2 text-left lg:text-center cursor-pointer rounded-sm px-2.5 py-2 -m-2 bg-[#0B2A1C]/55 lg:bg-[#0B2A1C]/72 border border-[#F6F3EC]/18 lg:px-4 lg:py-3 focus-ring-dark"
-            >
-              <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#0B2A1C]/85 border border-[#F6F3EC]/70 text-[#F6F3EC] group-hover:bg-[#B5121B] group-hover:border-[#B5121B] shadow-lg">
-                <Play className="w-4 h-4 fill-current ml-0.5" aria-hidden="true" />
-              </span>
-              <span className="flex flex-col lg:items-center">
-                <span className="text-[15px] font-semibold text-[#F6F3EC] leading-tight">
-                  Visite du campus
-                </span>
-                <span className="text-[12px] text-[#F6F3EC]/82 mt-0.5">
-                  Découvrir l’école en vidéo
-                </span>
-              </span>
-            </button>
           </div>
         </div>
       </div>
