@@ -86,7 +86,7 @@ export const Footer: React.FC<FooterProps> = ({
                   type="button"
                   onClick={() => toggleCol(col.id)}
                   aria-expanded={isOpen}
-                  className="lg:hidden w-full flex items-center justify-between min-h-[44px] text-left font-display text-[22px] text-[#F6F3EC] cursor-pointer focus-ring-dark"
+                  className="lg:hidden w-full flex items-center justify-between min-h-[44px] text-left font-medium text-[17px] tracking-[0.01em] text-[#F6F3EC] cursor-pointer focus-ring-dark"
                 >
                   <span>{col.title}</span>
                   <ChevronDown
@@ -98,7 +98,7 @@ export const Footer: React.FC<FooterProps> = ({
                 </button>
 
                 {/* Desktop static column heading */}
-                <h3 className="hidden lg:block font-display text-[22px] text-[#F6F3EC]">
+                <h3 className="hidden lg:block font-medium text-[17px] tracking-[0.01em] text-[#F6F3EC]">
                   {col.title}
                 </h3>
 

@@ -60,18 +60,18 @@ export const CampusSection: React.FC<CampusSectionProps> = ({
           {/* Map + selected campus photo column: first on mobile, right on desktop */}
           <div className="order-1 lg:order-2 flex flex-col items-center">
             <div className="w-full max-w-[460px] bg-white border border-[#14181A]/12 rounded-sm overflow-hidden flex flex-col">
-              {/* Official campus drone photo banner */}
+              {/* Clean architectural campus photo banner */}
               {activeCampus.imageSrc && (
-                <div className="aspect-[19/7] w-full bg-[#ECE8DF] border-b border-[#14181A]/10 overflow-hidden">
+                <div className="aspect-[16/10] w-full bg-[#0B2A1C] border-b border-[#14181A]/10 overflow-hidden">
                   <img
                     key={activeCampus.id}
                     src={activeCampus.imageSrc}
-                    alt={`Vue du ${activeCampus.name} (${activeCampus.city})`}
-                    width={1200}
+                    alt={`Façade du ${activeCampus.name} (${activeCampus.city})`}
+                    width={690}
                     height={442}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-contain object-center"
+                    className="w-full h-full object-cover object-center"
                   />
                 </div>
               )}

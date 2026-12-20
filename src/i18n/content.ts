@@ -397,7 +397,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       kicker: 'HECM — École Leader',
       titleLines: ['Commencez ici.', 'Continuez partout.'],
       subtitle:
-        'Des formations orientées emploi, une inscription en ligne, et un parcours pensé pour vous mener plus loin.',
+        'Des formations orientées emploi, une inscription en ligne et un parcours pensé pour vous mener plus loin.',
       primaryCta: 'S’inscrire maintenant',
       secondaryCta: 'Voir les formations',
       stats: [
@@ -498,9 +498,9 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           feesValue: 'Inscription 35 000 F CFA · Scolarité env. 415 000 à 436 000 F CFA/an (à confirmer)',
           ctaLabel: 'Découvrir les 13 filières',
           details: [
-            'Gestion & finance : Finance Comptabilité et Audit (FCA), Banque Finance et Assurance (BFA), Marketing Communication et Commerce (MCC), Gestion des Ressources Humaines (GRH), Transport et Logistique (TL), Entrepreneuriat et Gestion des Projets (EGP).',
+            'Gestion & finance : Finance, Comptabilité et Audit (FCA), Banque, Finance et Assurance (BFA), Marketing, Communication et Commerce (MCC), Gestion des Ressources Humaines (GRH), Transport et Logistique (TL), Entrepreneuriat et Gestion des Projets (EGP).',
             'Services & communication : Tourisme et Hôtellerie (TH), Journalisme (JL), Assistant de Direction (AD).',
-            'Sciences & technologies : Génie Informatique (GI), Réseaux Informatiques et Télécommunications (RIT), Contrôle Qualité Génie Agroalimentaire (CQGA), Analyses Biomédicales (AB).',
+            'Sciences & technologies : Génie Informatique (GI), Réseaux Informatiques et Télécommunications (RIT), Contrôle Qualité et Génie Agroalimentaire (CQGA), Analyses Biomédicales (AB).',
           ],
           outcomes: [
             'Certification numérique ICDL et stage obligatoire intégré',
@@ -542,7 +542,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           feesValue: 'Conditions détaillées auprès du siège (Jéricho, Cotonou)',
           ctaLabel: 'Voir le dispositif complet',
           details: [
-            'Programme international 1‑2‑1 : 1re année à HECM (fondamentaux, chinois, anglais), 2 ans à l’Université Polytechnique de Shandong (Chine), puis diplomation — première cohorte de 6 étudiants partie fin août 2026.',
+            'Programme international 1‑2‑1 : 1re année à HECM (fondamentaux, chinois, anglais), 2 ans à l’Université Polytechnique de Shandong (Chine), puis l’obtention du diplôme — première cohorte de 6 étudiants partie fin août 2026.',
             'Plateforme officielle e-learning (hecm-elearning.net) permettant de suivre les cours à distance.',
             'Laboratoire d’analyses des eaux LACQE inauguré fin 2025 pour la pratique scientifique.',
           ],
@@ -557,7 +557,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       kicker: 'Admissions',
       title: 'Quatre étapes, un seul parcours.',
       intro:
-        'Comme dans les grandes universités : on sait quoi faire, dans quel ordre, et combien cela coûte.',
+        'Comme dans les grandes universités : on sait quoi faire, dans quel ordre et combien cela coûte.',
       steps: [
         {
           num: '01',
@@ -689,28 +689,28 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         },
         {
           id: 'soiree-excellence-26',
-          title: 'Soirée de l’Excellence — 26ème édition',
+          title: 'Soirée de l’Excellence — 26e édition',
           subtitle: 'Célébration annuelle des majors de promotion, des partenaires et du réseau HECM.',
           duration: 'Gala',
           date: 'Oct. 2025',
           youtubeId: 'qYo2CTRsoZA',
-          altText: 'Aperçu vidéo : Soirée de l’Excellence HECM — 26ème édition',
+          altText: 'Aperçu vidéo : Soirée de l’Excellence HECM — 26e édition',
         },
         {
           id: 'journee-integration',
-          title: 'Journée d’intégration — 19ème édition',
-          subtitle: 'Accueil des nouveaux étudiants, découvertes des parcours et vie associative.',
+          title: 'Journée d’intégration — 19e édition',
+          subtitle: 'Accueil des nouveaux étudiants, découverte des parcours et vie associative.',
           duration: 'Intégration',
           youtubeId: 'exncmWZexro',
-          altText: 'Aperçu vidéo : HECM — Journée d’intégration 19ème édition',
+          altText: 'Aperçu vidéo : HECM — Journée d’intégration 19e édition',
         },
         {
           id: 'soiree-excellence',
-          title: 'Soirée de l’Excellence — 19ème édition',
+          title: 'Soirée de l’Excellence — 19e édition',
           subtitle: 'Mise à l’honneur des majors de promotion et du réseau des diplômés.',
           duration: 'Archive',
           youtubeId: 'jnQbhPRzCjg',
-          altText: 'Aperçu vidéo : HECM — 19ème édition de la Soirée de l’Excellence',
+          altText: 'Aperçu vidéo : HECM — 19e édition de la Soirée de l’Excellence',
         },
         {
           id: 'campus-porto-novo',
@@ -748,7 +748,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         {
           id: 'soiree-hecm-24',
           isLead: true,
-          title: '24ème édition de la soirée HECM : un quart de siècle célébré avec les partenaires industriels',
+          title: '24e édition de la soirée HECM : un quart de siècle célébré avec les partenaires industriels',
           date: 'Mai 2024',
           isoDate: '2024-05-15',
           category: 'Vie étudiante',
@@ -756,11 +756,11 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           readTimeMinutes: 3,
           author: 'Rédaction HECM — École Leader',
           excerpt:
-            'Parrainée par Christian Mondjenagni (PDG d’ETE SA — eau minérale FIFA de Sainte Luce), la 24ème soirée a réuni étudiants, diplômés et partenaires.',
+            'Parrainée par Christian Mondjenagni (PDG d’ETE SA — eau minérale FIFA de Sainte Luce), la 24e soirée a réuni étudiants, diplômés et partenaires.',
           imageSrc: '/assets/actualites/24eme-edition-soiree-hecm.jpg',
-          altText: 'Célébration du jubilé d’argent 1999-2024 et 24ème édition de la soirée HECM',
+          altText: 'Célébration du jubilé d’argent 1999-2024 et 24e édition de la soirée HECM',
           imageCaption:
-            'Coupure du gâteau anniversaire lors de la célébration du jubilé d’argent 1999–2024 et de la 24ème soirée HECM à Cotonou.',
+            'Coupure du gâteau anniversaire lors de la célébration du jubilé d’argent 1999–2024 et de la 24e soirée HECM à Cotonou.',
           sourceLabel: 'hecm-afrique.net · Dépêche n°16',
           pullQuote:
             'Un quart de siècle au service de l’éducation supérieure, adossé à des engagements concrets de stages en entreprise pour nos promotions.',
@@ -770,7 +770,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
             'Célébration intergénérationnelle réunissant corps professoral, anciens diplômés et promotions actuelles autour des 25 ans de HECM.',
           ],
           fullText: [
-            'Tenue le 28 octobre 2023 et publiée au registre officiel en mai 2024, la 24ème édition de la soirée HECM a marqué un jalon symbolique dans le parcours de l’École Leader. Placée sous le signe du jubilé d’argent (1999–2024), cette rencontre annuelle a rassemblé à Cotonou étudiants des différents campus, anciens diplômés, responsables pédagogiques et dirigeants d’entreprises béninoises.',
+            'Tenue le 28 octobre 2023 et publiée au registre officiel en mai 2024, la 24e édition de la soirée HECM a marqué un jalon symbolique dans le parcours de l’École Leader. Placée sous le signe du jubilé d’argent (1999–2024), cette rencontre annuelle a rassemblé à Cotonou étudiants des différents campus, anciens diplômés, responsables pédagogiques et dirigeants d’entreprises béninoises.',
             'L’édition était placée sous le haut parrainage de M. Christian Mondjenagni, Président-Directeur Général de la société Eau et Technologie Environnement (ETE SA), productrice de l’eau minérale FIFA de Sainte Luce à Tori-Bossito et certifiée selon la norme internationale ISO 22000:2018.',
             'Au-delà des distinctions remises aux promotions et des échanges de réseautage, le parrain a formulé un engagement opérationnel clair : ouvrir régulièrement les portes d’ETE SA aux étudiants de HECM pour leurs stages pratiques de fin de cycle. Ce rapprochement illustre le modèle du Passeport HECM, où chaque diplôme s’appuie sur une immersion directe dans le tissu économique national.',
           ],
@@ -806,7 +806,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         },
         {
           id: 'mobilisation-2m',
-          title: 'Les étudiants mobilisent 2 047 500 FCFA pour le Fonds Zéro Palu',
+          title: 'Les étudiants mobilisent 2 047 500 F CFA pour le Fonds Zéro Palu',
           date: 'Mai 2024',
           isoDate: '2024-05-08',
           category: 'Engagement',
@@ -814,7 +814,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           readTimeMinutes: 3,
           author: 'Rédaction HECM — École Leader',
           excerpt:
-            'En lien avec Speak Up Africa et le PNLP, les promotions de l’École Leader ont réuni 2 047 500 FCFA contre le paludisme.',
+            'En lien avec Speak Up Africa et le PNLP, les promotions de l’École Leader ont réuni 2 047 500 F CFA contre le paludisme.',
           imageSrc: '/assets/actualites/mobilisation-etudiants-hecm.jpg',
           altText: 'Présentation à la presse de l’initiative solidaire menée avec HECM — École Leader',
           imageCaption:
@@ -850,15 +850,15 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
             'Les six étudiants de la première cohorte du dispositif 1‑2‑1 lors de la cérémonie de départ organisée au siège de HECM Jéricho à Cotonou.',
           sourceLabel: 'Registre Mobilité HECM · Août 2026',
           pullQuote:
-            'Une année de fondamentaux et de langues à Cotonou, deux années d’ingénierie appliquée en Chine, et une double perspective professionnelle.',
+            'Une année de fondamentaux et de langues à Cotonou, deux années d’ingénierie appliquée en Chine et une double perspective professionnelle.',
           highlights: [
             'Six étudiants pionniers sélectionnés après leur première année validée sur les campus HECM au Bénin.',
             'Formation intensive en langue chinoise (mandarin), anglais technique et bases scientifiques avant l’embarquement.',
-            'Spécialisation de deux ans en robotique et systèmes informatiques à l’Université Polytechnique de Shandong avant retour pour la diplomation.',
+            'Spécialisation de deux ans en robotique et systèmes informatiques à l’Université Polytechnique de Shandong avant le retour pour l’obtention du diplôme.',
           ],
           fullText: [
             'Fin août 2026, le campus siège de HECM Jéricho à Cotonou a accueilli la cérémonie officielle de départ de la toute première cohorte béninoise inscrite au programme international 1‑2‑1 conclu entre HECM — École Leader et l’Université Polytechnique de Shandong (Chine).',
-            'Ce dispositif inédit repose sur une progression en trois temps : une première année accomplie au Bénin pour acquérir les bases académiques ainsi que l’apprentissage du mandarin et de l’anglais ; deux années d’immersion et de spécialisation technologique en Chine dans les domaines de la robotique et de l’informatique ; puis la finalisation et la diplomation conjointe.',
+            'Ce dispositif inédit repose sur une progression en trois temps : une première année accomplie au Bénin pour acquérir les bases académiques ainsi que l’apprentissage du mandarin et de l’anglais ; deux années d’immersion et de spécialisation technologique en Chine dans les domaines de la robotique et de l’informatique ; puis la finalisation et l’obtention conjointe du diplôme.',
             'Entourés des responsables académiques et de leurs familles, les six étudiants de cette promotion inaugurale incarnent concrètement la troisième étape du Passeport HECM : permettre à un bachelier béninois d’amorcer son parcours à proximité de chez lui avant de s’ouvrir aux standards technologiques internationaux.',
           ],
         },
@@ -876,24 +876,24 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           imageSrc: '/assets/passeport/etape-02-pratique.jpg',
           altText: 'Travaux pratiques encadrés et équipement scientifique au sein des programmes HECM',
           imageCaption:
-            'Encadrement pratique et manipulation technique au service des filières Contrôle Qualité Génie Agroalimentaire et Analyses Biomédicales.',
+            'Encadrement pratique et manipulation technique au service des filières Contrôle Qualité et Génie Agroalimentaire et Analyses Biomédicales.',
           sourceLabel: 'Chaîne officielle HECM · Décembre 2025',
           pullQuote:
             'Mettre la pratique de laboratoire au niveau des exigences de l’industrie agroalimentaire et du contrôle sanitaire au Bénin.',
           highlights: [
             'Équipement dédié aux protocoles physico-chimiques et microbiologiques d’analyse des eaux.',
-            'Appui direct aux filières Licence Contrôle Qualité Génie Agroalimentaire (CQGA) et Analyses Biomédicales (AB).',
+            'Appui direct aux filières Licence Contrôle Qualité et Génie Agroalimentaire (CQGA) et Analyses Biomédicales (AB).',
             'Ouverture vers des prestations techniques et des études de cas réelles menées avec les partenaires économiques.',
           ],
           fullText: [
             'Réputée depuis 1999 pour ses cursus en gestion, commerce et informatique, l’École Leader confirme le développement de ses filières scientifiques et techniques avec l’inauguration du laboratoire d’analyses des eaux LACQE en décembre 2025.',
-            'Conçu pour rapprocher l’enseignement supérieur des réalités industrielles et sanitaires, cet espace technique offre aux étudiantes et étudiants en Contrôle Qualité Génie Agroalimentaire (CQGA) ainsi qu’en Analyses Biomédicales (AB) des protocoles de mesure conformes aux normes du secteur.',
+            'Conçu pour rapprocher l’enseignement supérieur des réalités industrielles et sanitaires, cet espace technique offre aux étudiantes et étudiants en Contrôle Qualité et Génie Agroalimentaire (CQGA) ainsi qu’en Analyses Biomédicales (AB) des protocoles de mesure conformes aux normes du secteur.',
             'Au-delà des séances de travaux pratiques inscrites au programme de Licence, le laboratoire vient nourrir les projets appliqués de fin de cycle et consolider l’employabilité immédiate des diplômés auprès des laboratoires et industries béninoises.',
           ],
         },
         {
           id: 'soiree-excellence-26eme-2025',
-          title: '26ème édition de la Soirée de l’Excellence et rentrée des Licences sur les 10 campus',
+          title: '26e édition de la Soirée de l’Excellence et rentrée des Licences sur les 10 campus',
           date: 'Oct. 2025',
           isoDate: '2025-10-18',
           category: 'Vie étudiante',
@@ -901,7 +901,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           readTimeMinutes: 3,
           author: 'Rédaction HECM — École Leader',
           excerpt:
-            'De Jéricho à Kandi, les nouveaux bacheliers ont pris place en uniforme pour la rentrée universitaire dans le sillage de la 26ème Soirée de l’Excellence.',
+            'De Jéricho à Kandi, les nouveaux bacheliers ont pris place en uniforme pour la rentrée universitaire dans le sillage de la 26e Soirée de l’Excellence.',
           imageSrc: '/assets/passeport/etape-01-licence.jpg',
           altText: 'Étudiants en uniforme officiel HECM sur le campus lors de la rentrée académique',
           imageCaption:
@@ -910,14 +910,14 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           pullQuote:
             'Accueillir chaque promotion avec le même repère de discipline, de proximité territoriale et de fierté collective.',
           highlights: [
-            'Célébration des majors de promotion et des partenaires lors de la 26ème édition de la Soirée de l’Excellence.',
+            'Célébration des majors de promotion et des partenaires lors de la 26e édition de la Soirée de l’Excellence.',
             'Accueil coordonné des nouveaux étudiants de Licence 1 sur les 10 campus officiels (Sud, Centre et Nord Bénin).',
             'Accès simultané au présentiel (cours du jour et du soir), au centre de test ICDL et à la plateforme hecm-elearning.net.',
           ],
           fullText: [
-            'Chaque automne à HECM — École Leader articule deux moments fondateurs : la reconnaissance des meilleurs parcours académiques lors de la Soirée de l’Excellence, dont la 26ème édition s’est tenue en octobre 2025, et l’accueil des nouvelles promotions de Licence sur les dix campus du pays.',
+            'Chaque rentrée à HECM — École Leader s’articule autour de deux moments fondateurs : la reconnaissance des meilleurs parcours académiques lors de la Soirée de l’Excellence, dont la 26e édition s’est tenue en octobre 2025, et l’accueil des nouvelles promotions de Licence sur les dix campus du pays.',
             'De Cotonou (Jéricho et Akpakpa) à Abomey-Calavi, Porto-Novo, Bohicon, Aplahoué, Parakou, Natitingou et Kandi, les journées d’intégration et le port de l’uniforme officiel créent dès les premières semaines une cohésion immédiatement perceptible jusque sur les réseaux sociaux étudiants.',
-            'Pour accompagner la diversité des profils — bacheliers en formation initiale ou professionnels en reprise d’études — les inscriptions restent ouvertes en cours du jour, cours du soir et à distance via le portail officiel et la plateforme hecm-elearning.net.',
+            'Pour accompagner la diversité des profils — bacheliers en formation initiale ou professionnels en reprise d’études — les inscriptions restent ouvertes en cours du jour, du soir et à distance via le portail officiel et la plateforme hecm-elearning.net.',
           ],
         },
       ],
@@ -929,8 +929,9 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           id: 'formations',
           title: 'Formations',
           links: [
-            { label: 'Licence (13 filières)', href: '#formations' },
-            { label: 'Master (7 spécialités)', href: '#formations' },
+            { label: 'Licence (13 filières)', href: '/formations?cycle=Licence+%28BAC%2B3%29' },
+            { label: 'Master (7 spécialités)', href: '/formations?cycle=Master+%28BAC%2B5%29' },
+            { label: 'Toutes les filières (22)', href: '/formations' },
             {
               label: 'Plateforme e-learning',
               href: 'https://www.hecm-elearning.net',

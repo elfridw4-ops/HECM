@@ -130,7 +130,7 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
           style={{ transitionDelay: visible ? '60ms' : '0ms' }}
         >
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[#14181A]/12">
-            <h3 className="font-display text-[25px] leading-tight text-[#14181A]">
+            <h3 className="font-display text-[28px] leading-tight text-[#14181A]">
               {content.reelsTitle}
             </h3>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px]">
@@ -225,7 +225,7 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
                             />
                             <span>{content.playLabel}</span>
                           </span>
-                          <span className="mt-2.5 font-display text-[20px] leading-[1.15] text-[#F6F3EC]">
+                          <span className="mt-2.5 font-medium text-[17px] leading-[1.2] text-[#F6F3EC]">
                             {reel.title}
                           </span>
                           <span className="mt-1 text-[13px] text-[#F6F3EC]/80">
@@ -263,7 +263,7 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
         {/* Sub-band 2: 16:9 Official Campus Reports */}
         <div className="mt-16">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[#14181A]/12">
-            <h3 className="font-display text-[25px] leading-tight text-[#14181A]">
+            <h3 className="font-display text-[28px] leading-tight text-[#14181A]">
               {content.reportsTitle}
             </h3>
             <a
@@ -338,7 +338,7 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
                   </div>
 
                   <figcaption className="mt-4">
-                    <h4 className="font-display text-[23px] leading-[1.2] text-[#14181A]">
+                    <h4 className="font-medium text-[19px] leading-[1.25] text-[#14181A]">
                       {video.title}
                     </h4>
                     <p className="mt-1.5 text-[15px] leading-[1.5] text-[#4A524E]">

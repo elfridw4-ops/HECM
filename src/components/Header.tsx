@@ -93,8 +93,11 @@ export const Header: React.FC<HeaderProps> = ({
     };
   }, [drawerOpen, onDrawerOpenChange]);
 
-  const resolveHref = (item: SiteContent['header']['navItems'][number]) =>
-    item.id === 'actualites' ? '/actualites' : `/${item.href}`;
+  const resolveHref = (item: SiteContent['header']['navItems'][number]) => {
+    if (item.id === 'actualites') return '/actualites';
+    if (item.id === 'formations') return '/formations';
+    return `/${item.href}`;
+  };
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,

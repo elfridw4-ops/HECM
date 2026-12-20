@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Locale, SITE_CONTENT } from './i18n/content';
+import { FORMATIONS_CATALOG } from './data/formationsCatalog';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { PassportSection } from './components/PassportSection';
 import { FormationsSection } from './components/FormationsSection';
+import { FormationsPage } from './components/FormationsPage';
 import { AdmissionsSection } from './components/AdmissionsSection';
 import { CampusSection } from './components/CampusSection';
 import { VoicesSection } from './components/VoicesSection';
@@ -49,12 +51,11 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  // Central SPA navigation helper supporting /, /#section, /actualites, and /actualites/<slug>
+  // Central SPA navigation helper supporting /, /#section, /formations*, and /actualites*
   const navigateTo = useCallback(
     (target: string) => {
       setDrawerOpen(false);
 
-      // Handle hash targets like "/#formations" or "#formations"
       const hashIndex = target.indexOf('#');
       if (hashIndex !== -1) {
         const pathPart = target.slice(0, hashIndex) || '/';
@@ -80,19 +81,24 @@ export default function App() {
       const [pathnamePart, searchPart = ''] = target.split('?');
       const nextUrl = searchPart ? `${pathnamePart}?${searchPart}` : pathnamePart;
       window.history.pushState({}, '', nextUrl);
-      setRoute(parseAppRoute(pathnamePart, searchPart));
+      setRoute(parseAppRoute(pathnamePart, searchPart ? `?${searchPart}` : ''));
       window.scrollTo({ top: 0, behavior: 'auto' });
     },
     [reducedMotion]
   );
 
-  // Sync <html lang>, document <title>, description, og:meta, canonical, and article NewsArticle JSON-LD
+  // Sync <html lang>, document <title>, description, og:meta, canonical, and JSON-LD structured data
   useEffect(() => {
     document.documentElement.lang = locale;
 
     const currentArticle =
       route.view === 'news-article'
         ? content.news.articles.find((a) => a.id === route.slug) ?? null
+        : null;
+
+    const currentFormation =
+      route.view === 'formations-detail'
+        ? FORMATIONS_CATALOG.find((f) => f.slug === route.slug) ?? null
         : null;
 
     let pageTitle = content.meta.title;
@@ -108,6 +114,16 @@ export default function App() {
       ogImage = currentArticle.imageSrc;
     } else if (route.view === 'news-article') {
       pageTitle = `${content.news.notFoundTitle} | Actualités HECM`;
+    } else if (route.view === 'formations-index') {
+      pageTitle = 'Filières & Formations HECM | Licence, Master & Mobilité 1‑2‑1';
+      pageDescription =
+        '13 Licences professionnelles, 7 spécialités de Master, programme 1‑2‑1 Chine et formation à distance sur 10 campus au Bénin.';
+    } else if (route.view === 'formations-detail' && currentFormation) {
+      pageTitle = `${currentFormation.code} — ${currentFormation.title} | Formations HECM`;
+      pageDescription = currentFormation.excerpt;
+      ogImage = currentFormation.imageSrc;
+    } else if (route.view === 'formations-detail') {
+      pageTitle = 'Filière introuvable | Formations HECM';
     }
 
     document.title = pageTitle;
@@ -138,12 +154,12 @@ export default function App() {
     canonical.href = currentUrl;
     setMeta('meta[property="og:url"]', 'property', 'og:url', currentUrl);
 
-    // Article structured data
-    const jsonLdId = 'hecm-article-jsonld';
-    const existingScript = document.getElementById(jsonLdId);
+    // Article JSON-LD structured data
+    const articleLdId = 'hecm-article-jsonld';
+    const existingArticleLd = document.getElementById(articleLdId);
     if (currentArticle) {
-      const ld = existingScript ?? document.createElement('script');
-      ld.id = jsonLdId;
+      const ld = existingArticleLd ?? document.createElement('script');
+      ld.id = articleLdId;
       ld.setAttribute('type', 'application/ld+json');
       ld.textContent = JSON.stringify({
         '@context': 'https://schema.org',
@@ -167,16 +183,47 @@ export default function App() {
         },
         mainEntityOfPage: currentUrl,
       });
-      if (!existingScript) document.head.appendChild(ld);
-    } else if (existingScript) {
-      existingScript.remove();
+      if (!existingArticleLd) document.head.appendChild(ld);
+    } else if (existingArticleLd) {
+      existingArticleLd.remove();
+    }
+
+    // Course / Formation JSON-LD structured data
+    const courseLdId = 'hecm-course-jsonld';
+    const existingCourseLd = document.getElementById(courseLdId);
+    if (currentFormation) {
+      const ld = existingCourseLd ?? document.createElement('script');
+      ld.id = courseLdId;
+      ld.setAttribute('type', 'application/ld+json');
+      ld.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Course',
+        courseCode: currentFormation.code,
+        name: currentFormation.title,
+        description: currentFormation.excerpt,
+        educationalCredentialAwarded: currentFormation.cycle,
+        image: currentFormation.imageSrc,
+        provider: {
+          '@type': 'EducationalOrganization',
+          name: 'HECM — École Leader',
+          url: 'https://www.hecm-afrique.net',
+        },
+        mainEntityOfPage: currentUrl,
+      });
+      if (!existingCourseLd) document.head.appendChild(ld);
+    } else if (existingCourseLd) {
+      existingCourseLd.remove();
     }
   }, [locale, route, content]);
 
-  // Track visible section for header aria-current="page"
+  // Track visible section or active sub-route for header aria-current="page"
   useEffect(() => {
-    if (route.view !== 'home') {
+    if (route.view === 'news-index' || route.view === 'news-article') {
       setActiveSection('actualites');
+      return;
+    }
+    if (route.view === 'formations-index' || route.view === 'formations-detail') {
+      setActiveSection('formations');
       return;
     }
 
@@ -213,6 +260,8 @@ export default function App() {
   }, [toastMessage]);
 
   const isOverlayOpen = drawerOpen || modal !== null;
+  const isDetailWhiteHeader =
+    route.view === 'news-article' || route.view === 'formations-detail';
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F3EC] text-[#14181A]">
@@ -228,7 +277,7 @@ export default function App() {
         locale={locale}
         content={content.header}
         activeSection={activeSection}
-        forceSolid={route.view === 'news-article'}
+        forceSolid={isDetailWhiteHeader}
         onNavigateTarget={navigateTo}
         onOpenEnrol={() => setModal({ type: 'enrol' })}
         drawerOpen={drawerOpen}
@@ -245,18 +294,28 @@ export default function App() {
             <Hero
               content={content.hero}
               onOpenEnrol={() => setModal({ type: 'enrol' })}
+              onOpenCampusTour={() => {
+                const campusVideo =
+                  content.voices.items.find((v) => v.id === 'campus-porto-novo') ??
+                  content.voices.items[0];
+                if (campusVideo) {
+                  setModal({ type: 'video', video: campusVideo });
+                }
+              }}
+              onNavigate={navigateTo}
               reducedMotion={reducedMotion}
             />
 
             <PassportSection
               content={content.passport}
               onOpenEnrol={() => setModal({ type: 'enrol' })}
+              onNavigate={navigateTo}
               reducedMotion={reducedMotion}
             />
 
             <FormationsSection
               content={content.formations}
-              onSelectProgramme={(programme) => setModal({ type: 'programme', programme })}
+              onNavigate={navigateTo}
               reducedMotion={reducedMotion}
             />
 
@@ -284,6 +343,19 @@ export default function App() {
               reducedMotion={reducedMotion}
             />
           </>
+        ) : route.view === 'formations-index' || route.view === 'formations-detail' ? (
+          <FormationsPage
+            mode={route.view === 'formations-index' ? 'index' : 'detail'}
+            activeCycle={route.view === 'formations-index' ? route.cycle : undefined}
+            activeDomain={route.view === 'formations-index' ? route.domain : undefined}
+            slug={route.view === 'formations-detail' ? route.slug : undefined}
+            onNavigate={navigateTo}
+            onOpenEnrol={(defaultCycle) =>
+              setModal({ type: 'enrol', defaultCycle })
+            }
+            onOpenAdviser={() => setModal({ type: 'adviser' })}
+            reducedMotion={reducedMotion}
+          />
         ) : (
           <NewsPage
             content={content.news}

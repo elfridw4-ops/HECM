@@ -26,7 +26,7 @@ const ArticlePhoto: React.FC<{
         <span className="text-[11px] tracking-[0.1em] uppercase text-[#F6F3EC]/70">
           {article.category} · {article.date}
         </span>
-        <span className="font-display text-[20px] leading-tight">
+        <span className="font-display text-[28px] leading-tight">
           HECM — École Leader
         </span>
       </div>
@@ -176,7 +176,7 @@ export const NewsSection: React.FC<NewsSectionProps> = ({
                       <span>{article.category}</span>
                     </div>
 
-                    <h3 className="mt-2 font-display text-[23px] leading-[1.2] text-[#14181A]">
+                    <h3 className="mt-2 font-display text-[28px] leading-[1.15] text-[#14181A]">
                       <a
                         href={buildNewsUrl(article.id)}
                         onClick={(e) => handleLinkClick(e, buildNewsUrl(article.id))}

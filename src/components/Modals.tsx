@@ -518,7 +518,7 @@ export const Modals: React.FC<ModalsProps> = ({
                     <span className="tabular-nums">{modal.video.duration}</span>
                   </div>
                   <div>
-                    <p className="font-display text-[26px] leading-tight">
+                    <p className="font-display text-[28px] leading-tight">
                       {modal.video.title}
                     </p>
                     <p className="mt-2 text-[15px] leading-[1.55] text-[#F6F3EC]/85">

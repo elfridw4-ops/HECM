@@ -6,12 +6,14 @@ import { useRevealOnce } from '../hooks/useRevealOnce';
 interface PassportSectionProps {
   content: SiteContent['passport'];
   onOpenEnrol: () => void;
+  onNavigate?: (url: string) => void;
   reducedMotion: boolean;
 }
 
 export const PassportSection: React.FC<PassportSectionProps> = ({
   content,
   onOpenEnrol,
+  onNavigate,
   reducedMotion,
 }) => {
   const { ref, visible } = useRevealOnce<HTMLElement>(reducedMotion);
@@ -133,7 +135,21 @@ export const PassportSection: React.FC<PassportSectionProps> = ({
                 {content.primaryCta}
               </button>
               <a
-                href="#formations"
+                href="/formations"
+                onClick={(e) => {
+                  if (
+                    !onNavigate ||
+                    e.metaKey ||
+                    e.ctrlKey ||
+                    e.shiftKey ||
+                    e.altKey ||
+                    e.button !== 0
+                  ) {
+                    return;
+                  }
+                  e.preventDefault();
+                  onNavigate('/formations');
+                }}
                 className="btn-hecm inline-flex items-center gap-2 border border-[#00743A] text-[#00743A] hover:bg-[#00743A] hover:text-white font-medium text-[15px] px-5 py-3 min-h-[48px] rounded whitespace-nowrap shrink-0 focus-ring-light"
               >
                 <span>{content.secondaryCta}</span>
@@ -192,13 +208,13 @@ export const PassportSection: React.FC<PassportSectionProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#14181A]/10">
                   <div className="flex items-baseline gap-2.5">
                     <span
-                      className={`font-display text-[24px] leading-none tabular-nums ${
+                      className={`font-display text-[28px] leading-none tabular-nums ${
                         isAccentCrimson ? 'text-[#B5121B]' : 'text-[#00743A]'
                       }`}
                     >
                       {activeStep.index}
                     </span>
-                    <span className="font-display text-[24px] leading-tight text-[#14181A]">
+                    <span className="font-display text-[28px] leading-tight text-[#14181A]">
                       {activeStep.title}
                     </span>
                   </div>

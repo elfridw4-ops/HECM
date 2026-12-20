@@ -13,7 +13,7 @@ import {
 const SAMPLE_ARTICLES: NewsArticleData[] = [
   {
     id: 'soiree-hecm-24',
-    title: '24ème soirée HECM',
+    title: '24e soirée HECM',
     date: 'Mai 2024',
     isoDate: '2024-05',
     category: 'Vie étudiante',

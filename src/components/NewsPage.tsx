@@ -45,7 +45,7 @@ const ArticleFigureImage: React.FC<{
         <span className="text-[12px] tracking-[0.08em] uppercase text-[#F6F3EC]/70">
           {article.category} · {article.date}
         </span>
-        <span className="font-display text-[26px] leading-tight">
+        <span className="font-display text-[28px] leading-tight">
           HECM — École Leader
         </span>
       </div>
@@ -313,7 +313,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                               </span>
                             </div>
 
-                            <h3 className="mt-2.5 font-display text-[25px] leading-[1.18] tracking-[-0.01em] text-[#14181A]">
+                            <h3 className="mt-2.5 font-display text-[28px] leading-[1.15] tracking-[-0.01em] text-[#14181A]">
                               <a
                                 href={buildNewsUrl(article.id)}
                                 onClick={(e) =>
@@ -519,7 +519,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
             <div className="aspect-[16/10] sm:aspect-[3/2] max-h-[640px] w-full overflow-hidden bg-[#0B2A1C]">
               <ArticleFigureImage article={article} priority />
             </div>
-            <figcaption className="px-5 py-3.5 text-[14px] font-display italic text-[#4A524E] border-t border-[#14181A]/10">
+            <figcaption className="px-5 py-3.5 text-[15px] leading-[1.5] text-[#4A524E] border-t border-[#14181A]/10">
               {article.imageCaption}
             </figcaption>
           </figure>
@@ -544,7 +544,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
               {/* Hairline Pull Quote (no thick left border per constitution) */}
               {article.pullQuote && (
                 <blockquote className="my-10 py-6 border-y border-[#14181A]/18">
-                  <p className="font-display italic text-[24px] sm:text-[28px] leading-[1.32] text-[#0B2A1C]">
+                  <p className="font-display italic text-[28px] leading-[1.3] text-[#0B2A1C]">
                     «&nbsp;{article.pullQuote}&nbsp;»
                   </p>
                 </blockquote>
@@ -558,7 +558,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                 >
                   <h2
                     id="article-highlights-heading"
-                    className="font-display text-[24px] text-[#14181A]"
+                    className="font-display text-[28px] leading-[1.15] text-[#14181A]"
                   >
                     {content.keyTakeawaysTitle}
                   </h2>
@@ -591,7 +591,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                       <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Dépêche précédente</span>
                     </span>
-                    <span className="mt-2 block font-display text-[20px] leading-snug text-[#14181A] group-hover:text-[#00743A]">
+                    <span className="mt-2 block font-medium text-[18px] leading-snug text-[#14181A] group-hover:text-[#00743A]">
                       {previous.title}
                     </span>
                   </a>
@@ -609,7 +609,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                       <span>Dépêche suivante</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </span>
-                    <span className="mt-2 block font-display text-[20px] leading-snug text-[#14181A] group-hover:text-[#00743A]">
+                    <span className="mt-2 block font-medium text-[18px] leading-snug text-[#14181A] group-hover:text-[#00743A]">
                       {next.title}
                     </span>
                   </a>
@@ -657,7 +657,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                 <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-[#00A54F]">
                   Rentrée & orientation
                 </p>
-                <h2 className="font-display text-[26px] leading-[1.18] text-[#F6F3EC]">
+                <h2 className="font-display text-[28px] leading-[1.15] text-[#F6F3EC]">
                   Rejoindre l’École Leader
                 </h2>
                 <p className="text-[15px] leading-[1.55] text-[#F6F3EC]/82">
@@ -739,7 +739,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                         <span aria-hidden="true">·</span>
                         <span>{rel.category}</span>
                       </div>
-                      <h3 className="mt-2 font-display text-[22px] leading-[1.2] text-[#14181A]">
+                      <h3 className="mt-2 font-medium text-[19px] leading-[1.25] text-[#14181A]">
                         <a
                           href={buildNewsUrl(rel.id)}
                           onClick={(e) => handleLinkClick(e, buildNewsUrl(rel.id))}

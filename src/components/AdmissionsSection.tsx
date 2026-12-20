@@ -47,7 +47,7 @@ export const AdmissionsSection: React.FC<AdmissionsSectionProps> = ({
                 <dt className="text-[13px] uppercase tracking-[0.06em] text-[#F6F3EC]/70">
                   {content.feeLabel}
                 </dt>
-                <dd className="mt-1 font-display text-[26px] leading-tight text-[#F6F3EC] tabular-nums">
+                <dd className="mt-1 font-display text-[28px] leading-tight text-[#F6F3EC] tabular-nums">
                   {content.feeValue}
                 </dd>
               </div>

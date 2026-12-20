@@ -1,11 +1,17 @@
 import type { NewsArticleData } from '../i18n/content';
+import {
+  ALL_FORMATIONS_CYCLE,
+  ALL_FORMATIONS_DOMAIN,
+} from './formationsRouter';
 
 export const ALL_NEWS_CATEGORY = 'Toutes';
 
 export type AppRoute =
   | { view: 'home' }
   | { view: 'news-index'; category: string }
-  | { view: 'news-article'; slug: string };
+  | { view: 'news-article'; slug: string }
+  | { view: 'formations-index'; cycle: string; domain: string }
+  | { view: 'formations-detail'; slug: string };
 
 /** Normalize a URL pathname + query search into an application route */
 export function parseAppRoute(pathname: string, search = ''): AppRoute {
@@ -33,6 +39,38 @@ export function parseAppRoute(pathname: string, search = ''): AppRoute {
     }
     return {
       view: 'news-article',
+      slug: decodedSlug,
+    };
+  }
+
+  if (cleanPath === '/formations') {
+    const params = new URLSearchParams(search.startsWith('?') ? search : `?${search}`);
+    const rawCycle = params.get('cycle')?.trim() ?? '';
+    const rawDomain = params.get('domaine')?.trim() ?? '';
+    return {
+      view: 'formations-index',
+      cycle: rawCycle || ALL_FORMATIONS_CYCLE,
+      domain: rawDomain || ALL_FORMATIONS_DOMAIN,
+    };
+  }
+
+  if (cleanPath.startsWith('/formations/')) {
+    const rawSlug = cleanPath.slice('/formations/'.length);
+    if (!rawSlug) {
+      return {
+        view: 'formations-index',
+        cycle: ALL_FORMATIONS_CYCLE,
+        domain: ALL_FORMATIONS_DOMAIN,
+      };
+    }
+    let decodedSlug = rawSlug;
+    try {
+      decodedSlug = decodeURIComponent(rawSlug);
+    } catch {
+      decodedSlug = rawSlug;
+    }
+    return {
+      view: 'formations-detail',
       slug: decodedSlug,
     };
   }
