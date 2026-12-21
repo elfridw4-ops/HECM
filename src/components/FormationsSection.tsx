@@ -17,17 +17,6 @@ const CARD_ID_TO_CYCLE: Record<string, string> = {
   toutes: 'Mobilité & E-learning',
 };
 
-const QUICK_POPULAR_TRACKS = FORMATIONS_CATALOG.filter((t) =>
-  [
-    'licence-fca',
-    'licence-gi',
-    'licence-mcc',
-    'licence-cqga',
-    'master-audit-controle-gestion',
-    'mobilite-shandong-1-2-1',
-  ].includes(t.slug)
-);
-
 export const FormationsSection: React.FC<FormationsSectionProps> = ({
   content,
   onNavigate,
@@ -49,7 +38,7 @@ export const FormationsSection: React.FC<FormationsSectionProps> = ({
       id="formations"
       ref={ref}
       aria-labelledby="formations-heading"
-      className="bg-white text-[#14181A] py-20 px-[4.4%]"
+      className="bg-white text-[#14181A] py-16 lg:py-20 px-[4.4%]"
     >
       <div className="max-w-[1320px] mx-auto">
         <div
@@ -79,7 +68,7 @@ export const FormationsSection: React.FC<FormationsSectionProps> = ({
           </a>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
           {content.cards.map((card, idx) => {
             const targetUrl = buildFormationsUrl(
               undefined,
@@ -88,7 +77,7 @@ export const FormationsSection: React.FC<FormationsSectionProps> = ({
             return (
               <article
                 key={card.id}
-                className={`group relative flex flex-col justify-between bg-[#F6F3EC]/55 border border-[#14181A]/14 hover:border-[#00743A] focus-within:border-[#00743A] rounded-sm p-7 lg:p-8 min-h-[300px] lg:min-h-[340px] reveal-item ${
+                className={`group relative flex flex-col justify-between bg-[#F6F3EC]/55 border border-[#14181A]/14 hover:border-[#00743A] focus-within:border-[#00743A] rounded-sm p-7 lg:p-8 min-h-[300px] lg:min-h-[330px] reveal-item ${
                   visible ? 'is-visible' : ''
                 } hover:-translate-y-[3px] focus-within:-translate-y-[3px] active:scale-[0.98]`}
                 style={{
@@ -99,7 +88,7 @@ export const FormationsSection: React.FC<FormationsSectionProps> = ({
                 }}
               >
                 <div>
-                  <h3 className="font-display text-[36px] lg:text-[44px] leading-[1.06] tracking-[-0.015em] text-[#14181A]">
+                  <h3 className="font-display text-[36px] lg:text-[42px] leading-[1.06] tracking-[-0.015em] text-[#14181A]">
                     <a
                       href={targetUrl}
                       onClick={(e) => handleLinkClick(e, targetUrl)}
@@ -148,39 +137,6 @@ export const FormationsSection: React.FC<FormationsSectionProps> = ({
             );
           })}
         </div>
-
-        {/* Direct Editorial Directory Strip to Key Dedicated Filière Pages */}
-        <div
-          aria-label="Accès direct aux fiches filières phares"
-          className="mt-10 pt-8 border-t border-[#14181A]/10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4"
-        >
-          <p className="text-[13px] font-medium uppercase tracking-[0.07em] text-[#4A524E] shrink-0">
-            Fiches filières consultées :
-          </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px]">
-            {QUICK_POPULAR_TRACKS.map((track) => {
-              const href = buildFormationsUrl(track.slug);
-              return (
-                <a
-                  key={track.slug}
-                  href={href}
-                  onClick={(e) => handleLinkClick(e, href)}
-                  className="inline-flex items-center gap-1.5 text-[#14181A] hover:text-[#00743A] underline-offset-4 hover:underline focus-ring-light rounded-sm py-1"
-                >
-                  <span translate="no" className="font-semibold text-[#00743A]">
-                    {track.code}
-                  </span>
-                  <span>·</span>
-                  <span>{track.title}</span>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-
-        <p className="mt-6 text-[14px] text-[#4A524E] max-w-[72ch]">
-          {content.catalogNote}
-        </p>
       </div>
     </section>
   );
