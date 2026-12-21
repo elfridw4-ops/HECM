@@ -17,6 +17,7 @@ import { NewsPage } from './components/NewsPage';
 import { Footer } from './components/Footer';
 import { ActiveModal, Modals } from './components/Modals';
 import { AppRoute, parseAppRoute } from './utils/newsRouter';
+import { buildRouteSeoMetadata } from './utils/seoMetadata';
 
 function getInitialRoute(): AppRoute {
   if (typeof window === 'undefined') return { view: 'home' };
@@ -90,61 +91,17 @@ export default function App() {
     [reducedMotion]
   );
 
-  // Sync <html lang>, document <title>, description, og:meta, canonical, and JSON-LD structured data
+  // Sync <html lang>, <title>, meta tags, OpenGraph/Twitter share cards, canonical, and JSON-LD structured data
   useEffect(() => {
     document.documentElement.lang = locale;
 
-    const currentArticle =
-      route.view === 'news-article'
-        ? content.news.articles.find((a) => a.id === route.slug) ?? null
-        : null;
+    const seo = buildRouteSeoMetadata({
+      route,
+      content,
+      formations: FORMATIONS_CATALOG,
+    });
 
-    const currentFormation =
-      route.view === 'formations-detail'
-        ? FORMATIONS_CATALOG.find((f) => f.slug === route.slug) ?? null
-        : null;
-
-    let pageTitle = content.meta.title;
-    let pageDescription = content.meta.description;
-    let ogImage = '/assets/share/og-hecm.jpg';
-
-    if (route.view === 'news-index') {
-      pageTitle = `${content.news.journalTitle} | HECM — École Leader`;
-      pageDescription = content.news.journalSubtitle;
-    } else if (route.view === 'news-article' && currentArticle) {
-      pageTitle = `${currentArticle.title} | Actualités HECM`;
-      pageDescription = currentArticle.excerpt;
-      ogImage = currentArticle.imageSrc;
-    } else if (route.view === 'news-article') {
-      pageTitle = `${content.news.notFoundTitle} | Actualités HECM`;
-    } else if (route.view === 'formations-index') {
-      pageTitle = 'Filières & Formations HECM | Licence, Master & Mobilité 1‑2‑1';
-      pageDescription =
-        '13 Licences professionnelles, 7 spécialités de Master, programme 1‑2‑1 Chine et formation à distance sur 10 campus au Bénin.';
-    } else if (route.view === 'formations-detail' && currentFormation) {
-      pageTitle = `${currentFormation.code} — ${currentFormation.title} | Formations HECM`;
-      pageDescription = currentFormation.excerpt;
-      ogImage = currentFormation.imageSrc;
-    } else if (route.view === 'formations-detail') {
-      pageTitle = 'Filière introuvable | Formations HECM';
-    } else if (route.view === 'admissions') {
-      pageTitle = 'Admissions & Inscriptions | HECM — École Leader';
-      pageDescription =
-        'Quatre étapes, frais indicatifs, pièces à fournir et pré-inscription en ligne sur les 10 campus HECM au Bénin.';
-      ogImage = '/assets/passeport/etape-01-licence.jpg';
-    } else if (route.view === 'campus') {
-      pageTitle = 'Les 10 Campus au Bénin | HECM — École Leader';
-      pageDescription =
-        'Découvrez les 10 campus officiels HECM au Bénin en images, leurs coordonnées directes, la carte interactive et la vie étudiante.';
-      ogImage = '/assets/campus/jericho.jpg';
-    } else if (route.view === 'international') {
-      pageTitle = 'International & Passeport HECM | Mobilité 1‑2‑1 Chine';
-      pageDescription =
-        'Le Passeport HECM en 4 étapes, le programme de mobilité 1‑2‑1 avec l’Université Polytechnique de Shandong, ICDL et le laboratoire LACQE.';
-      ogImage = '/assets/passeport/etape-03-mobilite.jpg';
-    }
-
-    document.title = pageTitle;
+    document.title = seo.title;
 
     const setMeta = (selector: string, attr: 'name' | 'property', key: string, value: string) => {
       let el = document.querySelector<HTMLMetaElement>(selector);
@@ -156,82 +113,67 @@ export default function App() {
       el.content = value;
     };
 
-    setMeta('meta[name="description"]', 'name', 'description', pageDescription);
-    setMeta('meta[property="og:title"]', 'property', 'og:title', pageTitle);
-    setMeta('meta[property="og:description"]', 'property', 'og:description', pageDescription);
-    setMeta('meta[property="og:image"]', 'property', 'og:image', ogImage);
+    const removeMeta = (selector: string) => {
+      document.querySelector<HTMLMetaElement>(selector)?.remove();
+    };
 
-    const currentUrl =
-      window.location.origin + window.location.pathname + window.location.search;
+    setMeta('meta[name="description"]', 'name', 'description', seo.description);
+    setMeta('meta[name="robots"]', 'name', 'robots', seo.robots);
+
+    setMeta('meta[property="og:type"]', 'property', 'og:type', seo.ogType);
+    setMeta('meta[property="og:url"]', 'property', 'og:url', seo.canonicalUrl);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', seo.title);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', seo.description);
+    setMeta('meta[property="og:image"]', 'property', 'og:image', seo.ogImage);
+    setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', seo.ogImageAlt);
+    removeMeta('meta[property="og:image:secure_url"]');
+
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', seo.title);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', seo.description);
+    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', seo.ogImage);
+    setMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', seo.ogImageAlt);
+
+    if (seo.articleMeta) {
+      setMeta(
+        'meta[property="article:published_time"]',
+        'property',
+        'article:published_time',
+        seo.articleMeta.publishedTime
+      );
+      setMeta(
+        'meta[property="article:section"]',
+        'property',
+        'article:section',
+        seo.articleMeta.section
+      );
+    } else {
+      removeMeta('meta[property="article:published_time"]');
+      removeMeta('meta[property="article:section"]');
+    }
+
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');
       canonical.rel = 'canonical';
       document.head.appendChild(canonical);
     }
-    canonical.href = currentUrl;
-    setMeta('meta[property="og:url"]', 'property', 'og:url', currentUrl);
+    canonical.href = seo.canonicalUrl;
 
-    // Article JSON-LD structured data
-    const articleLdId = 'hecm-article-jsonld';
-    const existingArticleLd = document.getElementById(articleLdId);
-    if (currentArticle) {
-      const ld = existingArticleLd ?? document.createElement('script');
-      ld.id = articleLdId;
-      ld.setAttribute('type', 'application/ld+json');
-      ld.textContent = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'NewsArticle',
-        headline: currentArticle.title,
-        description: currentArticle.excerpt,
-        datePublished: currentArticle.isoDate,
-        articleSection: currentArticle.category,
-        image: currentArticle.imageSrc,
-        author: {
-          '@type': 'Organization',
-          name: currentArticle.author,
-        },
-        publisher: {
-          '@type': 'EducationalOrganization',
-          name: 'HECM — École Leader',
-          logo: {
-            '@type': 'ImageObject',
-            url: '/assets/brand/hecm-logo-officiel.png',
-          },
-        },
-        mainEntityOfPage: currentUrl,
-      });
-      if (!existingArticleLd) document.head.appendChild(ld);
-    } else if (existingArticleLd) {
-      existingArticleLd.remove();
-    }
+    const syncJsonLd = (id: string, payload: Record<string, unknown> | null) => {
+      const existing = document.getElementById(id);
+      if (payload) {
+        const el = existing ?? document.createElement('script');
+        el.id = id;
+        el.setAttribute('type', 'application/ld+json');
+        el.textContent = JSON.stringify(payload);
+        if (!existing) document.head.appendChild(el);
+      } else if (existing) {
+        existing.remove();
+      }
+    };
 
-    // Course / Formation JSON-LD structured data
-    const courseLdId = 'hecm-course-jsonld';
-    const existingCourseLd = document.getElementById(courseLdId);
-    if (currentFormation) {
-      const ld = existingCourseLd ?? document.createElement('script');
-      ld.id = courseLdId;
-      ld.setAttribute('type', 'application/ld+json');
-      ld.textContent = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Course',
-        courseCode: currentFormation.code,
-        name: currentFormation.title,
-        description: currentFormation.excerpt,
-        educationalCredentialAwarded: currentFormation.cycle,
-        image: currentFormation.imageSrc,
-        provider: {
-          '@type': 'EducationalOrganization',
-          name: 'HECM — École Leader',
-          url: 'https://www.hecm-afrique.net',
-        },
-        mainEntityOfPage: currentUrl,
-      });
-      if (!existingCourseLd) document.head.appendChild(ld);
-    } else if (existingCourseLd) {
-      existingCourseLd.remove();
-    }
+    syncJsonLd('hecm-route-jsonld', seo.routeJsonLd);
+    syncJsonLd('hecm-breadcrumb-jsonld', seo.breadcrumbJsonLd);
   }, [locale, route, content]);
 
   // Track visible section or active sub-route for header aria-current="page"

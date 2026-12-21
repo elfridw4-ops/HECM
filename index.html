@@ -4,10 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0B2A1C" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="HECM — École Leader" />
     <title>HECM — École Leader | Commencez ici. Continuez partout.</title>
     <meta
       name="description"
-      content="Formations Licence et Master orientées emploi au Bénin, inscription en ligne et parcours Passeport HECM depuis 1999."
+      content="Formations Licence et Master orientées emploi sur 10 campus au Bénin, inscription en ligne, mobilité 1‑2‑1 et parcours Passeport HECM depuis 1999."
     />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/share/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/share/favicon-16x16.png" />
@@ -17,10 +22,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_BJ" />
     <meta property="og:site_name" content="HECM — École Leader" />
+    <meta property="og:url" content="/" />
     <meta property="og:title" content="HECM — École Leader | Commencez ici. Continuez partout." />
     <meta
       property="og:description"
-      content="Formations Licence et Master orientées emploi au Bénin, inscription en ligne et parcours Passeport HECM depuis 1999."
+      content="Formations Licence et Master orientées emploi sur 10 campus au Bénin, inscription en ligne, mobilité 1‑2‑1 et parcours Passeport HECM depuis 1999."
     />
     <meta property="og:image" content="/assets/share/og-hecm.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -32,10 +38,11 @@
     />
 
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hecmofficiel" />
     <meta name="twitter:title" content="HECM — École Leader | Commencez ici. Continuez partout." />
     <meta
       name="twitter:description"
-      content="Formations Licence et Master orientées emploi au Bénin, inscription en ligne et parcours Passeport HECM depuis 1999."
+      content="Formations Licence et Master orientées emploi sur 10 campus au Bénin, inscription en ligne, mobilité 1‑2‑1 et parcours Passeport HECM depuis 1999."
     />
     <meta name="twitter:image" content="/assets/share/og-hecm.jpg" />
     <meta
@@ -53,34 +60,62 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "EducationalOrganization",
-        "name": "HECM — École Leader",
-        "alternateName": "Haute École de Commerce et de Management",
-        "url": "https://www.hecm-afrique.net",
-        "logo": "/assets/brand/hecm-logo-officiel.png",
-        "image": "/assets/share/og-hecm.jpg",
-        "foundingDate": "1999",
-        "founder": {
-          "@type": "Person",
-          "name": "Aké Natondé"
-        },
-        "telephone": "+2290121324889",
-        "email": "contact@hecm-afrique.net",
-        "address": {
-          "@type": "PostalAddress",
-          "postOfficeBoxNumber": "01 BP 3842",
-          "streetAddress": "Jéricho",
-          "addressLocality": "Cotonou",
-          "addressCountry": "BJ"
-        },
-        "sameAs": [
-          "https://www.hecm-afrique.net",
-          "https://www.hecm-elearning.net",
-          "https://www.youtube.com/@hecmofficiel5368",
-          "https://www.tiktok.com/@hecmofficiel"
-        ],
-        "description": "Établissement d’enseignement supérieur au Bénin proposant 13 Licences, 7 Masters, une plateforme e-learning et un programme de mobilité 1-2-1 sur 10 campus.",
-        "areaServed": "BJ"
+        "@graph": [
+          {
+            "@type": ["EducationalOrganization", "CollegeOrUniversity"],
+            "@id": "/#organization",
+            "name": "HECM — École Leader",
+            "alternateName": "Haute École de Commerce et de Management",
+            "url": "/",
+            "logo": "/assets/brand/hecm-logo-officiel.png",
+            "image": "/assets/share/og-hecm.jpg",
+            "foundingDate": "1999",
+            "founder": {
+              "@type": "Person",
+              "name": "Aké Natondé"
+            },
+            "telephone": "+2290121324889",
+            "email": "contact@hecm-afrique.net",
+            "address": {
+              "@type": "PostalAddress",
+              "postOfficeBoxNumber": "01 BP 3842",
+              "streetAddress": "Jéricho",
+              "addressLocality": "Cotonou",
+              "addressCountry": "BJ"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+2290121324889",
+              "email": "contact@hecm-afrique.net",
+              "contactType": "admissions",
+              "areaServed": "BJ",
+              "availableLanguage": ["French"]
+            },
+            "sameAs": [
+              "https://www.hecm-afrique.net",
+              "https://www.hecm-elearning.net",
+              "https://www.youtube.com/@hecmofficiel5368",
+              "https://www.tiktok.com/@hecmofficiel"
+            ],
+            "description": "Établissement d’enseignement supérieur au Bénin proposant 13 Licences, 7 Masters, une plateforme e-learning et un programme de mobilité 1‑2‑1 sur 10 campus.",
+            "areaServed": "BJ"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "/#website",
+            "url": "/",
+            "name": "HECM — École Leader",
+            "inLanguage": "fr-BJ",
+            "publisher": {
+              "@id": "/#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "/formations?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
       }
     </script>
   </head>

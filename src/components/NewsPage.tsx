@@ -4,8 +4,6 @@ import {
   ArrowRight,
   BookOpen,
   Calendar,
-  Check,
-  Copy,
   MapPin,
 } from 'lucide-react';
 import { NewsArticleData, SiteContent } from '../i18n/content';
@@ -16,6 +14,7 @@ import {
   getAdjacentArticles,
   getNewsCategories,
 } from '../utils/newsRouter';
+import { ShareCard } from './ShareCard';
 
 interface NewsPageProps {
   content: SiteContent['news'];
@@ -82,7 +81,6 @@ export const NewsPage: React.FC<NewsPageProps> = ({
   onOpenAdviser,
   reducedMotion,
 }) => {
-  const [copiedUrl, setCopiedUrl] = useState(false);
   const [readingProgress, setReadingProgress] = useState(0);
   const [featuredIndex, setFeaturedIndex] = useState(0);
 
@@ -123,10 +121,6 @@ export const NewsPage: React.FC<NewsPageProps> = ({
       if (rafId) cancelAnimationFrame(rafId);
     };
   }, [mode, slug, reducedMotion]);
-
-  useEffect(() => {
-    setCopiedUrl(false);
-  }, [mode, slug]);
 
   useEffect(() => {
     setFeaturedIndex(0);
@@ -470,16 +464,9 @@ export const NewsPage: React.FC<NewsPageProps> = ({
     content.articles,
     article.id
   );
-
-  const handleCopyShareUrl = async () => {
-    const shareUrl = `${window.location.origin}${buildNewsUrl(article.id)}`;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      setCopiedUrl(true);
-    } catch {
-      setCopiedUrl(true);
-    }
-  };
+  const shareOrigin =
+    typeof window !== 'undefined' ? window.location.origin : '';
+  const articleShareUrl = `${shareOrigin}${buildNewsUrl(article.id)}`;
 
   return (
     <article className="bg-[#F6F3EC] text-[#14181A]">
@@ -680,38 +667,15 @@ export const NewsPage: React.FC<NewsPageProps> = ({
 
             {/* Right Margin Sidebar */}
             <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-[116px]">
-              {/* Share Card */}
-              <div className="bg-white border border-[#14181A]/12 rounded-sm p-6">
-                <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-[#4A524E]">
-                  Partager cette dépêche
-                </p>
-                <button
-                  type="button"
-                  onClick={handleCopyShareUrl}
-                  className="mt-3 w-full inline-flex items-center justify-center gap-2 border border-[#14181A]/20 hover:border-[#00743A] bg-[#F6F3EC] hover:bg-white text-[#14181A] font-medium text-[15px] px-4 py-2.5 min-h-[44px] rounded-sm cursor-pointer focus-ring-light"
-                  style={{
-                    transitionProperty: 'background-color, border-color',
-                    transitionDuration: '180ms',
-                  }}
-                >
-                  {copiedUrl ? (
-                    <>
-                      <Check className="w-4 h-4 text-[#00743A]" aria-hidden="true" />
-                      <span className="text-[#00743A] font-semibold">
-                        {content.copiedLabel}
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-4 h-4" aria-hidden="true" />
-                      <span>{content.shareLabel}</span>
-                    </>
-                  )}
-                </button>
-                <div className="sr-only" aria-live="polite">
-                  {copiedUrl ? content.copiedLabel : ''}
-                </div>
-              </div>
+              {/* Social & Link Share Card */}
+              <ShareCard
+                heading="Partager cette dépêche"
+                shareUrl={articleShareUrl}
+                title={`${article.title} | Actualités HECM`}
+                summary={article.excerpt}
+                copyLabel={content.shareLabel}
+                copiedLabel={content.copiedLabel}
+              />
 
               {/* Direct Admission CTA */}
               <div className="bg-[#0B2A1C] text-[#F6F3EC] rounded-sm p-6 space-y-4">

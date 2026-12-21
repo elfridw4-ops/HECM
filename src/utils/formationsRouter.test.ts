@@ -150,3 +150,50 @@ test('searchFormationsCatalog matches codes, titles, and unaccented queries', ()
   assert.equal(noMatch.length, 0);
 });
 
+test('getVerifiedTrackEnrichment covers all 22 tracks with verified fields and valid bridge slugs', async () => {
+  const { getVerifiedTrackEnrichment } = await import('../data/formationVerificationAddenda');
+  const validSlugs = new Set(FORMATIONS_CATALOG.map((t) => t.slug));
+
+  for (const track of FORMATIONS_CATALOG) {
+    const data = getVerifiedTrackEnrichment(track);
+    assert.ok(data.paymentSchedule.length > 20, `${track.slug} paymentSchedule`);
+    assert.ok(data.studentPortalNote.length > 20, `${track.slug} studentPortalNote`);
+    assert.ok(data.stageSummary.length > 20, `${track.slug} stageSummary`);
+    assert.ok(data.defenseSummary.length > 20, `${track.slug} defenseSummary`);
+    assert.ok(data.bridgesNote.length > 20, `${track.slug} bridgesNote`);
+    assert.ok(
+      data.semesterOrganization.headline.length > 10,
+      `${track.slug} semesterOrganization.headline`
+    );
+    assert.ok(
+      data.semesterOrganization.summary.length > 30,
+      `${track.slug} semesterOrganization.summary`
+    );
+    assert.ok(
+      data.semesterOrganization.creditSummary.length > 10,
+      `${track.slug} semesterOrganization.creditSummary`
+    );
+    if (track.cycle === 'Licence (BAC+3)') {
+      assert.equal(
+        data.semesterOrganization.years.length,
+        3,
+        `${track.slug} should list 3 Licence years (L1–L3)`
+      );
+    } else if (track.cycle === 'Master (BAC+5)') {
+      assert.equal(
+        data.semesterOrganization.years.length,
+        2,
+        `${track.slug} should list 2 Master years (M1–M2)`
+      );
+    } else {
+      assert.ok(data.semesterOrganization.years.length >= 2);
+    }
+    for (const targetSlug of data.nextTrackSlugs) {
+      assert.ok(
+        validSlugs.has(targetSlug),
+        `${track.slug} has invalid bridge slug ${targetSlug}`
+      );
+    }
+  }
+});
+

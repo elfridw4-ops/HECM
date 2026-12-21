@@ -7,7 +7,6 @@ import {
   Briefcase,
   Check,
   Clock,
-  Copy,
   FileText,
   GraduationCap,
   MapPin,
@@ -15,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { FORMATIONS_CATALOG, FormationTrack } from '../data/formationsCatalog';
+import { getVerifiedTrackEnrichment } from '../data/formationVerificationAddenda';
 import {
   ALL_FORMATIONS_CYCLE,
   ALL_FORMATIONS_DOMAIN,
@@ -24,6 +24,7 @@ import {
   getFormationDomains,
   searchFormationsCatalog,
 } from '../utils/formationsRouter';
+import { ShareCard } from './ShareCard';
 
 interface FormationsPageProps {
   mode: 'index' | 'detail';
@@ -90,9 +91,11 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
   onOpenAdviser,
   reducedMotion,
 }) => {
-  const [copiedUrl, setCopiedUrl] = useState(false);
   const [readingProgress, setReadingProgress] = useState(0);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(() => {
+    if (typeof window === 'undefined') return '';
+    return new URLSearchParams(window.location.search).get('q')?.trim() ?? '';
+  });
 
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -135,8 +138,12 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
   }, [mode, slug, reducedMotion]);
 
   useEffect(() => {
-    setCopiedUrl(false);
-  }, [mode, slug]);
+    if (mode !== 'index' || typeof window === 'undefined') return;
+    const urlQuery = new URLSearchParams(window.location.search).get('q')?.trim() ?? '';
+    if (urlQuery) {
+      setSearchQuery(urlQuery);
+    }
+  }, [mode, activeCycle, activeDomain]);
 
   // ==================== VIEW 1: ACADEMIC DIRECTORY (/formations) ====================
   if (mode === 'index') {
@@ -619,16 +626,13 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
     FORMATIONS_CATALOG,
     track.slug
   );
-
-  const handleCopyShareUrl = async () => {
-    const shareUrl = `${window.location.origin}${buildFormationsUrl(track.slug)}`;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      setCopiedUrl(true);
-    } catch {
-      setCopiedUrl(true);
-    }
-  };
+  const verifiedEnrichment = getVerifiedTrackEnrichment(track);
+  const bridgeTracks = verifiedEnrichment.nextTrackSlugs
+    .map((targetSlug) => FORMATIONS_CATALOG.find((t) => t.slug === targetSlug))
+    .filter((t): t is FormationTrack => Boolean(t));
+  const shareOrigin =
+    typeof window !== 'undefined' ? window.location.origin : '';
+  const trackShareUrl = `${shareOrigin}${buildFormationsUrl(track.slug)}`;
 
   return (
     <article className="bg-[#F6F3EC] text-[#14181A]">
@@ -810,6 +814,48 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                     </div>
                   ))}
                 </div>
+
+                {/* Verified Annual & Two-Semesters-Per-Year Cadence */}
+                <div className="mt-6 bg-[#0B2A1C] text-[#F6F3EC] rounded-sm p-6 sm:p-7 border border-[#0B2A1C]">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 pb-4 border-b border-[#F6F3EC]/16">
+                    <div>
+                      <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00A54F]">
+                        Organisation annuelle &amp; semestres
+                      </p>
+                      <h3 className="mt-1 font-display text-[24px] leading-[1.2] text-[#F6F3EC]">
+                        {verifiedEnrichment.semesterOrganization.headline}
+                      </h3>
+                    </div>
+                    <p className="text-[13px] font-medium text-[#F6F3EC]/80 tabular-nums">
+                      {verifiedEnrichment.semesterOrganization.creditSummary}
+                    </p>
+                  </div>
+
+                  <p className="mt-4 text-[15px] leading-[1.6] text-[#F6F3EC]/88">
+                    {verifiedEnrichment.semesterOrganization.summary}
+                  </p>
+
+                  <dl className="mt-5 divide-y divide-[#F6F3EC]/14 border-t border-[#F6F3EC]/14">
+                    {verifiedEnrichment.semesterOrganization.years.map((yr) => (
+                      <div
+                        key={yr.yearLabel}
+                        className="py-3.5 first:pt-3.5 last:pb-0 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4"
+                      >
+                        <div className="sm:col-span-4">
+                          <dt className="font-semibold text-[15px] text-[#F6F3EC]">
+                            {yr.yearLabel}
+                          </dt>
+                          <p className="text-[13px] text-[#00A54F] font-medium mt-0.5">
+                            {yr.semestersLabel}
+                          </p>
+                        </div>
+                        <dd className="sm:col-span-8 text-[14px] leading-[1.55] text-[#F6F3EC]/84">
+                          {yr.summary}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
               </section>
 
               {/* Career Outcomes */}
@@ -837,6 +883,69 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                     </li>
                   ))}
                 </ul>
+              </section>
+
+              {/* Verified Internship, Defense & Academic Bridges */}
+              <section
+                aria-labelledby="filiere-stage-bridges-heading"
+                className="bg-white border border-[#14181A]/14 rounded-sm p-6 sm:p-7 space-y-5"
+              >
+                <div className="flex items-center gap-2.5">
+                  <Award className="w-5 h-5 text-[#00743A]" aria-hidden="true" />
+                  <h2
+                    id="filiere-stage-bridges-heading"
+                    className="font-display text-[28px] leading-[1.16] text-[#14181A]"
+                  >
+                    Stage, soutenance &amp; passerelles
+                  </h2>
+                </div>
+
+                <dl className="divide-y divide-[#14181A]/10 text-[15px] leading-[1.6]">
+                  <div className="pb-4">
+                    <dt className="text-[12px] font-semibold uppercase tracking-[0.07em] text-[#00743A]">
+                      Stage &amp; mise en pratique
+                    </dt>
+                    <dd className="mt-1.5 text-[#14181A]">
+                      {verifiedEnrichment.stageSummary}
+                    </dd>
+                  </div>
+                  <div className="py-4">
+                    <dt className="text-[12px] font-semibold uppercase tracking-[0.07em] text-[#00743A]">
+                      Mémoire &amp; soutenance
+                    </dt>
+                    <dd className="mt-1.5 text-[#14181A]">
+                      {verifiedEnrichment.defenseSummary}
+                    </dd>
+                  </div>
+                  <div className="pt-4">
+                    <dt className="text-[12px] font-semibold uppercase tracking-[0.07em] text-[#00743A]">
+                      Poursuites &amp; passerelles HECM
+                    </dt>
+                    <dd className="mt-1.5 text-[#14181A]">
+                      {verifiedEnrichment.bridgesNote}
+                    </dd>
+                    {bridgeTracks.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-2.5">
+                        {bridgeTracks.map((bridge) => (
+                          <a
+                            key={bridge.slug}
+                            href={buildFormationsUrl(bridge.slug)}
+                            onClick={(e) =>
+                              handleLinkClick(e, buildFormationsUrl(bridge.slug))
+                            }
+                            className="inline-flex items-center gap-2 border border-[#14181A]/18 hover:border-[#00743A] bg-[#F6F3EC] hover:bg-white text-[#14181A] hover:text-[#00743A] text-[14px] font-medium px-3.5 py-2 min-h-[40px] rounded-sm focus-ring-light transition-colors"
+                          >
+                            <span translate="no" className="font-semibold text-[#0B2A1C]">
+                              {bridge.code}
+                            </span>
+                            <span>{bridge.title}</span>
+                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </dl>
               </section>
 
               {/* Required Documents Checklist */}
@@ -946,13 +1055,22 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                       {track.campusesNote}
                     </dd>
                   </div>
-                  <div className="py-3 last:pb-0">
+                  <div className="py-3">
                     <dt className="text-[#4A524E] flex items-center gap-1.5">
                       <Award className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Frais & scolarité</span>
+                      <span>Frais &amp; échelonnement</span>
                     </dt>
                     <dd className="mt-1 font-medium text-[#14181A]">
-                      {track.tuitionSummary}
+                      {verifiedEnrichment.paymentSchedule}
+                    </dd>
+                  </div>
+                  <div className="py-3 last:pb-0">
+                    <dt className="text-[#4A524E] flex items-center gap-1.5">
+                      <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Suivi numérique</span>
+                    </dt>
+                    <dd className="mt-1 font-medium text-[#14181A]">
+                      {verifiedEnrichment.studentPortalNote}
                     </dd>
                   </div>
                 </dl>
@@ -997,38 +1115,15 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                 </div>
               </div>
 
-              {/* Share Card */}
-              <div className="bg-white border border-[#14181A]/12 rounded-sm p-6">
-                <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-[#4A524E]">
-                  Partager cette fiche
-                </p>
-                <button
-                  type="button"
-                  onClick={handleCopyShareUrl}
-                  className="mt-3 w-full inline-flex items-center justify-center gap-2 border border-[#14181A]/20 hover:border-[#00743A] bg-[#F6F3EC] hover:bg-white text-[#14181A] font-medium text-[15px] px-4 py-2.5 min-h-[44px] rounded-sm cursor-pointer focus-ring-light"
-                  style={{
-                    transitionProperty: 'background-color, border-color',
-                    transitionDuration: '180ms',
-                  }}
-                >
-                  {copiedUrl ? (
-                    <>
-                      <Check className="w-4 h-4 text-[#00743A]" aria-hidden="true" />
-                      <span className="text-[#00743A] font-semibold">
-                        Lien copié dans le presse-papiers
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-4 h-4" aria-hidden="true" />
-                      <span>Copier le lien de la filière</span>
-                    </>
-                  )}
-                </button>
-                <div className="sr-only" aria-live="polite">
-                  {copiedUrl ? 'Lien de la filière copié.' : ''}
-                </div>
-              </div>
+              {/* Social & Link Share Card */}
+              <ShareCard
+                heading="Partager cette fiche"
+                shareUrl={trackShareUrl}
+                title={`${track.code} — ${track.title} | HECM`}
+                summary={track.excerpt}
+                copyLabel="Copier le lien de la filière"
+                copiedLabel="Lien copié dans le presse-papiers"
+              />
 
               <div>
                 <a
