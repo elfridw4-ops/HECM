@@ -84,6 +84,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
 }) => {
   const [copiedUrl, setCopiedUrl] = useState(false);
   const [readingProgress, setReadingProgress] = useState(0);
+  const [featuredIndex, setFeaturedIndex] = useState(0);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, url: string) => {
     if (!isPlainLeftClick(e)) return;
@@ -127,85 +128,190 @@ export const NewsPage: React.FC<NewsPageProps> = ({
     setCopiedUrl(false);
   }, [mode, slug]);
 
+  useEffect(() => {
+    setFeaturedIndex(0);
+  }, [activeCategory]);
+
   // View 1: Editorial Journal Archive (/actualites)
   if (mode === 'index') {
     const categories = getNewsCategories(content.articles);
     const filtered = filterNewsArticles(content.articles, activeCategory);
-    const lead = filtered[0] ?? null;
-    const rest = filtered.slice(1);
+    const safeFeaturedIdx =
+      filtered.length > 0 ? Math.min(featuredIndex, filtered.length - 1) : 0;
+    const lead = filtered[safeFeaturedIdx] ?? null;
+    const rest = filtered.filter((_, idx) => idx !== safeFeaturedIdx);
+    const railItems = filtered.slice(0, 4);
 
     return (
       <div className="bg-[#F6F3EC] text-[#14181A]">
-        {/* Dark Vert Nuit Editorial Masthead */}
-        <header className="bg-[#0B2A1C] text-[#F6F3EC] pt-[124px] pb-12 px-[4.4%] border-b border-[#F6F3EC]/14">
-          <div className="max-w-[1320px] mx-auto">
-            <nav aria-label="Fil d’Ariane" className="text-[14px] text-[#F6F3EC]/75">
-              <ol className="flex flex-wrap items-center gap-2">
-                <li>
+        {/* Dark Vert Nuit Editorial Cover Hero (inspired by Pergamum.jpg) */}
+        <header className="relative bg-[#0B2A1C] text-[#F6F3EC] pt-[108px] overflow-hidden">
+          {lead ? (
+            <div className="relative max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[410px]">
+              {/* Left editorial cover message */}
+              <div className="relative z-10 lg:col-span-6 px-[4.4%] lg:pl-[8.8%] lg:pr-10 py-8 lg:py-12 flex flex-col justify-center">
+                <nav aria-label="Fil d’Ariane" className="text-[14px] text-[#F6F3EC]/78">
+                  <ol className="flex flex-wrap items-center gap-2">
+                    <li>
+                      <a
+                        href="/"
+                        onClick={(e) => handleLinkClick(e, '/')}
+                        className="hover:text-white underline-offset-4 hover:underline focus-ring-dark rounded-sm"
+                      >
+                        {content.backToHomeLabel}
+                      </a>
+                    </li>
+                    <li aria-hidden="true">/</li>
+                    <li aria-current="page" className="text-[#F6F3EC] font-medium">
+                      {content.kicker}
+                    </li>
+                  </ol>
+                </nav>
+
+                <div className="mt-7 flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#F6F3EC]/85">
+                  <span className="uppercase tracking-[0.08em] font-semibold text-[#00A54F]">
+                    {lead.category}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <time dateTime={lead.isoDate}>{lead.date}</time>
+                  <span aria-hidden="true">·</span>
+                  <span className="tabular-nums">
+                    {lead.readTimeMinutes}&nbsp;min de lecture
+                  </span>
+                </div>
+
+                <h1 className="mt-3 font-display text-[clamp(2.2rem,3.9vw,3.55rem)] leading-[1.08] tracking-[-0.015em] text-[#F6F3EC] [text-wrap:balance]">
+                  {lead.title}
+                </h1>
+
+                <p className="mt-4 text-[16px] lg:text-[17px] leading-[1.6] text-[#F6F3EC]/86 max-w-[50ch]">
+                  {lead.excerpt}
+                </p>
+
+                <div className="mt-7 flex flex-wrap items-center gap-4">
                   <a
-                    href="/"
-                    onClick={(e) => handleLinkClick(e, '/')}
-                    className="hover:text-white underline-offset-4 hover:underline focus-ring-dark rounded-sm"
+                    href={buildNewsUrl(lead.id)}
+                    onClick={(e) => handleLinkClick(e, buildNewsUrl(lead.id))}
+                    className="btn-hecm inline-flex items-center gap-2 border border-[#F6F3EC]/65 hover:bg-[#00743A] hover:border-[#00743A] text-[#F6F3EC] font-semibold text-[15px] px-6 py-3 min-h-[46px] rounded focus-ring-dark"
                   >
-                    {content.backToHomeLabel}
+                    <span>{content.readLabel}</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </a>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li aria-current="page" className="text-[#F6F3EC] font-medium">
-                  {content.kicker}
-                </li>
-              </ol>
-            </nav>
+                  <span className="text-[14px] text-[#F6F3EC]/72">
+                    {lead.location}
+                  </span>
+                </div>
+              </div>
 
-            <p className="mt-6 text-[13px] font-medium uppercase tracking-[0.08em] text-[#00A54F]">
-              HECM — Journal numérique
-            </p>
-            <h1 className="mt-2 font-display text-[clamp(2.4rem,4.4vw,3.9rem)] leading-[1.08] tracking-[-0.015em] text-[#F6F3EC] [text-wrap:balance]">
-              {content.journalTitle}
-            </h1>
-            <p className="mt-4 text-[18px] leading-[1.6] text-[#F6F3EC]/85 max-w-[60ch]">
-              {content.journalSubtitle}
-            </p>
+              {/* Right blended editorial photograph */}
+              <div className="relative lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:min-h-[410px] overflow-hidden bg-[#0B2A1C]">
+                <ArticleFigureImage
+                  article={lead}
+                  priority
+                  className="object-cover object-[50%_20%]"
+                />
+                {/* Soft left gradient fade into Vert Nuit (desktop only) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none hidden lg:block absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, #0B2A1C 0%, rgba(11,42,28,0.62) 22%, rgba(11,42,28,0.12) 55%, rgba(11,42,28,0.28) 100%)',
+                  }}
+                />
+              </div>
+            </div>
+          ) : (
+            <div className="max-w-[1320px] mx-auto px-[4.4%] py-14">
+              <h1 className="font-display text-[clamp(2.4rem,4.2vw,3.8rem)] leading-[1.08] text-[#F6F3EC]">
+                {content.journalTitle}
+              </h1>
+              <p className="mt-3 text-[17px] text-[#F6F3EC]/82 max-w-[58ch]">
+                {content.journalSubtitle}
+              </p>
+            </div>
+          )}
 
-            {/* Interactive category filter controls (single-line controls) */}
-            <div
-              role="group"
-              aria-label="Filtrer les actualités par rubrique"
-              className="mt-8 flex flex-wrap items-center gap-2"
-            >
-              {categories.map((category) => {
-                const count =
-                  category === ALL_NEWS_CATEGORY
-                    ? content.articles.length
-                    : content.articles.filter((a) => a.category === category).length;
-                const isActive = activeCategory === category;
-                const targetUrl = buildNewsUrl(undefined, category);
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => onNavigate(targetUrl)}
-                    className={`px-4 py-2 min-h-[40px] text-[14px] font-medium rounded-sm whitespace-nowrap shrink-0 cursor-pointer focus-ring-dark ${
-                      isActive
-                        ? 'bg-[#F6F3EC] text-[#0B2A1C]'
-                        : 'bg-[#F6F3EC]/10 text-[#F6F3EC] hover:bg-[#F6F3EC]/20 border border-[#F6F3EC]/20'
-                    }`}
-                    style={{
-                      transitionProperty: 'background-color, color, border-color',
-                      transitionDuration: '180ms',
-                    }}
-                  >
-                    <span>{category}</span>{' '}
-                    <span className="tabular-nums opacity-75">({count})</span>
-                  </button>
-                );
-              })}
+          {/* Pergamum-inspired Bottom Dispatch Index Strip */}
+          {railItems.length > 0 && (
+            <div className="border-t border-[#F6F3EC]/14 bg-[#0B2A1C]">
+              <div className="max-w-[1320px] mx-auto px-[4.4%] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#F6F3EC]/12">
+                {railItems.map((item, idx) => {
+                  const isActive = idx === safeFeaturedIdx;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setFeaturedIndex(idx)}
+                      aria-pressed={isActive}
+                      className={`text-left py-4 px-0 sm:px-5 first:sm:pl-0 last:sm:pr-0 border-t-2 cursor-pointer focus-ring-dark transition-colors ${
+                        isActive
+                          ? 'border-[#00A54F] text-[#F6F3EC]'
+                          : 'border-transparent text-[#F6F3EC]/72 hover:text-[#F6F3EC]'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[12px] uppercase tracking-[0.07em]">
+                        <span className="font-semibold text-[#00A54F] tabular-nums">
+                          {String(idx + 1).padStart(2, '0')} · {item.category}
+                        </span>
+                        <time
+                          dateTime={item.isoDate}
+                          className="text-[#F6F3EC]/62 tabular-nums"
+                        >
+                          {item.date}
+                        </time>
+                      </div>
+                      <p className="mt-2 font-medium text-[15px] leading-[1.35] line-clamp-2">
+                        {item.title}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Category Filter Rail in Brand Green Strip */}
+          <div className="bg-[#00552B] border-t border-[#F6F3EC]/14">
+            <div className="max-w-[1320px] mx-auto px-[4.4%] py-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div
+                role="group"
+                aria-label="Filtrer les actualités par rubrique"
+                className="flex flex-wrap items-center gap-2"
+              >
+                {categories.map((category) => {
+                  const count =
+                    category === ALL_NEWS_CATEGORY
+                      ? content.articles.length
+                      : content.articles.filter((a) => a.category === category).length;
+                  const isActive = activeCategory === category;
+                  const targetUrl = buildNewsUrl(undefined, category);
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => onNavigate(targetUrl)}
+                      className={`px-3.5 py-2 min-h-[38px] text-[14px] font-medium rounded-sm whitespace-nowrap shrink-0 cursor-pointer focus-ring-dark transition-colors ${
+                        isActive
+                          ? 'bg-[#F6F3EC] text-[#0B2A1C] font-semibold'
+                          : 'bg-[#0B2A1C]/35 text-[#F6F3EC] hover:bg-[#0B2A1C]/65 border border-[#F6F3EC]/25'
+                      }`}
+                    >
+                      <span>{category}</span>{' '}
+                      <span className="tabular-nums opacity-80">({count})</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="text-[13px] font-medium text-[#F6F3EC]/85 uppercase tracking-[0.06em]">
+                Journal numérique · {content.articles.length} dépêches
+              </p>
             </div>
           </div>
         </header>
 
-        {/* Journal Broadsheet Grid */}
+        {/* Journal Broadsheet Archive Grid */}
         <div className="py-16 lg:py-20 px-[4.4%]">
           <div className="max-w-[1320px] mx-auto">
             {filtered.length === 0 ? (
@@ -225,50 +331,71 @@ export const NewsPage: React.FC<NewsPageProps> = ({
               </div>
             ) : (
               <>
-                {/* Tier 1: Lead Editorial Dispatch */}
-                {lead && (
-                  <article className="group relative bg-white border border-[#14181A]/12 rounded-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-                    <div className="lg:col-span-7 aspect-[3/2] w-full overflow-hidden bg-[#0B2A1C]">
-                      <ArticleFigureImage
-                        article={lead}
-                        priority
-                        className="transition-transform duration-300 group-hover:scale-[1.02] group-focus-within:scale-[1.02]"
-                      />
-                    </div>
-                    <div className="lg:col-span-5 p-7 lg:p-10 flex flex-col justify-between">
+                <div className="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 pb-4 border-b border-[#14181A]/12">
+                  <div>
+                    <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#00743A]">
+                      Archives & dépêches
+                    </p>
+                    <h2 className="mt-1 font-display text-[clamp(1.85rem,3vw,2.6rem)] leading-[1.12] text-[#14181A]">
+                      {rest.length > 0 ? 'Autres publications' : content.journalTitle}
+                    </h2>
+                  </div>
+                  <p className="text-[14px] text-[#4A524E] tabular-nums">
+                    {filtered.length}{' '}
+                    {filtered.length > 1 ? 'articles dans cette rubrique' : 'article dans cette rubrique'}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                  {(rest.length > 0 ? rest : filtered).map((article) => (
+                    <article
+                      key={article.id}
+                      className="group relative bg-white border border-[#14181A]/12 rounded-sm overflow-hidden flex flex-col justify-between"
+                    >
                       <div>
-                        <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#4A524E]">
-                          <time dateTime={lead.isoDate}>{lead.date}</time>
-                          <span aria-hidden="true">·</span>
-                          <span className="text-[#00743A] font-semibold">
-                            {lead.category}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span className="tabular-nums">
-                            {lead.readTimeMinutes}&nbsp;min de lecture
-                          </span>
+                        <div className="aspect-[3/2] w-full overflow-hidden bg-[#0B2A1C]">
+                          <ArticleFigureImage
+                            article={article}
+                            className="transition-transform duration-300 group-hover:scale-[1.03] group-focus-within:scale-[1.03]"
+                          />
                         </div>
 
-                        <h2 className="mt-3 font-display text-[30px] lg:text-[38px] leading-[1.12] tracking-[-0.015em] text-[#14181A] [text-wrap:balance]">
-                          <a
-                            href={buildNewsUrl(lead.id)}
-                            onClick={(e) =>
-                              handleLinkClick(e, buildNewsUrl(lead.id))
-                            }
-                            className="after:absolute after:inset-0 focus-ring-light rounded-sm outline-none"
-                          >
-                            {lead.title}
-                          </a>
-                        </h2>
+                        <div className="p-6">
+                          <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#4A524E]">
+                            <time dateTime={article.isoDate}>
+                              {article.date}
+                            </time>
+                            <span aria-hidden="true">·</span>
+                            <span className="text-[#00743A] font-semibold">
+                              {article.category}
+                            </span>
+                            <span aria-hidden="true">·</span>
+                            <span className="tabular-nums">
+                              {article.readTimeMinutes}&nbsp;min
+                            </span>
+                          </div>
 
-                        <p className="mt-4 text-[16px] leading-[1.65] text-[#4A524E]">
-                          {lead.excerpt}
-                        </p>
+                          <h3 className="mt-2.5 font-display text-[28px] leading-[1.15] tracking-[-0.01em] text-[#14181A]">
+                            <a
+                              href={buildNewsUrl(article.id)}
+                              onClick={(e) =>
+                                handleLinkClick(e, buildNewsUrl(article.id))
+                              }
+                              className="after:absolute after:inset-0 focus-ring-light rounded-sm outline-none"
+                            >
+                              {article.title}
+                            </a>
+                          </h3>
+
+                          <p className="mt-3 text-[15px] leading-[1.6] text-[#4A524E]">
+                            {article.excerpt}
+                          </p>
+                        </div>
                       </div>
 
-                      <div className="mt-7 pt-5 border-t border-[#14181A]/10 flex items-center justify-between gap-4">
+                      <div className="px-6 pb-6 pt-3 border-t border-[#14181A]/8 flex items-center justify-between gap-3">
                         <span className="text-[13px] text-[#4A524E]">
-                          {lead.location}
+                          {article.location}
                         </span>
                         <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#00743A] group-hover:text-[#00552B]">
                           <span>{content.readLabel}</span>
@@ -278,75 +405,9 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                           />
                         </span>
                       </div>
-                    </div>
-                  </article>
-                )}
-
-                {/* Tier 2: Editorial Grid */}
-                {rest.length > 0 && (
-                  <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                    {rest.map((article) => (
-                      <article
-                        key={article.id}
-                        className="group relative bg-white border border-[#14181A]/12 rounded-sm overflow-hidden flex flex-col justify-between"
-                      >
-                        <div>
-                          <div className="aspect-[3/2] w-full overflow-hidden bg-[#0B2A1C]">
-                            <ArticleFigureImage
-                              article={article}
-                              className="transition-transform duration-300 group-hover:scale-[1.03] group-focus-within:scale-[1.03]"
-                            />
-                          </div>
-
-                          <div className="p-6">
-                            <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#4A524E]">
-                              <time dateTime={article.isoDate}>
-                                {article.date}
-                              </time>
-                              <span aria-hidden="true">·</span>
-                              <span className="text-[#00743A] font-semibold">
-                                {article.category}
-                              </span>
-                              <span aria-hidden="true">·</span>
-                              <span className="tabular-nums">
-                                {article.readTimeMinutes}&nbsp;min
-                              </span>
-                            </div>
-
-                            <h3 className="mt-2.5 font-display text-[28px] leading-[1.15] tracking-[-0.01em] text-[#14181A]">
-                              <a
-                                href={buildNewsUrl(article.id)}
-                                onClick={(e) =>
-                                  handleLinkClick(e, buildNewsUrl(article.id))
-                                }
-                                className="after:absolute after:inset-0 focus-ring-light rounded-sm outline-none"
-                              >
-                                {article.title}
-                              </a>
-                            </h3>
-
-                            <p className="mt-3 text-[15px] leading-[1.6] text-[#4A524E]">
-                              {article.excerpt}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="px-6 pb-6 pt-3 border-t border-[#14181A]/8 flex items-center justify-between gap-3">
-                          <span className="text-[13px] text-[#4A524E]">
-                            {article.location}
-                          </span>
-                          <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#00743A] group-hover:text-[#00552B]">
-                            <span>{content.readLabel}</span>
-                            <ArrowRight
-                              className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-                              aria-hidden="true"
-                            />
-                          </span>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                )}
+                    </article>
+                  ))}
+                </div>
               </>
             )}
 

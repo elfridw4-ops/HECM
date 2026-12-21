@@ -72,7 +72,7 @@ export const NewsSection: React.FC<NewsSectionProps> = ({
       id="actualites"
       ref={ref}
       aria-labelledby="news-heading"
-      className="bg-[#F6F3EC] text-[#14181A] py-24 px-[4.4%]"
+      className="bg-[#F6F3EC] text-[#14181A] py-20 px-[4.4%]"
     >
       <div className="max-w-[1320px] mx-auto">
         <div

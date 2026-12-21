@@ -44,7 +44,7 @@ export const CampusSection: React.FC<CampusSectionProps> = ({
       id="campus"
       ref={ref}
       aria-labelledby="campus-heading"
-      className="bg-[#F6F3EC] text-[#14181A] py-24 px-[4.4%] border-b border-[#14181A]/10"
+      className="bg-[#F6F3EC] text-[#14181A] py-20 px-[4.4%] border-b border-[#14181A]/10"
     >
       <div className="max-w-[1320px] mx-auto">
         <div
@@ -293,10 +293,13 @@ export const CampusSection: React.FC<CampusSectionProps> = ({
             </div>
           </div>
 
-          {/* Register list column: second on mobile, left on desktop */}
+          {/* Register list column: compact 2-column interactive grid pointing to /campus for full directory */}
           <div className="order-2 lg:order-1">
             <h3 className="sr-only">{content.registerHeading}</h3>
-            <ul className="divide-y divide-[#14181A]/12 border-t border-b border-[#14181A]/12">
+            <p className="text-[16px] leading-[1.6] text-[#4A524E] max-w-[46ch] mb-6">
+              Sélectionnez une implantation pour localiser sa façade et ses coordonnées sur la carte, ou explorez le carrousel complet et la vie étudiante.
+            </p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {content.items.map((item, idx) => {
                 const isActive = item.id === activeId;
                 const displayIndex = String(idx + 1).padStart(2, '0');
@@ -307,7 +310,7 @@ export const CampusSection: React.FC<CampusSectionProps> = ({
                       opacity: visible ? 1 : 0,
                       transitionProperty: 'opacity',
                       transitionDuration: '300ms',
-                      transitionDelay: `${idx * 30}ms`,
+                      transitionDelay: `${idx * 25}ms`,
                       transitionTimingFunction: 'var(--ease-sceau)',
                     }}
                   >
@@ -317,39 +320,59 @@ export const CampusSection: React.FC<CampusSectionProps> = ({
                       onFocus={() => handleActivate(item.id)}
                       onClick={() => handleActivate(item.id)}
                       aria-current={isActive ? 'true' : undefined}
-                      className={`w-full text-left py-3 px-3 -mx-3 rounded-sm grid grid-cols-1 sm:grid-cols-[auto_1fr] sm:items-baseline gap-x-4 gap-y-0.5 cursor-pointer focus-ring-light ${
-                        isActive ? 'bg-white/90' : 'hover:bg-white/55'
+                      className={`w-full text-left px-3.5 py-3 min-h-[54px] rounded-sm border flex items-baseline justify-between gap-2 cursor-pointer focus-ring-light transition-colors ${
+                        isActive
+                          ? 'bg-white border-[#00743A] shadow-[0_4px_14px_rgba(11,42,28,0.06)]'
+                          : 'bg-white/60 border-[#14181A]/12 hover:bg-white hover:border-[#14181A]/30'
                       }`}
-                      style={{
-                        transitionProperty: 'background-color',
-                        transitionDuration: '180ms',
-                      }}
                     >
-                      <span className="text-[15px] font-semibold text-[#14181A] flex items-baseline gap-2 whitespace-nowrap">
+                      <span className="text-[15px] font-semibold text-[#14181A] flex items-baseline gap-2 truncate">
                         <span
-                          className={`text-[13px] font-semibold tabular-nums ${
+                          className={`text-[12px] font-semibold tabular-nums shrink-0 ${
                             isActive ? 'text-[#B5121B]' : 'text-[#00743A]'
                           }`}
                         >
                           {displayIndex}
                         </span>
-                        <span>{item.name}</span>
-                        {item.city !== item.name.replace('Campus ', '') && (
-                          <span className="text-[#4A524E] font-normal text-[14px]">
-                            · {item.city}
-                          </span>
-                        )}
+                        <span className="truncate">{item.name.replace('Campus ', '')}</span>
                       </span>
-                      <span className="text-[13px] text-[#4A524E] sm:text-right">
-                        {item.address}
-                      </span>
+                      {item.city.replace(' (Siège)', '') !==
+                        item.name.replace('Campus ', '') && (
+                        <span className="text-[12px] text-[#4A524E] shrink-0">
+                          {item.city.replace(' (Siège)', '')}
+                        </span>
+                      )}
                     </button>
                   </li>
                 );
               })}
             </ul>
 
-            <p className="mt-6 text-[14px] leading-[1.55] text-[#4A524E]">
+            <div className="mt-7 flex flex-wrap items-center gap-5">
+              <a
+                href="/campus"
+                onClick={(e) => {
+                  if (
+                    !onNavigate ||
+                    e.metaKey ||
+                    e.ctrlKey ||
+                    e.shiftKey ||
+                    e.altKey ||
+                    e.button !== 0
+                  ) {
+                    return;
+                  }
+                  e.preventDefault();
+                  onNavigate('/campus');
+                }}
+                className="btn-hecm inline-flex items-center gap-2 bg-[#0B2A1C] hover:bg-[#00552B] text-[#F6F3EC] font-medium text-[15px] px-5 py-3 min-h-[46px] rounded focus-ring-light"
+              >
+                <span>Découvrir les 10 campus en images</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
+
+            <p className="mt-5 text-[14px] leading-[1.55] text-[#4A524E]">
               {content.adminNote}
             </p>
           </div>

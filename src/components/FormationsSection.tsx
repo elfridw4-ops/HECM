@@ -49,7 +49,7 @@ export const FormationsSection: React.FC<FormationsSectionProps> = ({
       id="formations"
       ref={ref}
       aria-labelledby="formations-heading"
-      className="bg-white text-[#14181A] py-24 px-[4.4%]"
+      className="bg-white text-[#14181A] py-20 px-[4.4%]"
     >
       <div className="max-w-[1320px] mx-auto">
         <div
@@ -88,7 +88,7 @@ export const FormationsSection: React.FC<FormationsSectionProps> = ({
             return (
               <article
                 key={card.id}
-                className={`group relative flex flex-col justify-between bg-[#F6F3EC]/55 border border-[#14181A]/14 hover:border-[#00743A] focus-within:border-[#00743A] rounded-sm p-8 min-h-[340px] lg:min-h-[400px] reveal-item ${
+                className={`group relative flex flex-col justify-between bg-[#F6F3EC]/55 border border-[#14181A]/14 hover:border-[#00743A] focus-within:border-[#00743A] rounded-sm p-7 lg:p-8 min-h-[300px] lg:min-h-[340px] reveal-item ${
                   visible ? 'is-visible' : ''
                 } hover:-translate-y-[3px] focus-within:-translate-y-[3px] active:scale-[0.98]`}
                 style={{

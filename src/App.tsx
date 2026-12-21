@@ -360,6 +360,7 @@ export default function App() {
             <VoicesSection
               content={content.voices}
               onOpenVideo={(video) => setModal({ type: 'video', video })}
+              onNavigate={navigateTo}
               reducedMotion={reducedMotion}
             />
 

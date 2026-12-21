@@ -9,6 +9,7 @@ import {
   getAdjacentFormations,
   getFormationCycles,
   getFormationDomains,
+  searchFormationsCatalog,
 } from './formationsRouter';
 import { parseAppRoute } from './newsRouter';
 
@@ -113,3 +114,39 @@ test('getAdjacentFormations returns valid prev/next and 3 same-domain-prioritize
   assert.equal(unknown.next, null);
   assert.equal(unknown.related.length, 3);
 });
+
+test('searchFormationsCatalog matches codes, titles, and unaccented queries', () => {
+  const byCode = searchFormationsCatalog(
+    FORMATIONS_CATALOG,
+    ALL_FORMATIONS_CYCLE,
+    ALL_FORMATIONS_DOMAIN,
+    'fca'
+  );
+  assert.ok(byCode.some((t) => t.slug === 'licence-fca'));
+
+  const byAccentFree = searchFormationsCatalog(
+    FORMATIONS_CATALOG,
+    ALL_FORMATIONS_CYCLE,
+    ALL_FORMATIONS_DOMAIN,
+    'mobilite'
+  );
+  assert.ok(byAccentFree.some((t) => t.slug === 'mobilite-shandong-1-2-1'));
+
+  const byCycleAndQuery = searchFormationsCatalog(
+    FORMATIONS_CATALOG,
+    'Master (BAC+5)',
+    ALL_FORMATIONS_DOMAIN,
+    'audit'
+  );
+  assert.ok(byCycleAndQuery.length >= 1);
+  assert.ok(byCycleAndQuery.every((t) => t.cycle === 'Master (BAC+5)'));
+
+  const noMatch = searchFormationsCatalog(
+    FORMATIONS_CATALOG,
+    ALL_FORMATIONS_CYCLE,
+    ALL_FORMATIONS_DOMAIN,
+    'zzzzinexistant'
+  );
+  assert.equal(noMatch.length, 0);
+});
+

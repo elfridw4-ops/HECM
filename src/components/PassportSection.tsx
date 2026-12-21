@@ -28,7 +28,7 @@ export const PassportSection: React.FC<PassportSectionProps> = ({
       ref={ref}
       aria-labelledby="passeport-heading"
       data-testid="passport-section"
-      className="bg-[#F6F3EC] text-[#14181A] py-24 px-[4.4%] border-b border-[#14181A]/10"
+      className="bg-[#F6F3EC] text-[#14181A] py-20 px-[4.4%] border-b border-[#14181A]/10"
     >
       <div className="max-w-[1320px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-[5fr_6fr] gap-10 lg:gap-16 items-start">

@@ -1,91 +1,22 @@
 import React, { useState } from 'react';
-import { ExternalLink, Play, X } from 'lucide-react';
+import { ArrowRight, ExternalLink, Play, X } from 'lucide-react';
 import { SiteContent, VoiceVideoData } from '../i18n/content';
 import { useRevealOnce } from '../hooks/useRevealOnce';
 
 interface VoicesSectionProps {
   content: SiteContent['voices'];
   onOpenVideo: (video: VoiceVideoData) => void;
+  onNavigate?: (url: string) => void;
   reducedMotion: boolean;
 }
 
-const VideoPosterPreview: React.FC<{
-  video: VoiceVideoData;
-  index: number;
-}> = ({ video, index }) => {
-  const [tier, setTier] = useState<'maxres' | 'hq' | 'svg'>(
-    video.youtubeId ? 'maxres' : 'svg'
-  );
-
-  if (tier === 'svg' || !video.youtubeId) {
-    return (
-      <svg
-        viewBox="0 0 640 400"
-        className="w-full h-full"
-        role="img"
-        aria-label={video.altText}
-      >
-        <rect width="640" height="400" fill="#0B2A1C" />
-        <g
-          transform={`translate(${480 - index * 90}, 200)`}
-          stroke="#F6F3EC"
-          strokeOpacity="0.11"
-          fill="none"
-        >
-          <ellipse cx="0" cy="0" rx="160" ry="70" />
-          <ellipse cx="0" cy="0" rx="115" ry="50" />
-          <ellipse
-            cx="0"
-            cy="0"
-            rx="70"
-            ry="30"
-            stroke="#00A54F"
-            strokeOpacity="0.35"
-          />
-        </g>
-      </svg>
-    );
-  }
-
-  const thumbUrl =
-    tier === 'maxres'
-      ? `https://i.ytimg.com/vi/${video.youtubeId}/maxresdefault.jpg`
-      : `https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`;
-
-  return (
-    <img
-      src={thumbUrl}
-      alt={video.altText}
-      width={1280}
-      height={720}
-      loading="lazy"
-      decoding="async"
-      referrerPolicy="no-referrer"
-      onError={() => {
-        setTier((prev) => (prev === 'maxres' ? 'hq' : 'svg'));
-      }}
-      className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03] group-focus-within:scale-[1.03]"
-      style={{ transitionTimingFunction: 'var(--ease-sceau)' }}
-    />
-  );
-};
-
 export const VoicesSection: React.FC<VoicesSectionProps> = ({
   content,
-  onOpenVideo,
+  onNavigate,
   reducedMotion,
 }) => {
   const { ref, visible } = useRevealOnce<HTMLElement>(reducedMotion);
-  const [loadedIds, setLoadedIds] = useState<Record<string, boolean>>({});
   const [loadedReelIds, setLoadedReelIds] = useState<Record<string, boolean>>({});
-
-  const handlePlay = (video: VoiceVideoData) => {
-    if (video.youtubeId) {
-      setLoadedIds((prev) => ({ ...prev, [video.id]: true }));
-    } else {
-      onOpenVideo(video);
-    }
-  };
 
   const handlePlayReel = (id: string) => {
     setLoadedReelIds((prev) => ({ ...prev, [id]: true }));
@@ -100,7 +31,7 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
       id="voix"
       ref={ref}
       aria-labelledby="voices-heading"
-      className="bg-white text-[#14181A] py-24 px-[4.4%]"
+      className="bg-white text-[#14181A] py-20 px-[4.4%]"
     >
       <div className="max-w-[1320px] mx-auto">
         <div
@@ -260,94 +191,42 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
           </div>
         </div>
 
-        {/* Sub-band 2: 16:9 Official Campus Reports */}
-        <div className="mt-16">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[#14181A]/12">
-            <h3 className="font-display text-[28px] leading-tight text-[#14181A]">
-              {content.reportsTitle}
-            </h3>
+        {/* Concise Editorial Strip redirecting full official reports to /international & /campus */}
+        <div className="mt-10 pt-7 border-t border-[#14181A]/12 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <p className="text-[15px] text-[#4A524E] max-w-[60ch]">
+            Les reportages officiels (mobilité 1‑2‑1 Chine et laboratoire LACQE) ainsi que la galerie complète des 10 campus sont disponibles sur nos pages dédiées.
+          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 shrink-0 text-[15px]">
+            <a
+              href="/international"
+              onClick={(e) => {
+                if (
+                  !onNavigate ||
+                  e.metaKey ||
+                  e.ctrlKey ||
+                  e.shiftKey ||
+                  e.altKey ||
+                  e.button !== 0
+                ) {
+                  return;
+                }
+                e.preventDefault();
+                onNavigate('/international');
+              }}
+              className="inline-flex items-center gap-1.5 font-semibold text-[#00743A] hover:text-[#00552B] underline-offset-4 hover:underline focus-ring-light"
+            >
+              <span>Voir les reportages officiels</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
             <a
               href={content.channelUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#00743A] hover:text-[#00552B] underline-offset-4 hover:underline py-1 focus-ring-light"
+              className="inline-flex items-center gap-1.5 font-medium text-[#4A524E] hover:text-[#14181A] underline-offset-4 hover:underline focus-ring-light"
             >
               <span>{content.channelLabel}</span>
               <span aria-hidden="true">↗</span>
             </a>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
-            {content.items.map((video, idx) => {
-              const isLoaded = Boolean(loadedIds[video.id] && video.youtubeId);
-
-              return (
-                <figure
-                  key={video.id}
-                  className={`group reveal-item ${visible ? 'is-visible' : ''}`}
-                  style={{
-                    transitionDelay: visible ? `${80 + idx * 50}ms` : '0ms',
-                  }}
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-[#0B2A1C] border border-[#14181A]/12">
-                    {isLoaded ? (
-                      <iframe
-                        title={video.title}
-                        src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
-                        className="w-full h-full border-0"
-                        allow="autoplay; encrypted-media; picture-in-picture"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        allowFullScreen
-                      />
-                    ) : (
-                      <>
-                        {/* Real YouTube preview frame (zero player iframe/script until click) */}
-                        <div className="absolute inset-0">
-                          <VideoPosterPreview video={video} index={idx} />
-                        </div>
-
-                        {/* Subtle scrim + top-right tag for clean preview contrast */}
-                        <div
-                          className="pointer-events-none absolute inset-0 bg-[#0B2A1C]/20 transition-opacity duration-200 group-hover:opacity-80"
-                          aria-hidden="true"
-                        />
-                        <span
-                          className="pointer-events-none absolute top-3 right-3 px-2 py-0.5 rounded-sm bg-[#0B2A1C]/82 text-[#F6F3EC] text-[11px] font-medium tracking-[0.06em] uppercase tabular-nums"
-                          aria-hidden="true"
-                        >
-                          {video.date ? `${video.duration} · ${video.date}` : video.duration}
-                        </span>
-
-                        {/* Click-to-load Play button anchored bottom-left to keep faces clear */}
-                        <button
-                          type="button"
-                          onClick={() => handlePlay(video)}
-                          aria-label={`${content.playLabel} : ${video.title}`}
-                          className="btn-hecm absolute inset-0 w-full h-full flex items-end justify-start p-3 bg-[#0B2A1C]/5 hover:bg-[#0B2A1C]/25 cursor-pointer focus-ring-dark"
-                        >
-                          <span className="inline-flex items-center gap-2 bg-[#F6F3EC] text-[#14181A] font-semibold text-[14px] px-4 py-2 min-h-[40px] rounded-sm shadow-md">
-                            <Play
-                              className="w-3.5 h-3.5 fill-[#B5121B] text-[#B5121B]"
-                              aria-hidden="true"
-                            />
-                            <span>{content.playLabel}</span>
-                          </span>
-                        </button>
-                      </>
-                    )}
-                  </div>
-
-                  <figcaption className="mt-4">
-                    <h4 className="font-medium text-[19px] leading-[1.25] text-[#14181A]">
-                      {video.title}
-                    </h4>
-                    <p className="mt-1.5 text-[15px] leading-[1.5] text-[#4A524E]">
-                      {video.subtitle}
-                    </p>
-                  </figcaption>
-                </figure>
-              );
-            })}
           </div>
         </div>
       </div>

@@ -29,6 +29,15 @@ export function getFormationDomains(tracks: readonly FormationTrack[]): string[]
   return domains;
 }
 
+/** Normalize string for accent- and case-insensitive matching */
+function normalizeSearchText(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
 /** Filter filières by cycle and/or academic domain */
 export function filterFormationsCatalog(
   tracks: readonly FormationTrack[],
@@ -41,6 +50,25 @@ export function filterFormationsCatalog(
     const domainMatch =
       !domain || domain === ALL_FORMATIONS_DOMAIN || track.domain === domain;
     return cycleMatch && domainMatch;
+  });
+}
+
+/** Filter filières by cycle, domain, and optional instant text query */
+export function searchFormationsCatalog(
+  tracks: readonly FormationTrack[],
+  cycle: string = ALL_FORMATIONS_CYCLE,
+  domain: string = ALL_FORMATIONS_DOMAIN,
+  query: string = ''
+): FormationTrack[] {
+  const byMeta = filterFormationsCatalog(tracks, cycle, domain);
+  const needle = normalizeSearchText(query);
+  if (!needle) return byMeta;
+
+  return byMeta.filter((track) => {
+    const haystack = normalizeSearchText(
+      `${track.code} ${track.title} ${track.domain} ${track.cycle} ${track.excerpt}`
+    );
+    return haystack.includes(needle);
   });
 }
 

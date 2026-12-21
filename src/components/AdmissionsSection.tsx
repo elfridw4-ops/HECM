@@ -25,7 +25,7 @@ export const AdmissionsSection: React.FC<AdmissionsSectionProps> = ({
       id="admissions"
       ref={ref}
       aria-labelledby="admissions-heading"
-      className="bg-[#0B2A1C] text-[#F6F3EC] py-24 px-[4.4%]"
+      className="bg-[#0B2A1C] text-[#F6F3EC] py-20 px-[4.4%]"
     >
       <div className="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
         {/* Left column: Surtitre, titre, phrase, encadré des frais + CTA */}

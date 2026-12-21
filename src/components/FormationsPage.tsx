@@ -11,16 +11,18 @@ import {
   FileText,
   GraduationCap,
   MapPin,
+  Search,
+  X,
 } from 'lucide-react';
 import { FORMATIONS_CATALOG, FormationTrack } from '../data/formationsCatalog';
 import {
   ALL_FORMATIONS_CYCLE,
   ALL_FORMATIONS_DOMAIN,
   buildFormationsUrl,
-  filterFormationsCatalog,
   getAdjacentFormations,
   getFormationCycles,
   getFormationDomains,
+  searchFormationsCatalog,
 } from '../utils/formationsRouter';
 
 interface FormationsPageProps {
@@ -90,6 +92,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
 }) => {
   const [copiedUrl, setCopiedUrl] = useState(false);
   const [readingProgress, setReadingProgress] = useState(0);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -139,118 +142,290 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
   if (mode === 'index') {
     const cycles = getFormationCycles(FORMATIONS_CATALOG);
     const domains = getFormationDomains(FORMATIONS_CATALOG);
-    const filtered = filterFormationsCatalog(
+    const filtered = searchFormationsCatalog(
       FORMATIONS_CATALOG,
       activeCycle,
-      activeDomain
+      activeDomain,
+      searchQuery
     );
+    const licenceCount = FORMATIONS_CATALOG.filter(
+      (f) => f.cycle === 'Licence (BAC+3)'
+    ).length;
+    const masterCount = FORMATIONS_CATALOG.filter(
+      (f) => f.cycle === 'Master (BAC+5)'
+    ).length;
+    const hasActiveFilters =
+      activeCycle !== ALL_FORMATIONS_CYCLE ||
+      activeDomain !== ALL_FORMATIONS_DOMAIN ||
+      searchQuery.trim().length > 0;
 
     return (
       <div className="bg-[#F6F3EC] text-[#14181A]">
-        {/* Dark Vert Nuit Editorial Masthead */}
-        <header className="bg-[#0B2A1C] text-[#F6F3EC] pt-[124px] pb-12 px-[4.4%] border-b border-[#F6F3EC]/14">
-          <div className="max-w-[1320px] mx-auto">
-            <nav aria-label="Fil d’Ariane" className="text-[14px] text-[#F6F3EC]/75">
-              <ol className="flex flex-wrap items-center gap-2">
-                <li>
-                  <a
-                    href="/"
-                    onClick={(e) => handleLinkClick(e, '/')}
-                    className="hover:text-white underline-offset-4 hover:underline focus-ring-dark rounded-sm"
-                  >
-                    Accueil
-                  </a>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li aria-current="page" className="text-[#F6F3EC] font-medium">
-                  Formations & Filières
-                </li>
-              </ol>
-            </nav>
+        {/* Architectural Full-Width Hero Banner (inspired by Burman.jpg on Vert Nuit) */}
+        <header className="relative bg-[#0B2A1C] text-[#F6F3EC] pt-[124px] pb-14 lg:pb-16 px-[4.4%] overflow-hidden">
+          <img
+            src="/assets/campus/abomey-calavi.jpg"
+            alt="Façade architecturale du campus HECM Abomey-Calavi"
+            width={1600}
+            height={900}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="pointer-events-none absolute inset-0 w-full h-full object-cover object-[50%_35%] opacity-42"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(100deg, rgba(11,42,28,0.95) 0%, rgba(11,42,28,0.82) 52%, rgba(11,42,28,0.58) 100%)',
+            }}
+          />
 
-            <p className="mt-6 text-[13px] font-medium uppercase tracking-[0.08em] text-[#00A54F]">
-              HECM — Répertoire académique vérifié (MESRS / CAMES)
-            </p>
-            <h1 className="mt-2 font-display text-[clamp(2.4rem,4.4vw,3.9rem)] leading-[1.08] tracking-[-0.015em] text-[#F6F3EC] [text-wrap:balance]">
-              Toutes les filières et parcours HECM
-            </h1>
-            <p className="mt-4 text-[18px] leading-[1.6] text-[#F6F3EC]/85 max-w-[64ch]">
-              Explorez nos 13 Licences professionnelles, 7 spécialités de Master, la mobilité internationale 1‑2‑1 Chine et la formation à distance sur{' '}
-              <span translate="no">hecm-elearning.net</span>.
-            </p>
+          <div className="relative max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+            <div className="lg:col-span-8">
+              <nav aria-label="Fil d’Ariane" className="text-[14px] text-[#F6F3EC]/82">
+                <ol className="flex flex-wrap items-center gap-2">
+                  <li>
+                    <a
+                      href="/"
+                      onClick={(e) => handleLinkClick(e, '/')}
+                      className="hover:text-white underline-offset-4 hover:underline focus-ring-dark rounded-sm"
+                    >
+                      Accueil
+                    </a>
+                  </li>
+                  <li aria-hidden="true">/</li>
+                  <li aria-current="page" className="text-[#F6F3EC] font-medium">
+                    Formations & Filières
+                  </li>
+                </ol>
+              </nav>
 
-            {/* Primary Cycle Filters */}
-            <div
-              role="group"
-              aria-label="Filtrer par cycle d’études"
-              className="mt-8 flex flex-wrap items-center gap-2"
-            >
-              {cycles.map((cycle) => {
-                const count =
-                  cycle === ALL_FORMATIONS_CYCLE
-                    ? FORMATIONS_CATALOG.length
-                    : FORMATIONS_CATALOG.filter((f) => f.cycle === cycle).length;
-                const isActive = activeCycle === cycle;
-                const nextUrl = buildFormationsUrl(undefined, cycle, activeDomain);
-                return (
-                  <button
-                    key={cycle}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => onNavigate(nextUrl)}
-                    className={`px-4 py-2 min-h-[40px] text-[14px] font-medium rounded-sm whitespace-nowrap shrink-0 cursor-pointer focus-ring-dark ${
-                      isActive
-                        ? 'bg-[#F6F3EC] text-[#0B2A1C] font-semibold'
-                        : 'bg-[#F6F3EC]/10 text-[#F6F3EC] hover:bg-[#F6F3EC]/20 border border-[#F6F3EC]/20'
-                    }`}
-                    style={{
-                      transitionProperty: 'background-color, color, border-color',
-                      transitionDuration: '180ms',
-                    }}
-                  >
-                    <span>{cycle}</span>{' '}
-                    <span className="tabular-nums opacity-75">({count})</span>
-                  </button>
-                );
-              })}
+              <p className="mt-6 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#00A54F]">
+                HECM — Répertoire académique vérifié (MESRS / CAMES)
+              </p>
+              <h1 className="mt-2 font-display text-[clamp(2.5rem,4.6vw,4.25rem)] leading-[1.06] tracking-[-0.015em] text-[#F6F3EC] [text-wrap:balance]">
+                <span className="block">Toutes les filières,</span>{' '}
+                <span className="block italic">un choix clair.</span>
+              </h1>
+              <p className="mt-4 text-[17px] lg:text-[18px] leading-[1.6] text-[#F6F3EC]/88 max-w-[60ch]">
+                Explorez nos {licenceCount} Licences professionnelles, {masterCount} spécialités de Master, la mobilité internationale 1‑2‑1 Chine et la formation à distance sur{' '}
+                <span translate="no">hecm-elearning.net</span>.
+              </p>
             </div>
 
-            {/* Secondary Domain Filters */}
-            <div
-              role="group"
-              aria-label="Filtrer par domaine académique"
-              className="mt-4 pt-4 border-t border-[#F6F3EC]/14 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px]"
-            >
-              <span className="text-[#F6F3EC]/70 text-[13px] uppercase tracking-[0.06em]">
-                Domaine :
-              </span>
-              {domains.map((domain) => {
-                const isDomainActive = activeDomain === domain;
-                const nextUrl = buildFormationsUrl(undefined, activeCycle, domain);
-                return (
-                  <button
-                    key={domain}
-                    type="button"
-                    aria-pressed={isDomainActive}
-                    onClick={() => onNavigate(nextUrl)}
-                    className={`py-1.5 min-h-[36px] underline-offset-4 cursor-pointer focus-ring-dark rounded-sm ${
-                      isDomainActive
-                        ? 'text-[#00A54F] font-semibold underline'
-                        : 'text-[#F6F3EC]/80 hover:text-white hover:underline'
-                    }`}
-                  >
-                    {domain}
-                  </button>
-                );
-              })}
-            </div>
+            {/* Key Academic Figures Strip */}
+            <dl className="lg:col-span-4 grid grid-cols-3 gap-4 pt-5 lg:pt-0 lg:border-l lg:border-[#F6F3EC]/22 lg:pl-8 border-t border-[#F6F3EC]/20 lg:border-t-0">
+              <div>
+                <dt className="text-[12px] uppercase tracking-[0.07em] text-[#F6F3EC]/75">
+                  Parcours
+                </dt>
+                <dd className="mt-1 font-display text-[36px] leading-none text-[#F6F3EC] tabular-nums">
+                  {FORMATIONS_CATALOG.length}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[12px] uppercase tracking-[0.07em] text-[#F6F3EC]/75">
+                  Licences
+                </dt>
+                <dd className="mt-1 font-display text-[36px] leading-none text-[#F6F3EC] tabular-nums">
+                  {licenceCount}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[12px] uppercase tracking-[0.07em] text-[#F6F3EC]/75">
+                  Masters
+                </dt>
+                <dd className="mt-1 font-display text-[36px] leading-none text-[#F6F3EC] tabular-nums">
+                  {masterCount}
+                </dd>
+              </div>
+            </dl>
           </div>
         </header>
 
-        {/* Directory Broadsheet Grid */}
-        <div className="py-16 lg:py-20 px-[4.4%]">
-          <div className="max-w-[1320px] mx-auto">
-            <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[#14181A]/12">
+        {/* Burman-Inspired Two-Column Academic Navigator & Directory */}
+        <div className="max-w-[1320px] mx-auto px-[4.4%] py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* LEFT RAIL: Instant Search + Vertical Cycle Menu */}
+          <aside
+            aria-label="Filtrer les formations"
+            className="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-[104px] space-y-6"
+          >
+            {/* Search input */}
+            <div className="bg-white border border-[#14181A]/14 rounded-sm p-4">
+              <label
+                htmlFor="formations-search"
+                className="block text-[12px] font-semibold uppercase tracking-[0.08em] text-[#4A524E]"
+              >
+                Rechercher une filière
+              </label>
+              <div className="mt-2 relative">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#4A524E]"
+                  aria-hidden="true"
+                />
+                <input
+                  id="formations-search"
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Code, métier, filière…"
+                  className="w-full pl-9 pr-9 py-2.5 min-h-[44px] text-[15px] text-[#14181A] bg-[#F6F3EC]/65 border border-[#14181A]/18 rounded-sm placeholder:text-[#4A524E]/75 focus:outline-none focus:border-[#00743A]"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Effacer la recherche"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-[#4A524E] hover:text-[#14181A] cursor-pointer focus-ring-light rounded-sm"
+                  >
+                    <X className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Burman vertical stacked cycle selector */}
+            <div
+              role="group"
+              aria-label="Filtrer par cycle d’études"
+              className="bg-white border border-[#14181A]/14 rounded-sm overflow-hidden"
+            >
+              <p className="px-4 py-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#4A524E] border-b border-[#14181A]/10 bg-[#F6F3EC]/60">
+                Cycles & parcours
+              </p>
+              <div className="divide-y divide-[#14181A]/10">
+                {cycles.map((cycle) => {
+                  const count =
+                    cycle === ALL_FORMATIONS_CYCLE
+                      ? FORMATIONS_CATALOG.length
+                      : FORMATIONS_CATALOG.filter((f) => f.cycle === cycle).length;
+                  const isActive = activeCycle === cycle;
+                  const nextUrl = buildFormationsUrl(undefined, cycle, activeDomain);
+                  return (
+                    <button
+                      key={cycle}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => onNavigate(nextUrl)}
+                      className={`w-full px-4 py-3.5 min-h-[48px] flex items-center justify-between gap-3 text-left text-[15px] cursor-pointer focus-ring-light transition-colors ${
+                        isActive
+                          ? 'bg-[#00743A] text-white font-semibold'
+                          : 'bg-white text-[#14181A] hover:bg-[#F6F3EC] font-medium'
+                      }`}
+                    >
+                      <span className="truncate">{cycle}</span>
+                      <span className="inline-flex items-center gap-2 shrink-0">
+                        <span
+                          className={`text-[13px] tabular-nums ${
+                            isActive ? 'text-white/88' : 'text-[#4A524E]'
+                          }`}
+                        >
+                          {count}
+                        </span>
+                        <ArrowRight
+                          className={`w-4 h-4 ${
+                            isActive ? 'text-white' : 'text-[#4A524E]/60'
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Secondary quick orientation card */}
+            <div className="bg-white border border-[#14181A]/14 rounded-sm p-5">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00743A]">
+                Besoin d’un avis ?
+              </p>
+              <p className="mt-2 text-[15px] leading-[1.55] text-[#4A524E]">
+                Nos conseillers vous aident à choisir la filière adaptée à votre série de Bac ou à votre projet de Master.
+              </p>
+              <button
+                type="button"
+                onClick={onOpenAdviser}
+                className="mt-4 w-full btn-hecm border border-[#00743A] text-[#00743A] hover:bg-[#00552B] hover:border-[#00552B] hover:text-white font-semibold text-[14px] px-4 py-2.5 min-h-[44px] rounded cursor-pointer focus-ring-light"
+              >
+                Parler à un conseiller
+              </button>
+            </div>
+          </aside>
+
+          {/* RIGHT COLUMN: Vert Nuit Highlight Band (Domains) + Filières Grid */}
+          <div className="lg:col-span-8 xl:col-span-9 min-w-0">
+            {/* Vert Nuit Editorial Highlight Block (Burman red block adapted to HECM palette) */}
+            <section
+              aria-labelledby="domains-panel-heading"
+              className="bg-[#0B2A1C] text-[#F6F3EC] rounded-sm p-6 sm:p-8 mb-8 border border-[#0B2A1C]"
+            >
+              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+                <div>
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00A54F]">
+                    Exigence & employabilité
+                  </p>
+                  <h2
+                    id="domains-panel-heading"
+                    className="mt-1.5 font-display text-[30px] sm:text-[34px] leading-[1.1] text-[#F6F3EC]"
+                  >
+                    Filtrer par domaine académique
+                  </h2>
+                </div>
+                <div className="flex flex-wrap items-center gap-4 text-[14px]">
+                  <a
+                    href="/international"
+                    onClick={(e) => handleLinkClick(e, '/international')}
+                    className="inline-flex items-center gap-1.5 text-[#F6F3EC]/90 hover:text-white underline underline-offset-4 focus-ring-dark rounded-sm"
+                  >
+                    <span>Mobilité 1‑2‑1 Chine</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="/admissions"
+                    onClick={(e) => handleLinkClick(e, '/admissions')}
+                    className="inline-flex items-center gap-1.5 text-[#F6F3EC]/90 hover:text-white underline underline-offset-4 focus-ring-dark rounded-sm"
+                  >
+                    <span>Admissions & frais</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <div
+                role="group"
+                aria-label="Filtrer par domaine académique"
+                className="mt-6 pt-5 border-t border-[#F6F3EC]/16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-1.5"
+              >
+                {domains.map((domain) => {
+                  const isDomainActive = activeDomain === domain;
+                  const nextUrl = buildFormationsUrl(undefined, activeCycle, domain);
+                  return (
+                    <button
+                      key={domain}
+                      type="button"
+                      aria-pressed={isDomainActive}
+                      onClick={() => onNavigate(nextUrl)}
+                      className={`text-left py-2 min-h-[38px] text-[15px] underline-offset-4 cursor-pointer focus-ring-dark rounded-sm flex items-center justify-between gap-2 ${
+                        isDomainActive
+                          ? 'text-[#00A54F] font-semibold underline'
+                          : 'text-[#F6F3EC]/85 hover:text-white hover:underline'
+                      }`}
+                    >
+                      <span className="truncate">{domain}</span>
+                      {isDomainActive && (
+                        <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* Result Counter & Reset Bar */}
+            <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[#14181A]/12">
               <p className="text-[15px] text-[#4A524E] tabular-nums">
                 <strong className="font-semibold text-[#14181A]">
                   {filtered.length}
@@ -260,13 +435,16 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                 {activeDomain !== ALL_FORMATIONS_DOMAIN
                   ? ` · ${activeDomain}`
                   : ''}
+                {searchQuery.trim() ? ` · « ${searchQuery.trim()} »` : ''}
               </p>
 
-              {(activeCycle !== ALL_FORMATIONS_CYCLE ||
-                activeDomain !== ALL_FORMATIONS_DOMAIN) && (
+              {hasActiveFilters && (
                 <button
                   type="button"
-                  onClick={() => onNavigate('/formations')}
+                  onClick={() => {
+                    setSearchQuery('');
+                    onNavigate('/formations');
+                  }}
                   className="self-start sm:self-auto text-[14px] font-semibold text-[#00743A] hover:text-[#00552B] underline underline-offset-4 cursor-pointer focus-ring-light"
                 >
                   Réinitialiser les filtres
@@ -277,15 +455,18 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
             {filtered.length === 0 ? (
               <div className="bg-white border border-[#14181A]/14 rounded-sm p-8 lg:p-12 text-center max-w-xl mx-auto">
                 <p className="font-display text-[28px] text-[#14181A]">
-                  Aucune filière ne correspond à cette combinaison de filtres.
+                  Aucune filière ne correspond à cette recherche.
                 </p>
                 <p className="mt-3 text-[16px] text-[#4A524E]">
-                  Réinitialisez la sélection pour parcourir l’ensemble des 22 parcours officiels HECM.
+                  Effacez le mot-clé ou réinitialisez les filtres pour parcourir les {FORMATIONS_CATALOG.length} parcours officiels HECM.
                 </p>
                 <div className="mt-6">
                   <button
                     type="button"
-                    onClick={() => onNavigate('/formations')}
+                    onClick={() => {
+                      setSearchQuery('');
+                      onNavigate('/formations');
+                    }}
                     className="btn-hecm bg-[#0B2A1C] text-[#F6F3EC] font-medium text-[15px] px-5 py-2.5 min-h-[44px] rounded cursor-pointer focus-ring-light"
                   >
                     Afficher toutes les filières
@@ -293,7 +474,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {filtered.map((track, idx) => (
                   <article
                     key={track.slug}
@@ -312,7 +493,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                         />
                       </div>
 
-                      <div className="p-6">
+                      <div className="p-5">
                         <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#4A524E]">
                           <span
                             translate="no"
@@ -326,7 +507,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                           </span>
                         </div>
 
-                        <h2 className="mt-2.5 font-display text-[28px] leading-[1.15] tracking-[-0.01em] text-[#14181A]">
+                        <h2 className="mt-2 font-display text-[28px] leading-[1.14] tracking-[-0.01em] text-[#14181A]">
                           <a
                             href={buildFormationsUrl(track.slug)}
                             onClick={(e) =>
@@ -338,11 +519,11 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                           </a>
                         </h2>
 
-                        <p className="mt-3 text-[15px] leading-[1.6] text-[#4A524E]">
+                        <p className="mt-2.5 text-[15px] leading-[1.55] text-[#4A524E]">
                           {track.excerpt}
                         </p>
 
-                        <dl className="mt-5 pt-4 border-t border-[#14181A]/10 space-y-1.5 text-[14px]">
+                        <dl className="mt-4 pt-3.5 border-t border-[#14181A]/10 space-y-1.5 text-[14px]">
                           <div className="flex justify-between gap-3">
                             <dt className="text-[#4A524E]">Durée</dt>
                             <dd className="font-medium text-[#14181A] text-right">
@@ -359,12 +540,12 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                       </div>
                     </div>
 
-                    <div className="px-6 pb-6 pt-3 border-t border-[#14181A]/8 flex items-center justify-between gap-3">
-                      <span className="text-[13px] text-[#4A524E]">
-                        Dossier dès 35&nbsp;000&nbsp;F&nbsp;CFA
+                    <div className="px-5 pb-5 pt-3 border-t border-[#14181A]/8 flex items-center justify-between gap-3">
+                      <span className="text-[13px] text-[#4A524E] tabular-nums">
+                        Dès 35&nbsp;000&nbsp;F
                       </span>
-                      <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#00743A] group-hover:text-[#00552B]">
-                        <span>Consulter la fiche</span>
+                      <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#00743A] group-hover:text-[#00552B]">
+                        <span>Consulter</span>
                         <ArrowRight
                           className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
                           aria-hidden="true"
