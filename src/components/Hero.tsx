@@ -10,8 +10,10 @@ interface HeroProps {
 }
 
 const REAL_HERO_CAMPUS = {
-  src: '/assets/campus/abomey-calavi.jpg',
-  alt: 'Façade réelle du campus HECM d’Abomey-Calavi (Gbodjè, Bénin), entourée de végétation tropicale sous le ciel Vert Nuit de l’École Leader.',
+  src: '/assets/campus/hero-desktop-hecm.jpg',
+  alt: 'Façade moderne du campus HECM avec son architecture vitrée verte et blanche et ses palmiers.',
+  width: 1680,
+  height: 938,
 };
 
 const MOBILE_HERO_CAMPUS = {
@@ -25,7 +27,7 @@ const MOBILE_HERO_CAMPUS = {
  * Section Hero : composition architecturale équilibrée pour mobile, portable (1280×720) et grand écran
  * - Images pleine hauteur dès y=0 sous un header transparent, sans bandeau opaque supérieur
  * - Sur mobile : façade HECM complète avec enseigne dégagée sous le header et fondu maîtrisé sous le titre
- * - Sur ordinateur : façade d’Abomey-Calavi dégagée à droite, lisibilité éditoriale maximale à gauche
+ * - Sur ordinateur : façade HECM panoramique dégagée à droite, lisibilité éditoriale maximale à gauche
  */
 export const Hero: React.FC<HeroProps> = ({
   content,
@@ -145,22 +147,18 @@ export const Hero: React.FC<HeroProps> = ({
           />
         </div>
 
-        {/* Desktop Layer 0: Real Abomey-Calavi building framed right-of-center all the way from y=0 underneath transparent header */}
+        {/* Desktop Layer 0: Wide HECM campus building framed edge-to-edge from y=0 underneath transparent header */}
         <div
           className="hidden lg:block absolute inset-0 pointer-events-none animate-hero-fade"
           style={{ animationDelay: '40ms' }}
         >
           <div
-            className="absolute inset-y-0 right-0 w-[74%] xl:w-[70%] overflow-hidden"
+            className="absolute inset-0 overflow-hidden"
             style={{
               transform: reducedMotion
                 ? 'none'
                 : `translate3d(0, ${parallaxY}%, 0)`,
               willChange: reducedMotion ? 'auto' : 'transform',
-              maskImage:
-                'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.68) 18%, rgba(0,0,0,1) 36%, rgba(0,0,0,1) 100%)',
-              WebkitMaskImage:
-                'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.68) 18%, rgba(0,0,0,1) 36%, rgba(0,0,0,1) 100%)',
             }}
           >
             {imageFailed ? (
@@ -173,26 +171,26 @@ export const Hero: React.FC<HeroProps> = ({
               <img
                 src={REAL_HERO_CAMPUS.src}
                 alt={REAL_HERO_CAMPUS.alt}
-                width={690}
-                height={442}
+                width={REAL_HERO_CAMPUS.width}
+                height={REAL_HERO_CAMPUS.height}
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
                 referrerPolicy="no-referrer"
                 onError={() => setImageFailed(true)}
-                className="w-full h-full object-cover object-[50%_20%]"
+                className="w-full h-full object-cover object-[76%_56%]"
               />
             )}
           </div>
         </div>
 
-        {/* Desktop Layer 1: Left-edge gradient & bottom baseline scrim with light transparent header veil */}
+        {/* Desktop Layer 1: Left-edge emerald scrim over text column + light transparent header veil */}
         <div
           aria-hidden="true"
           className="hidden lg:block absolute inset-0 z-[2] pointer-events-none"
           style={{
             background:
-              'linear-gradient(90deg, #0B2A1C 0%, rgba(11, 42, 28, 0.92) 26%, rgba(11, 42, 28, 0.45) 50%, rgba(11, 42, 28, 0.06) 76%, rgba(11, 42, 28, 0.32) 100%)',
+              'linear-gradient(90deg, #0B2A1C 0%, rgba(11, 42, 28, 0.98) 26%, rgba(11, 42, 28, 0.84) 34%, rgba(11, 42, 28, 0.30) 49%, rgba(11, 42, 28, 0.04) 68%, rgba(11, 42, 28, 0.14) 100%)',
           }}
         />
         <div
@@ -200,7 +198,7 @@ export const Hero: React.FC<HeroProps> = ({
           className="hidden lg:block absolute inset-0 z-[2] pointer-events-none"
           style={{
             background:
-              'linear-gradient(180deg, rgba(11, 42, 28, 0.34) 0%, rgba(11, 42, 28, 0.06) 15%, rgba(11, 42, 28, 0) 48%, rgba(11, 42, 28, 0.72) 86%, #0B2A1C 100%)',
+              'linear-gradient(180deg, rgba(11, 42, 28, 0.52) 0%, rgba(11, 42, 28, 0.22) 13%, rgba(11, 42, 28, 0) 28%, rgba(11, 42, 28, 0) 64%, rgba(11, 42, 28, 0.56) 87%, #0B2A1C 100%)',
           }}
         />
 
