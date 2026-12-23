@@ -76,7 +76,7 @@ export const CampusSection: React.FC<CampusSectionProps> = ({
                 Centre
               </dt>
               <dd className="mt-1.5 text-[#14181A] leading-[1.5]">
-                Bohicon, Aplahoué
+                Bohicon, Azovè (Aplahoué)
               </dd>
             </div>
             <div>
@@ -199,7 +199,7 @@ export const CampusSection: React.FC<CampusSectionProps> = ({
                 <text x="122" y="179" textAnchor="end">Natitingou</text>
                 <text x="234" y="250">Parakou</text>
                 <text x="172" y="407" textAnchor="end">Bohicon</text>
-                <text x="144" y="427" textAnchor="end">Aplahoué</text>
+                <text x="146" y="427" textAnchor="end">Azovè (Aplahoué)</text>
                 <text x="234" y="456">Porto-Novo</text>
                 <text x="206" y="481" textAnchor="middle">Cotonou</text>
               </g>

@@ -57,7 +57,7 @@ export default function App() {
 
   // Central SPA navigation helper supporting /, /#section, /formations*, and /actualites*
   const navigateTo = useCallback(
-    (target: string) => {
+    (target: string, options?: { preserveScroll?: boolean; replace?: boolean }) => {
       setDrawerOpen(false);
 
       const hashIndex = target.indexOf('#');
@@ -84,9 +84,15 @@ export default function App() {
 
       const [pathnamePart, searchPart = ''] = target.split('?');
       const nextUrl = searchPart ? `${pathnamePart}?${searchPart}` : pathnamePart;
-      window.history.pushState({}, '', nextUrl);
+      if (options?.replace) {
+        window.history.replaceState({}, '', nextUrl);
+      } else {
+        window.history.pushState({}, '', nextUrl);
+      }
       setRoute(parseAppRoute(pathnamePart, searchPart ? `?${searchPart}` : ''));
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      if (!options?.preserveScroll) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     },
     [reducedMotion]
   );

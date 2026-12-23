@@ -31,7 +31,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   useEffect(() => {
     const onScroll = () => {
-      setIsScrolled(window.scrollY > 24);
+      setIsScrolled(window.scrollY > 140);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -162,7 +162,7 @@ export const Header: React.FC<HeaderProps> = ({
                   href={target}
                   onClick={(e) => handleNavClick(e, target)}
                   aria-current={isCurrent ? 'page' : undefined}
-                  className="nav-link-underline text-[15px] font-medium text-[#F6F3EC] hover:text-white whitespace-nowrap shrink-0 py-2 focus-ring-dark"
+                  className="nav-link-underline text-[15px] font-medium text-[#F6F3EC] hover:text-white whitespace-nowrap shrink-0 py-2 focus-ring-dark [text-shadow:0_1px_10px_rgba(11,42,28,0.65)]"
                   style={{
                     animation: `hero-fade-in 300ms var(--ease-sceau) ${idx * 60}ms both`,
                     transitionProperty: 'color',
@@ -192,7 +192,7 @@ export const Header: React.FC<HeaderProps> = ({
               aria-label={content.openMenuLabel}
               aria-expanded={drawerOpen}
               aria-controls="mobile-nav-drawer"
-              className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-[#F6F3EC] hover:bg-[#F6F3EC]/12 cursor-pointer focus-ring-dark"
+              className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded text-[#F6F3EC] hover:bg-[#F6F3EC]/12 cursor-pointer focus-ring-dark drop-shadow-[0_1px_6px_rgba(11,42,28,0.75)]"
               style={{ transitionProperty: 'background-color', transitionDuration: '200ms' }}
             >
               <Menu className="w-6 h-6" aria-hidden="true" />

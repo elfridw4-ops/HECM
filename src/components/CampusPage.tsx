@@ -378,9 +378,13 @@ export const CampusPage: React.FC<CampusPageProps> = ({
 
                         <div className="sm:text-right text-[14px] text-[#4A524E]">
                           <p>{item.address}</p>
-                          {item.phone && (
+                          {item.phone ? (
                             <p className="mt-0.5 tabular-nums text-[#00743A] font-medium">
                               {item.phone}
+                            </p>
+                          ) : (
+                            <p className="mt-0.5 text-[13px] text-[#4A524E]">
+                              {item.statusNote}
                             </p>
                           )}
                         </div>
@@ -471,7 +475,7 @@ export const CampusPage: React.FC<CampusPageProps> = ({
                     <text x="122" y="179" textAnchor="end">Natitingou</text>
                     <text x="234" y="250">Parakou</text>
                     <text x="172" y="407" textAnchor="end">Bohicon</text>
-                    <text x="144" y="427" textAnchor="end">Aplahoué</text>
+                    <text x="146" y="427" textAnchor="end">Azovè (Aplahoué)</text>
                     <text x="234" y="456">Porto-Novo</text>
                     <text x="206" y="481" textAnchor="middle">Cotonou</text>
                   </g>
@@ -534,6 +538,15 @@ export const CampusPage: React.FC<CampusPageProps> = ({
                   <p className="mt-1 text-[14px] text-[#4A524E]">
                     {activeCampus.address}
                   </p>
+                  {activeCampus.phone ? (
+                    <p className="mt-1 text-[13px] tabular-nums font-medium text-[#00743A]">
+                      {activeCampus.phone}
+                    </p>
+                  ) : (
+                    <p className="mt-1 text-[13px] text-[#4A524E]">
+                      {activeCampus.statusNote}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>

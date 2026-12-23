@@ -194,7 +194,7 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
         {/* Concise Editorial Strip redirecting full official reports to /international & /campus */}
         <div className="mt-10 pt-7 border-t border-[#14181A]/12 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <p className="text-[15px] text-[#4A524E] max-w-[60ch]">
-            Les reportages officiels (mobilité 1‑2‑1 Chine et laboratoire LACQE) ainsi que la galerie complète des 10 campus sont disponibles sur nos pages dédiées.
+            Les reportages officiels ainsi que la galerie complète des 10 campus sont disponibles sur nos pages dédiées.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 shrink-0 text-[15px]">
             <a

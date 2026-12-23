@@ -1,21 +1,21 @@
 # HECM — École Leader
 
-> Haute École de Commerce et de Management, fondée en 1999 au Bénin par Aké Natondé. 10 campus officiels, 13 filières Licence, 7 spécialités Master, mobilité 1‑2‑1 Chine, plateforme e-learning, centre de test ICDL et membre de la CCIB.
+> Haute École de Commerce et de Management, fondée en 1999 au Bénin par Aké Natondé (« Le travail transforme l’excellence en habitude »). 10 campus officiels, 25 Licences professionnelles (14 tertiaires & 11 industrielles), 15 Masters professionnels, mobilité 1‑2‑1 Chine, plateforme e-learning (depuis le 25 avril 2020), centre de test accrédité ICDL (depuis février 2020) et membre de la CCIB.
 
 ## Coordonnées officielles
-- Siège social : 01 BP 3842 Jéricho, Cotonou, République du Bénin
-- Téléphones : +229 01 21 32 48 89 / +229 01 95 42 41 71
-- E-mail : contact@hecm-afrique.net
+- Siège social : Vons ORCA Deco Jéricho, 01 BP 3842 Cotonou, République du Bénin
+- Téléphones : +229 01 95 42 41 71 / +229 01 21 32 48 89
+- E-mail : ecoleleader@yahoo.fr / contact@hecm-afrique.net
 - Site officiel : https://www.hecm-afrique.net
-- Portail d’inscription : https://hecm.inscription.africawebstudent.org/
+- Portail d’inscription : https://hecm.inscription.africawebstudent.net/
 - Plateforme e-learning : https://www.hecm-elearning.net
 - Chaîne YouTube : https://www.youtube.com/@hecmofficiel5368
 
 ## Sections & pages dédiées
-- [Accueil & Chiffres clés](/) : 25+ années d’existence (depuis 1999), 50 000+ apprenants formés, 10 campus officiels au Bénin.
-- [Répertoire des filières & formations](/formations) : Pages dédiées pour chacune des 13 Licences professionnelles (`FCA`, `BFA`, `MCC`, `GRH`, `TL`, `EGP`, `TH`, `JL`, `AD`, `GI`, `RIT`, `CQGA`, `AB`), des 7 Masters professionnels (`Audit et Contrôle de Gestion`, `Marketing Stratégique et Publicité`, `Management des Projets`, `Administration et Gestion des Ressources Humaines`, `Banque et Assurance`, `Fiscalité`, `Génie Informatique`), de la mobilité `1‑2‑1 Chine` et de la formation à distance `hecm-elearning.net`.
-- [Passeport HECM](/#passeport) : Parcours en 4 étapes validées (Licence, Stage ou alternance, Master ou mobilité 1‑2‑1 Chine, Premier poste).
-- [Admissions](/#admissions) : Escalier d’admission en 4 étapes, droit d’inscription (35 000 F CFA) et portail d’inscription officiel.
-- [Campus](/#campus) : Jéricho (siège), Akpakpa, Abomey-Calavi, Atrokpocodji, Porto-Novo, Bohicon, Aplahoué, Parakou, Natitingou et Kandi.
+- [Accueil & Chiffres clés](/) : 25+ années d’existence (depuis 1999), 50 000+ apprenants formés, 10 campus officiels au Bénin, 40 filières Licence (25) et Master (15).
+- [Répertoire des filières & formations](/formations) : 25 Licences professionnelles (14 tertiaires : `FCA`, `BFA`, `MCC`, `GRH`, `TL`, `EGP`, `TH`, `JL`, `AD`, `SJP`, `SE`, `GCL`, `GPM`, `RI` ; 11 industrielles : `GI`, `RIT`, `SSI`, `CQGA`, `AB`, `GC`, `GT`, `GEER`, `EA`, `HR`, `FC`), 15 Masters (`M-ACG`, `M-MSP`, `M-MP`, `M-GRH`, `M-BA`, `M-FISC`, `M-GI`, `M-TOUR`, `M-DA`, `M-SE`, `M-GCL`, `M-GPM`, `M-JL`, `M-TL`, `M-AB`), mobilité `1‑2‑1 Chine` et formation à distance `hecm-elearning.net`.
+- [Admissions, Scolarité & Calendrier 2026–2027](/admissions) : Droits d’inscription (35 000 F CFA ; 65 000 F en Hôtellerie-Restauration, Eau & Assainissement, Analyses Biomédicales ; 85 000 F en Génie Civil & Géomètre Topographe), barèmes L1/L2, L3 et M1/M2 en 3 tranches (à l’inscription, 02 décembre, 02 février) et calendrier officiel des rentrées 2026–2027.
+- [Passeport HECM](/international) : Parcours en 4 étapes validées (Licence, Stage ou alternance, Master ou mobilité 1‑2‑1 Chine, Premier poste).
+- [Campus](/campus) : Jéricho (siège), Akpakpa, Abomey-Calavi (`+229 01 63 63 05 49 / 95 15 77 07`), Atrokpocodji, Porto-Novo, Bohicon, Azovè / Aplahoué (`+229 01 63 63 05 42`), Parakou, Natitingou et Kandi.
 - [Voix de l’école](/#voix) : Vidéos officielles YouTube en lecture protégée au clic.
 - [Journal & Actualités](/actualites) : Dépêches officielles, vie étudiante et partenariats de HECM — École Leader.

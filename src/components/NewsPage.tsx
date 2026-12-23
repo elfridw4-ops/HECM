@@ -686,7 +686,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                   Rejoindre l’École Leader
                 </h2>
                 <p className="text-[15px] leading-[1.55] text-[#F6F3EC]/82">
-                  Comparez les 13 Licences, 7 Masters et nos 10 campus au Bénin ou déposez votre demande de pré-inscription en ligne.
+                  Comparez les 25 Licences, 15 Masters et nos 10 campus au Bénin ou déposez votre demande de pré-inscription en ligne.
                 </p>
                 <div className="pt-1 flex flex-col gap-2.5">
                   <button

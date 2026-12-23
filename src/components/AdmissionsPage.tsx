@@ -8,6 +8,17 @@ import {
   Phone,
 } from 'lucide-react';
 import { CampusItem, Locale, SiteContent } from '../i18n/content';
+import { FORMATIONS_CATALOG } from '../data/formationsCatalog';
+import {
+  LICENCE_L1_L2_TUITION,
+  LICENCE_L3_TUITION,
+  MASTER_TUITION,
+  OFFICIAL_LICENCE_DOSSIER,
+  OFFICIAL_MASTER_DOSSIER,
+  REGISTRATION_FEE_TIERS,
+  RENTREE_CALENDAR_2026_2027,
+  TUITION_TRANCHE_DEADLINES,
+} from '../data/tuitionSchedule';
 import {
   EnrolmentFormValues,
   FormFieldErrors,
@@ -25,19 +36,8 @@ interface AdmissionsPageProps {
   onNotify: (message: string) => void;
 }
 
-const LICENCE_DOCUMENTS = [
-  'Copie légalisée du Baccalauréat ou attestation de réussite',
-  'Relevé de notes officiel du Baccalauréat',
-  'Acte de naissance et pièce d’identité en cours de validité',
-  'Quatre photos d’identité récentes sur fond uni',
-];
-
-const MASTER_DOCUMENTS = [
-  'Copie légalisée de la Licence (BAC+3) ou diplôme équivalent reconnu',
-  'Relevés de notes des semestres de Licence (L1 à L3)',
-  'Curriculum vitae actualisé et lettre de motivation professionnelle',
-  'Acte de naissance, pièce d’identité et photos d’identité récentes',
-];
+const LICENCE_DOCUMENTS = OFFICIAL_LICENCE_DOSSIER;
+const MASTER_DOCUMENTS = OFFICIAL_MASTER_DOSSIER;
 
 export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
   locale,
@@ -133,7 +133,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
 
             <p className="mt-7 inline-flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#00743A]">
               <span className="inline-block w-8 h-px bg-[#00743A]" aria-hidden="true" />
-              <span>Admissions & inscriptions · Rentrée 2026</span>
+              <span>Admissions &amp; inscriptions · Année 2026–2027</span>
             </p>
 
             <h1 className="mt-4 font-display text-[clamp(2.5rem,4.4vw,4.15rem)] leading-[1.06] tracking-[-0.015em] text-[#14181A] [text-wrap:balance]">
@@ -150,18 +150,18 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
             <div className="mt-7 pt-5 border-t border-[#14181A]/12 flex flex-wrap gap-x-8 gap-y-3 text-[15px]">
               <div>
                 <p className="text-[12px] uppercase tracking-[0.07em] text-[#4A524E]">
-                  Droit d’inscription
+                  Droits d’inscription
                 </p>
                 <p className="mt-0.5 font-semibold text-[#14181A] tabular-nums">
-                  35 000 F CFA
+                  35 000 F CFA (65k / 85k selon filière)
                 </p>
               </div>
               <div>
                 <p className="text-[12px] uppercase tracking-[0.07em] text-[#4A524E]">
-                  Scolarité Licence (indicative)
+                  Scolarité L1 &amp; L2 officielle
                 </p>
                 <p className="mt-0.5 font-semibold text-[#14181A] tabular-nums">
-                  415 000 – 436 000 F CFA / an
+                  365 000 – 440 000 F CFA / an
                 </p>
               </div>
             </div>
@@ -223,7 +223,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
               </h2>
             </div>
             <p className="text-[15px] text-[#4A524E] max-w-[44ch]">
-              Les dates exactes de rentrée et les modalités d’échelonnement sont confirmées par la scolarité selon votre filière et votre campus.
+              Calendrier officiel de rentrée 2026–2027 et règlement échelonné en trois tranches : à l’inscription, 02 décembre et 02 février.
             </p>
           </div>
 
@@ -251,78 +251,227 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                     onClick={(e) => handleNavClick(e, '/formations')}
                     className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#00743A] hover:text-[#00552B] underline-offset-4 hover:underline focus-ring-light rounded-sm self-start"
                   >
-                    <span>Explorer les 22 filières</span>
+                    <span>Explorer les {FORMATIONS_CATALOG.length} filières</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </a>
                 )}
               </li>
             ))}
           </ol>
+
+          {/* Official 2026-2027 Intake Calendar from Headquarters Brochure */}
+          <div className="mt-14 pt-12 border-t border-[#14181A]/12">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00743A]">
+                  Année académique 2026–2027
+                </p>
+                <h3 className="mt-1 font-display text-[28px] lg:text-[32px] leading-[1.15] text-[#14181A]">
+                  Calendrier officiel de rentrée
+                </h3>
+              </div>
+              <p className="text-[14px] text-[#4A524E]">
+                Direction Générale HECM · Le travail transforme l’excellence en habitude
+              </p>
+            </div>
+
+            <dl className="mt-6 bg-[#F6F3EC] border border-[#14181A]/12 rounded-sm divide-y divide-[#14181A]/10">
+              {RENTREE_CALENDAR_2026_2027.map((item) => (
+                <div
+                  key={item.id}
+                  className="px-5 py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-baseline"
+                >
+                  <dt
+                    className={`md:col-span-4 text-[15px] font-semibold tabular-nums ${
+                      item.highlight ? 'text-[#B5121B]' : 'text-[#0B2A1C]'
+                    }`}
+                  >
+                    {item.dateLabel}
+                  </dt>
+                  <dd className="md:col-span-5 text-[15px] font-medium text-[#14181A]">
+                    {item.audience}
+                  </dd>
+                  <dd className="md:col-span-3 text-[14px] text-[#4A524E] md:text-right">
+                    {item.modality}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </section>
 
-      {/* BAND 3 — Tuition & Documents comparison in 2 columns (Vert Nuit / Ivoire) */}
-      <section aria-labelledby="fees-heading" className="bg-[#F6F3EC] py-20 px-[4.4%] border-b border-[#14181A]/10">
+      {/* BAND 3 — Official Tuition Schedule & Documents (Vert Nuit / Ivoire) */}
+      <section
+        id="scolarite-officielle"
+        aria-labelledby="fees-heading"
+        className="bg-[#F6F3EC] py-20 px-[4.4%] border-b border-[#14181A]/10"
+      >
         <div className="max-w-[1320px] mx-auto">
-          <div className="max-w-[680px]">
+          <div className="max-w-[760px]">
             <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#00743A]">
-              Frais & pièces à fournir
+              Barème officiel du siège &amp; pièces à fournir
             </p>
             <h2
               id="fees-heading"
               className="mt-2 font-display text-[clamp(2rem,3.2vw,3rem)] leading-[1.12] tracking-[-0.015em] text-[#14181A]"
             >
-              Transparence des coûts selon le cycle.
+              Scolarité détaillée par niveau, régime et tranches.
             </h2>
             <p className="mt-3 text-[17px] leading-[1.6] text-[#4A524E]">
-              Les montants indiqués sont fournis à titre indicatif sur la base des informations publiées par HECM et doivent être confirmés auprès de la scolarité du siège.
+              Tarifs officiels en F CFA (hors droit d’inscription) réglables en trois tranches :{' '}
+              <strong className="font-semibold text-[#14181A]">
+                {TUITION_TRANCHE_DEADLINES.join(' · ')}
+              </strong>
+              .
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Official Registration Fee Tiers */}
+          <div className="mt-8 bg-white border border-[#14181A]/14 rounded-sm p-6">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00743A]">
+              Droits d’inscription (selon la filière)
+            </p>
+            <dl className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+              {REGISTRATION_FEE_TIERS.map((tier) => (
+                <div
+                  key={tier.formatted}
+                  className="pt-3 border-t border-[#14181A]/12"
+                >
+                  <dt className="font-display text-[28px] leading-none text-[#14181A] tabular-nums">
+                    {tier.formatted}
+                  </dt>
+                  <dd className="mt-2 text-[14px] leading-[1.5] text-[#4A524E]">
+                    {tier.scopeLabel}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Licence card (Vert Nuit) */}
-            <article className="bg-[#0B2A1C] text-[#F6F3EC] rounded-sm p-8 lg:p-10 flex flex-col justify-between">
+            <article className="bg-[#0B2A1C] text-[#F6F3EC] rounded-sm p-7 lg:p-9 flex flex-col justify-between">
               <div>
                 <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00A54F]">
-                  Premier cycle · 13 filières officielles
+                  Premier cycle · 25 Licences (Tertiaires &amp; Industrielles)
                 </p>
                 <h3 className="mt-2 font-display text-[34px] leading-[1.1] text-[#F6F3EC]">
-                  Licence (BAC+3)
+                  Licences Professionnelles (BAC+3)
                 </h3>
-                <p className="mt-3 text-[16px] leading-[1.6] text-[#F6F3EC]/85">
-                  3 ans en présentiel (cours du jour ou du soir) ou à distance via la plateforme officielle e-learning.
+                <p className="mt-3 text-[14px] leading-[1.55] text-[#F6F3EC]/82">
+                  Accès ouvert à toutes les séries du Baccalauréat : les séries recommandées par filière ne sont pas exclusives (y compris en informatique/SSI ou technique), dès lors que l’étudiant assume les prérequis manquants et la charge de travail supplémentaire.
                 </p>
 
-                <dl className="mt-7 divide-y divide-[#F6F3EC]/14 border-t border-b border-[#F6F3EC]/14 text-[15px]">
-                  <div className="py-3.5 flex items-baseline justify-between gap-4">
-                    <dt className="text-[#F6F3EC]/80">Droit d’inscription</dt>
-                    <dd className="font-semibold text-[#F6F3EC] tabular-nums">35 000 F CFA</dd>
-                  </div>
-                  <div className="py-3.5 flex items-baseline justify-between gap-4">
-                    <dt className="text-[#F6F3EC]/80">Scolarité annuelle indicative</dt>
-                    <dd className="font-semibold text-[#F6F3EC] tabular-nums text-right">
-                      415 000 – 436 000 F CFA
-                    </dd>
-                  </div>
-                  <div className="py-3.5 flex items-baseline justify-between gap-4">
-                    <dt className="text-[#F6F3EC]/80">Certification intégrée</dt>
-                    <dd className="font-medium text-[#F6F3EC] text-right">Centre de test ICDL</dd>
-                  </div>
-                </dl>
+                {/* L1 & L2 table */}
+                <h4 className="mt-6 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00A54F]">
+                  Licences 1re &amp; 2e années (L1 &amp; L2)
+                </h4>
+                <div className="mt-3 overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-[14px] tabular-nums">
+                    <thead>
+                      <tr className="border-b border-[#F6F3EC]/20 text-[12px] text-[#F6F3EC]/70">
+                        <th className="py-2 pr-3 font-medium">Filière / régime</th>
+                        <th className="py-2 px-2 font-medium text-right">Total</th>
+                        <th className="py-2 px-2 font-medium text-right">Inscr.</th>
+                        <th className="py-2 px-2 font-medium text-right">02 déc.</th>
+                        <th className="py-2 pl-2 font-medium text-right">02 fév.</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#F6F3EC]/12">
+                      {LICENCE_L1_L2_TUITION.map((row) => (
+                        <tr key={row.id}>
+                          <td className="py-2.5 pr-3">
+                            <span className="block font-medium text-[#F6F3EC]">
+                              {row.label.replace('Licence 1 & 2 · ', '')}
+                            </span>
+                            <span className="block text-[12px] text-[#F6F3EC]/70">
+                              {row.sublabel}
+                            </span>
+                          </td>
+                          <td className="py-2.5 px-2 text-right font-semibold text-white whitespace-nowrap">
+                            {row.annualFormatted.replace(' F CFA', ' F')}
+                          </td>
+                          <td className="py-2.5 px-2 text-right text-[#F6F3EC]/85 whitespace-nowrap">
+                            {row.tranchesFormatted[0]}
+                          </td>
+                          <td className="py-2.5 px-2 text-right text-[#F6F3EC]/85 whitespace-nowrap">
+                            {row.tranchesFormatted[1]}
+                          </td>
+                          <td className="py-2.5 pl-2 text-right text-[#F6F3EC]/85 whitespace-nowrap">
+                            {row.tranchesFormatted[2]}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* L3 table */}
+                <h4 className="mt-7 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00A54F]">
+                  Licences 3e année (L3 · Anciens &amp; Nouveaux étudiants)
+                </h4>
+                <div className="mt-3 overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-[14px] tabular-nums">
+                    <thead>
+                      <tr className="border-b border-[#F6F3EC]/20 text-[12px] text-[#F6F3EC]/70">
+                        <th className="py-2 pr-3 font-medium">Statut &amp; filière</th>
+                        <th className="py-2 px-2 font-medium text-right">Total</th>
+                        <th className="py-2 px-2 font-medium text-right">Inscr.</th>
+                        <th className="py-2 px-2 font-medium text-right">02 déc.</th>
+                        <th className="py-2 pl-2 font-medium text-right">02 fév.</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#F6F3EC]/12">
+                      {LICENCE_L3_TUITION.map((row) => (
+                        <tr key={row.id}>
+                          <td className="py-2.5 pr-3">
+                            <span className="block font-medium text-[#F6F3EC]">
+                              {row.sublabel}
+                            </span>
+                            <span className="block text-[12px] text-[#F6F3EC]/70">
+                              {row.label.replace('Licence 3 · ', '')}
+                            </span>
+                          </td>
+                          <td className="py-2.5 px-2 text-right font-semibold text-white whitespace-nowrap">
+                            {row.annualFormatted.replace(' F CFA', ' F')}
+                          </td>
+                          <td className="py-2.5 px-2 text-right text-[#F6F3EC]/85 whitespace-nowrap">
+                            {row.tranchesFormatted[0]}
+                          </td>
+                          <td className="py-2.5 px-2 text-right text-[#F6F3EC]/85 whitespace-nowrap">
+                            {row.tranchesFormatted[1]}
+                          </td>
+                          <td className="py-2.5 pl-2 text-right text-[#F6F3EC]/85 whitespace-nowrap">
+                            {row.tranchesFormatted[2]}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
 
                 <h4 className="mt-7 text-[13px] font-semibold uppercase tracking-[0.07em] text-[#F6F3EC]/80">
-                  Pièces du dossier
+                  Dossier d’inscription Licence
                 </h4>
-                <ul className="mt-3.5 space-y-2.5 text-[15px] leading-[1.5] text-[#F6F3EC]/90">
-                  {LICENCE_DOCUMENTS.map((doc) => (
-                    <li key={doc} className="flex items-start gap-2.5">
-                      <span
-                        className="mt-2 w-1.5 h-1.5 rounded-full bg-[#00A54F] shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{doc}</span>
-                    </li>
-                  ))}
+                <ul className="mt-3.5 space-y-2.5 text-[14px] leading-[1.55] text-[#F6F3EC]/90">
+                  {LICENCE_DOCUMENTS.map((doc) => {
+                    const isOptional = doc.includes('facultatif');
+                    return (
+                      <li
+                        key={doc}
+                        className={`flex items-start gap-2.5 ${isOptional ? 'text-[#F6F3EC]/65' : ''}`}
+                      >
+                        <span
+                          className={`mt-2 w-1.5 h-1.5 rounded-full shrink-0 ${
+                            isOptional ? 'bg-[#F6F3EC]/40' : 'bg-[#00A54F]'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span>{doc}</span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
 
@@ -339,57 +488,104 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                   onClick={(e) => handleNavClick(e, '/formations?cycle=Licence+%28BAC%2B3%29')}
                   className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#F6F3EC] hover:text-white underline-offset-4 hover:underline focus-ring-dark"
                 >
-                  <span>Voir les 13 filières</span>
+                  <span>Voir les 25 Licences</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
             </article>
 
             {/* Master & Mobilité card (White/Ivoire hairline) */}
-            <article className="bg-white border border-[#14181A]/14 rounded-sm p-8 lg:p-10 flex flex-col justify-between">
+            <article className="bg-white border border-[#14181A]/14 rounded-sm p-7 lg:p-9 flex flex-col justify-between">
               <div>
                 <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00743A]">
-                  Second cycle · 7 spécialités vérifiées
+                  Second cycle · 15 spécialités vérifiées
                 </p>
                 <h3 className="mt-2 font-display text-[34px] leading-[1.1] text-[#14181A]">
-                  Master (BAC+5)
+                  Masters (BAC+5)
                 </h3>
-                <p className="mt-3 text-[16px] leading-[1.6] text-[#4A524E]">
-                  2 ans de spécialisation professionnelle en présentiel du soir ou e-learning, encadrés par des docteurs permanents.
+                <p className="mt-3 text-[15px] leading-[1.6] text-[#4A524E]">
+                  2 ans en cours du soir ou e-learning (Analyses Biomédicales également en cours du jour). Droit d’inscription de 35 000 F CFA (65 000 F CFA en Analyses Biomédicales).
                 </p>
 
-                <dl className="mt-7 divide-y divide-[#14181A]/10 border-t border-b border-[#14181A]/10 text-[15px]">
-                  <div className="py-3.5 flex items-baseline justify-between gap-4">
-                    <dt className="text-[#4A524E]">Droit d’inscription</dt>
-                    <dd className="font-semibold text-[#14181A] tabular-nums">À confirmer</dd>
-                  </div>
-                  <div className="py-3.5 flex items-baseline justify-between gap-4">
-                    <dt className="text-[#4A524E]">Scolarité & échelonnement</dt>
-                    <dd className="font-semibold text-[#14181A] text-right">
-                      Selon spécialité choisie
+                <h4 className="mt-6 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00743A]">
+                  Scolarité Masters 1 &amp; 2 (Anciens &amp; Nouveaux étudiants)
+                </h4>
+                <div className="mt-3 overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-[14px] tabular-nums">
+                    <thead>
+                      <tr className="border-b border-[#14181A]/16 text-[12px] text-[#4A524E]">
+                        <th className="py-2 pr-3 font-medium">Année &amp; statut</th>
+                        <th className="py-2 px-2 font-medium text-right">Total</th>
+                        <th className="py-2 px-2 font-medium text-right">Inscr.</th>
+                        <th className="py-2 px-2 font-medium text-right">02 déc.</th>
+                        <th className="py-2 pl-2 font-medium text-right">02 fév.</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#14181A]/10">
+                      {MASTER_TUITION.map((row) => (
+                        <tr key={row.id}>
+                          <td className="py-3 pr-3">
+                            <span className="block font-medium text-[#14181A]">
+                              {row.label}
+                            </span>
+                            <span className="block text-[12px] text-[#4A524E]">
+                              {row.sublabel}
+                            </span>
+                          </td>
+                          <td className="py-3 px-2 text-right font-semibold text-[#0B2A1C] whitespace-nowrap">
+                            {row.annualFormatted.replace(' F CFA', ' F')}
+                          </td>
+                          <td className="py-3 px-2 text-right text-[#4A524E] whitespace-nowrap">
+                            {row.tranchesFormatted[0]}
+                          </td>
+                          <td className="py-3 px-2 text-right text-[#4A524E] whitespace-nowrap">
+                            {row.tranchesFormatted[1]}
+                          </td>
+                          <td className="py-3 pl-2 text-right text-[#4A524E] whitespace-nowrap">
+                            {row.tranchesFormatted[2]}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <dl className="mt-6 divide-y divide-[#14181A]/10 border-t border-b border-[#14181A]/10 text-[14px]">
+                  <div className="py-3 flex items-baseline justify-between gap-4">
+                    <dt className="text-[#4A524E]">Certification numérique</dt>
+                    <dd className="font-medium text-[#14181A] text-right">
+                      Centre de test ICDL accrédité (depuis fév. 2020)
                     </dd>
                   </div>
-                  <div className="py-3.5 flex items-baseline justify-between gap-4">
-                    <dt className="text-[#4A524E]">Formule internationale</dt>
+                  <div className="py-3 flex items-baseline justify-between gap-4">
+                    <dt className="text-[#4A524E]">Suivi numérique étudiant</dt>
                     <dd className="font-medium text-[#14181A] text-right">
-                      Mobilité 1‑2‑1 Chine (Shandong)
+                      Application AfricaWebStudent &amp; GestStudent
                     </dd>
                   </div>
                 </dl>
 
                 <h4 className="mt-7 text-[13px] font-semibold uppercase tracking-[0.07em] text-[#4A524E]">
-                  Pièces du dossier
+                  Pièces du dossier Master
                 </h4>
-                <ul className="mt-3.5 space-y-2.5 text-[15px] leading-[1.5] text-[#14181A]">
-                  {MASTER_DOCUMENTS.map((doc) => (
-                    <li key={doc} className="flex items-start gap-2.5">
-                      <span
-                        className="mt-2 w-1.5 h-1.5 rounded-full bg-[#00743A] shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{doc}</span>
-                    </li>
-                  ))}
+                <ul className="mt-3.5 space-y-2.5 text-[14px] leading-[1.55] text-[#14181A]">
+                  {MASTER_DOCUMENTS.map((doc) => {
+                    const isOptional = doc.includes('facultatif');
+                    return (
+                      <li
+                        key={doc}
+                        className={`flex items-start gap-2.5 ${isOptional ? 'text-[#4A524E]' : ''}`}
+                      >
+                        <span
+                          className={`mt-2 w-1.5 h-1.5 rounded-full shrink-0 ${
+                            isOptional ? 'bg-[#14181A]/35' : 'bg-[#00743A]'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span>{doc}</span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
 
@@ -406,7 +602,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                   onClick={(e) => handleNavClick(e, '/formations?cycle=Master+%28BAC%2B5%29')}
                   className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#00743A] hover:text-[#00552B] underline-offset-4 hover:underline focus-ring-light"
                 >
-                  <span>Voir les 7 spécialités</span>
+                  <span>Voir les 15 spécialités</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>

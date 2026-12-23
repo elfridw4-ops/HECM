@@ -85,14 +85,16 @@ export function buildRouteSeoMetadata(params: {
 }): RouteSeoMetadata {
   const { route, content, formations } = params;
 
+  const licenceCount = formations.filter((f) => f.cycle === 'Licence (BAC+3)').length;
+  const masterCount = formations.filter((f) => f.cycle === 'Master (BAC+5)').length;
+
   let title = content.meta.title;
   let description = content.meta.description;
   let canonicalPath = '/';
   let robots = 'index, follow, max-image-preview:large, max-snippet:-1';
   let ogType: 'website' | 'article' = 'website';
   let ogImagePath = DEFAULT_OG_IMAGE_PATH;
-  let ogImageAlt =
-    'HECM — École Leader : Commencez ici. Continuez partout. 10 campus au Bénin, 13 Licences et 7 Masters.';
+  let ogImageAlt = `HECM — École Leader : Commencez ici. Continuez partout. 10 campus au Bénin, ${licenceCount} Licences et ${masterCount} Masters.`;
   let articleMeta: RouteSeoMetadata['articleMeta'] = null;
   let breadcrumbItems: Array<{ name: string; path: string }> | null = null;
   let routeJsonLd: Record<string, unknown> | null = null;
@@ -104,21 +106,20 @@ export function buildRouteSeoMetadata(params: {
 
     canonicalPath = buildFormationsUrl(undefined, route.cycle, route.domain);
     ogImagePath = '/assets/campus/abomey-calavi.jpg';
-    ogImageAlt = 'Campus HECM Abomey-Calavi — Répertoire des 22 filières Licence et Master';
+    ogImageAlt = `Campus HECM Abomey-Calavi — Répertoire des ${formations.length} filières Licence et Master`;
 
     if (cycleFilter && domainFilter) {
       title = `${cycleFilter} · ${domainFilter} | Formations HECM`;
       description = `Découvrez nos parcours ${cycleFilter} en ${domainFilter} à HECM Bénin : conditions d’accès, débouchés et pré-inscription en ligne.`;
     } else if (cycleFilter) {
       title = `${cycleFilter} | Filières & Formations HECM`;
-      description = `Consultez le répertoire officiel HECM pour le cycle ${cycleFilter} : programmes LMD (MESRS / CAMES), campus et frais indicatifs.`;
+      description = `Consultez le répertoire officiel HECM pour le cycle ${cycleFilter} : programmes LMD (MESRS / CAMES), campus et barème officiel.`;
     } else if (domainFilter) {
       title = `${domainFilter} | Filières & Formations HECM`;
       description = `Toutes les formations HECM dans le domaine ${domainFilter} en Licence (BAC+3) et Master (BAC+5) sur nos 10 campus au Bénin.`;
     } else {
-      title = 'Filières & Formations HECM | 13 Licences & 7 Masters';
-      description =
-        '13 Licences professionnelles, 7 Masters, mobilité 1‑2‑1 Chine et formation à distance sur hecm-elearning.net et nos 10 campus au Bénin.';
+      title = `Filières & Formations HECM | ${licenceCount} Licences & ${masterCount} Masters`;
+      description = `${licenceCount} Licences professionnelles, ${masterCount} Masters, mobilité 1‑2‑1 Chine et formation à distance sur hecm-elearning.net et nos 10 campus au Bénin.`;
     }
 
     breadcrumbItems = [
@@ -186,9 +187,9 @@ export function buildRouteSeoMetadata(params: {
     }
   } else if (route.view === 'admissions') {
     canonicalPath = '/admissions';
-    title = 'Admissions & Pré-inscription | HECM — École Leader';
+    title = 'Admissions, Scolarité & Calendrier 2026–2027 | HECM — École Leader';
     description =
-      'Quatre étapes simples, droit d’inscription de 35 000 F CFA, pièces justificatives et pré-inscription en ligne sur les 10 campus HECM.';
+      'Calendrier officiel de rentrée 2026–2027, droits d’inscription (35 000 à 85 000 F CFA), barèmes L1/L2, L3 et Master M1/M2 en 3 tranches et pièces justificatives.';
     ogImagePath = '/assets/passeport/etape-04-carriere.jpg';
     ogImageAlt = 'Cérémonie académique HECM — Admissions et rentrée universitaire';
 

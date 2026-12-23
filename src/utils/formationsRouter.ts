@@ -29,14 +29,65 @@ export function getFormationDomains(tracks: readonly FormationTrack[]): string[]
   return domains;
 }
 
-/** Normalize string for accent- and case-insensitive matching */
+/** Normalize string for accent-, punctuation-, and case-insensitive matching */
 function normalizeSearchText(value: string): string {
   return value
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
+    .replace(/[-_/'’&]+/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
 }
+
+/**
+ * Domain synonyms and career keywords for tracks whose official degree title
+ * uses a broader or institutional name (e.g. "cybersecurite" -> SSI / RIT).
+ */
+const FORMATION_DOMAIN_KEYWORDS: Record<string, string> = {
+  'licence-fca': 'comptable expert comptable audit finance tresorerie fiscalite syscohada',
+  'licence-bfa': 'banque finance assurance microfinance credit bourse sfd',
+  'licence-mcc': 'marketing digital communication publicite commerce vente negociation',
+  'licence-grh': 'rh ressources humaines paie recrutement personnel management social',
+  'licence-egp': 'entrepreneuriat creation entreprise projet startup business plan',
+  'licence-tl': 'transport logistique supply chain transit douane portuaire fret',
+  'licence-th': 'tourisme agence voyages billetterie guide touristique hotellerie',
+  'licence-jl': 'journalisme presse media radio television reportage redacteur',
+  'licence-ad': 'assistant direction secretariat bureautique office manager',
+  'licence-sjp': 'droit juridique juriste sciences politiques avocat notaire ohada',
+  'licence-se': 'economie econometrie macroeconomie statistiques developpement',
+  'licence-gcl': 'mairie commune collectivite territoriale decentralisation',
+  'licence-gpm': 'marches publics appels offres commande publique achats dao',
+  'licence-ri': 'relations internationales diplomatie ong cooperation internationale ambassade',
+  'licence-gi': 'developpement programmation code informatique logiciel web mobile fullstack data base de donnees',
+  'licence-rit': 'reseaux telecommunications telecom internet fibre cisco cloud infrastructure cybersecurite',
+  'licence-ssi': 'cybersecurite cyber securite informatique cyberdefense hacking ethique pentest soc cryptographie pare feu',
+  'licence-genie-civil': 'btp batiment construction travaux publics chantier route pont architecture',
+  'licence-geometre-topographe': 'geometre topographie cadastre foncier cartographie sig arpenteur',
+  'licence-geer': 'energie renouvelable solaire photovoltaique electricite electrotechnique',
+  'licence-ea': 'eau assainissement hydraulique forage environnement traitement hygiene',
+  'licence-hr': 'hotellerie restauration cuisine gastronomie service chef hebergement',
+  'licence-fc': 'froid climatisation frigorifique hvac thermique maintenance',
+  'licence-cqga': 'controle qualite agroalimentaire alimentation haccp norme laboratoire nutrition',
+  'licence-ab': 'analyses biomedicales biologie medicale sante laboratoire sang diagnostic',
+  'master-audit-controle-gestion': 'audit controle de gestion finance comptable commissaire aux comptes',
+  'master-fiscalite': 'fiscalite impots douane droit fiscal conseil dgi',
+  'master-marketing-publicite': 'marketing digital communication publicite marque chef de produit',
+  'master-management-projets': 'gestion de projet chef de projet pmo ong suivi evaluation',
+  'master-grh': 'rh directeur ressources humaines talent paie droit social',
+  'master-banque-assurance': 'banque assurance risque finance gestion actifs bceao',
+  'master-droit-affaires': 'droit des affaires juriste entreprise ohada contrats arbitrage',
+  'master-sciences-economiques': 'economie politique economique econometrie recherche statistique',
+  'master-gestion-collectivites-locales': 'mairie commune collectivite territoriale administration publique',
+  'master-passation-marches': 'marches publics prmp appel offres achats commande publique',
+  'master-genie-informatique': 'genie informatique ingenierie logicielle intelligence artificielle ia data science cloud devops cybersecurite',
+  'master-tourisme': 'tourisme hotellerie patrimoine accueil tourisme durable',
+  'master-journalisme': 'journalisme grand reporter media redaction investigation presse',
+  'master-transport-logistique': 'transport logistique supply chain portuaire douane maritime',
+  'master-analyses-biomedicales': 'biologie medicale analyses biomedicales laboratoire sante iso 15189',
+  'mobilite-shandong-1-2-1': 'chine shandong mobilite internationale robotique bourse informatique',
+  'e-learning-hecm': 'elearning e learning foad cours en ligne distance numerique icdl',
+};
 
 /** Filter filières by cycle and/or academic domain */
 export function filterFormationsCatalog(
@@ -53,7 +104,7 @@ export function filterFormationsCatalog(
   });
 }
 
-/** Filter filières by cycle, domain, and optional instant text query */
+/** Filter filières by cycle, domain, and instant text query across all academic fields & keywords */
 export function searchFormationsCatalog(
   tracks: readonly FormationTrack[],
   cycle: string = ALL_FORMATIONS_CYCLE,
@@ -64,11 +115,31 @@ export function searchFormationsCatalog(
   const needle = normalizeSearchText(query);
   if (!needle) return byMeta;
 
+  const tokens = needle.split(' ').filter(Boolean);
+
   return byMeta.filter((track) => {
+    const pillarsText = track.curriculumPillars
+      .map((pillar) => `${pillar.title} ${pillar.topics.join(' ')}`)
+      .join(' ');
+    const keywordsText = FORMATION_DOMAIN_KEYWORDS[track.slug] ?? '';
     const haystack = normalizeSearchText(
-      `${track.code} ${track.title} ${track.domain} ${track.cycle} ${track.excerpt}`
+      [
+        track.code,
+        track.title,
+        track.domain,
+        track.cycle,
+        track.excerpt,
+        track.schedule,
+        track.imageCaption,
+        track.overview.join(' '),
+        pillarsText,
+        track.debouches.join(' '),
+        keywordsText,
+      ].join(' ')
     );
-    return haystack.includes(needle);
+
+    if (haystack.includes(needle)) return true;
+    return tokens.every((token) => haystack.includes(token));
   });
 }
 

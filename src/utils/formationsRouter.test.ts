@@ -13,15 +13,15 @@ import {
 } from './formationsRouter';
 import { parseAppRoute } from './newsRouter';
 
-test('FORMATIONS_CATALOG includes all 13 verified Licences, 7 Masters, and 2 special tracks', () => {
+test('FORMATIONS_CATALOG includes all 25 verified Licences, 15 Masters, and 2 special tracks (42 total)', () => {
   const licences = FORMATIONS_CATALOG.filter((f) => f.cycle === 'Licence (BAC+3)');
   const masters = FORMATIONS_CATALOG.filter((f) => f.cycle === 'Master (BAC+5)');
   const mobility = FORMATIONS_CATALOG.filter((f) => f.cycle === 'Mobilité & E-learning');
 
-  assert.equal(licences.length, 13);
-  assert.equal(masters.length, 7);
+  assert.equal(licences.length, 25);
+  assert.equal(masters.length, 15);
   assert.equal(mobility.length, 2);
-  assert.equal(FORMATIONS_CATALOG.length, 22);
+  assert.equal(FORMATIONS_CATALOG.length, 42);
 
   // Verify unique slugs across full catalog
   const slugSet = new Set(FORMATIONS_CATALOG.map((f) => f.slug));
@@ -82,16 +82,17 @@ test('cycle and domain extraction + filtering work reliably', () => {
   assert.ok(domains.includes(ALL_FORMATIONS_DOMAIN));
   assert.ok(domains.includes('Gestion & Finance'));
   assert.ok(domains.includes('Sciences & Technologies'));
+  assert.ok(domains.includes('Droit, Économie & Gouvernance'));
 
   assert.equal(
     filterFormationsCatalog(FORMATIONS_CATALOG, 'Licence (BAC+3)', 'Sciences & Technologies')
       .length,
-    4
+    10
   );
   assert.equal(
     filterFormationsCatalog(FORMATIONS_CATALOG, 'Master (BAC+5)', ALL_FORMATIONS_DOMAIN)
       .length,
-    7
+    15
   );
 });
 
@@ -141,6 +142,33 @@ test('searchFormationsCatalog matches codes, titles, and unaccented queries', ()
   assert.ok(byCycleAndQuery.length >= 1);
   assert.ok(byCycleAndQuery.every((t) => t.cycle === 'Master (BAC+5)'));
 
+  const byCyber = searchFormationsCatalog(
+    FORMATIONS_CATALOG,
+    ALL_FORMATIONS_CYCLE,
+    ALL_FORMATIONS_DOMAIN,
+    'cybersecurité'
+  );
+  assert.ok(
+    byCyber.some((t) => t.slug === 'licence-ssi'),
+    'cybersecurité must return Sécurité des Systèmes Informatiques (SSI)'
+  );
+
+  const byBtp = searchFormationsCatalog(
+    FORMATIONS_CATALOG,
+    ALL_FORMATIONS_CYCLE,
+    ALL_FORMATIONS_DOMAIN,
+    'btp'
+  );
+  assert.ok(byBtp.some((t) => t.slug === 'licence-genie-civil'));
+
+  const byMultiToken = searchFormationsCatalog(
+    FORMATIONS_CATALOG,
+    ALL_FORMATIONS_CYCLE,
+    ALL_FORMATIONS_DOMAIN,
+    'reseaux cyber'
+  );
+  assert.ok(byMultiToken.some((t) => t.slug === 'licence-ssi'));
+
   const noMatch = searchFormationsCatalog(
     FORMATIONS_CATALOG,
     ALL_FORMATIONS_CYCLE,
@@ -150,7 +178,7 @@ test('searchFormationsCatalog matches codes, titles, and unaccented queries', ()
   assert.equal(noMatch.length, 0);
 });
 
-test('getVerifiedTrackEnrichment covers all 22 tracks with verified fields and valid bridge slugs', async () => {
+test('getVerifiedTrackEnrichment covers all 42 tracks with verified fields and valid bridge slugs', async () => {
   const { getVerifiedTrackEnrichment } = await import('../data/formationVerificationAddenda');
   const validSlugs = new Set(FORMATIONS_CATALOG.map((t) => t.slug));
 
@@ -196,4 +224,42 @@ test('getVerifiedTrackEnrichment covers all 22 tracks with verified fields and v
     }
   }
 });
+
+test('all 25 Licence tracks present Baccalauréat series as indicative rather than exclusive barriers', () => {
+  const licences = FORMATIONS_CATALOG.filter((f) => f.cycle === 'Licence (BAC+3)');
+  assert.equal(licences.length, 25);
+
+  for (const track of licences) {
+    assert.ok(
+      track.prerequisites.startsWith('Tout Baccalauréat'),
+      `${track.slug} should start with "Tout Baccalauréat"`
+    );
+  }
+
+  const ssi = licences.find((t) => t.slug === 'licence-ssi');
+  assert.ok(ssi);
+  assert.match(ssi.prerequisites, /littéraires/);
+});
+
+test('all 42 formation tracks have strictly unique, existing cover image files (> 10KB)', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+
+  const imagePaths = FORMATIONS_CATALOG.map((t) => t.imageSrc);
+  const uniqueImages = new Set(imagePaths);
+  assert.equal(
+    uniqueImages.size,
+    FORMATIONS_CATALOG.length,
+    'Every filière must have a distinct cover image without repetition'
+  );
+
+  for (const track of FORMATIONS_CATALOG) {
+    assert.ok(track.imageSrc.startsWith('/assets/'), `${track.slug} imageSrc should be local /assets/`);
+    const diskPath = path.join(process.cwd(), 'public', track.imageSrc);
+    assert.ok(fs.existsSync(diskPath), `${track.slug} missing cover file at ${diskPath}`);
+    const stat = fs.statSync(diskPath);
+    assert.ok(stat.size > 10_000, `${track.slug} image file too small (${stat.size} bytes)`);
+  }
+});
+
 

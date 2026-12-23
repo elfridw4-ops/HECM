@@ -47,7 +47,7 @@ test('buildRouteSeoMetadata emits domain-agnostic relative URLs, OG/Twitter tags
     formations: FORMATIONS_CATALOG,
   });
   assert.equal(trackMeta.canonicalUrl, '/formations/licence-fca');
-  assert.equal(trackMeta.ogImage, '/assets/passeport/etape-01-licence.jpg');
+  assert.equal(trackMeta.ogImage, '/assets/formations/licence-fca.jpg');
   assert.equal(trackMeta.routeJsonLd?.['@type'], 'Course');
   assert.equal(trackMeta.routeJsonLd?.['courseCode'], 'FCA');
   assert.equal(trackMeta.breadcrumbJsonLd?.['@type'], 'BreadcrumbList');

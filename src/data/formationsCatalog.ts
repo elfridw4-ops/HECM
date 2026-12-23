@@ -1,3 +1,14 @@
+import {
+  OFFICIAL_LICENCE_DOSSIER,
+  OFFICIAL_MASTER_DOSSIER,
+  TrackTuitionCategory,
+} from './tuitionSchedule';
+import {
+  NEW_LICENCE_INDUSTRIELLES,
+  NEW_LICENCE_TERTIAIRES,
+  NEW_MASTER_TRACKS,
+} from './formationsCatalogAdditions';
+
 export type FormationCycle =
   | 'Licence (BAC+3)'
   | 'Master (BAC+5)'
@@ -6,6 +17,7 @@ export type FormationCycle =
 export type FormationDomain =
   | 'Gestion & Finance'
   | 'Commerce & Communication'
+  | 'Droit, Économie & Gouvernance'
   | 'Sciences & Technologies'
   | 'Services & Tourisme'
   | 'Mobilité & Distance';
@@ -22,6 +34,7 @@ export interface FormationTrack {
   cycle: FormationCycle;
   enrolCycleId: 'licence' | 'master' | 'toutes';
   domain: FormationDomain;
+  tuitionCategory: TrackTuitionCategory;
   duration: string;
   schedule: string;
   prerequisites: string;
@@ -39,22 +52,20 @@ export interface FormationTrack {
   sourceLabel: string;
 }
 
-const LICENCE_DOSSIER = [
-  'Fiche d’inscription générée sur le portail officiel HECM (hecm.inscription.africawebstudent.org).',
-  'Copie légalisée de l’attestation et du relevé de notes du Baccalauréat (admission L1) ou des relevés/attestations universitaires antérieurs (passerelles L2/L3).',
-  'Copie légalisée de l’acte de naissance et d’une pièce d’identité officielle (CNI ou passeport en cours de validité).',
-  'Deux à quatre photos d’identité récentes sur fond clair selon les directives de la scolarité.',
-];
+const LICENCE_DOSSIER = [...OFFICIAL_LICENCE_DOSSIER];
+const MASTER_DOSSIER = [...OFFICIAL_MASTER_DOSSIER];
 
-const MASTER_DOSSIER = [
-  'Fiche de candidature générée en ligne sur le portail officiel HECM.',
-  'Copie légalisée de l’attestation ou du diplôme de Licence (BAC+3) et des relevés de notes de L1, L2 et L3 (accès M1) ou du relevé de M1 validé (accès M2).',
-  'Curriculum vitæ détaillé et, le cas échéant, attestations de stages ou d’expérience professionnelle.',
-  'Copie légalisée de l’acte de naissance, pièce d’identité valide et photos d’identité récentes.',
-];
+const TERTIAIRE_LICENCE_TUITION =
+  'Droit d’inscription 35 000 F CFA · Scolarité tertiaire L1/L2 : 415 000 F (jour) ou 365 000 F (soir) ; L3 : 640 000 F (anciens) ou 740 000 F CFA (nouveaux).';
 
-export const FORMATIONS_CATALOG: FormationTrack[] = [
-  // ======================== 13 LICENCES PROFESSIONNELLES ========================
+const INDUSTRIELLE_LICENCE_TUITION_35K =
+  'Droit d’inscription 35 000 F CFA · Scolarité industrielle L1/L2 : 440 000 F (jour) ou 395 000 F (soir) ; L3 : 670 000 F (anciens) ou 770 000 F CFA (nouveaux).';
+
+const MASTER_OFFICIAL_TUITION_35K =
+  'Droit d’inscription 35 000 F CFA · M1 : 914 000 F (anciens) ou 964 000 F (nouveaux) ; M2 : 1 064 000 F (anciens) ou 1 164 000 F CFA (nouveaux).';
+
+const BASE_LICENCES: FormationTrack[] = [
+  // ======================== LICENCES PROFESSIONNELLES ========================
   {
     slug: 'licence-fca',
     code: 'FCA',
@@ -62,18 +73,19 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Licence (BAC+3)',
     enrolCycleId: 'licence',
     domain: 'Gestion & Finance',
+    tuitionCategory: 'tertiaire',
     duration: '3 ans (6 semestres · LMD)',
     schedule: 'Présentiel (cours du jour et du soir) ou e-learning',
-    prerequisites: 'Baccalauréat séries C, D ou G2 (ou diplôme reconnu équivalent).',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Scolarité indicative env. 415 000–436 000 F CFA/an (barème exact confirmé à la scolarité).',
+    prerequisites:
+      'Tout Baccalauréat ou équivalent (séries C, D ou G2 recommandées ; autres séries acceptées en assumant les prérequis comptables/mathématiques).',
+    tuitionSummary: TERTIAIRE_LICENCE_TUITION,
     accreditation:
       'Système LMD (MESRS / CAMES) · Préparation bureautique & tableur certifiée ICDL',
     campusesNote:
       'Disponible sur les campus HECM (Cotonou Jéricho & Akpakpa, Abomey-Calavi, Atrokpocodji, Porto-Novo, Bohicon, Parakou, Natitingou, Kandi selon effectifs).',
-    imageSrc: '/assets/passeport/etape-01-licence.jpg',
-    altText: 'Étudiants en uniforme officiel HECM préparant la Licence Finance, Comptabilité et Audit',
-    imageCaption: 'Premiers cycles de gestion et comptabilité OHADA au sein des campus HECM.',
+    imageSrc: '/assets/formations/licence-fca.jpg',
+    altText: 'Feuille de calcul comptable, états financiers et suivi budgétaire pour la Licence Finance, Comptabilité et Audit',
+    imageCaption: 'Comptabilité générale et analytique SYSCOHADA, fiscalité et audit financier.',
     excerpt:
       'Maîtriser les normes comptables SYSCOHADA révisées, l’analyse financière, la fiscalité des entreprises et les techniques d’audit interne et externe.',
     overview: [
@@ -124,18 +136,19 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Licence (BAC+3)',
     enrolCycleId: 'licence',
     domain: 'Gestion & Finance',
+    tuitionCategory: 'tertiaire',
     duration: '3 ans (6 semestres · LMD)',
     schedule: 'Présentiel (cours du jour et du soir) ou e-learning',
-    prerequisites: 'Baccalauréat séries C, D ou G2 (ou diplôme reconnu équivalent).',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Scolarité indicative env. 415 000–436 000 F CFA/an (à confirmer auprès de la scolarité).',
+    prerequisites:
+      'Tout Baccalauréat ou équivalent (séries C, D ou G2 recommandées ; autres séries acceptées en assumant les prérequis quantitatifs).',
+    tuitionSummary: TERTIAIRE_LICENCE_TUITION,
     accreditation:
       'Système LMD (MESRS / CAMES) · Réseau d’entreprises et partenaires financiers membres de la CCIB',
     campusesNote:
       'Filière proposée sur les pôles Cotonou (Jéricho, Akpakpa), Abomey-Calavi, Porto-Novo et campus régionaux selon ouverture annuelle.',
-    imageSrc: '/assets/campus/jericho.jpg',
-    altText: 'Siège social et campus HECM Jéricho à Cotonou accueillant la filière Banque, Finance et Assurance',
-    imageCaption: 'Campus de Jéricho à Cotonou, pôle historique des cursus bancaires et financiers.',
+    imageSrc: '/assets/formations/licence-bfa.jpg',
+    altText: 'Architecture bancaire et salle des coffres illustrant la Licence Banque, Finance et Assurance',
+    imageCaption: 'Techniques bancaires UMOA, analyse de crédit PME et réglementation CIMA.',
     excerpt:
       'Préparer les métiers de la banque commerciale, des systèmes financiers décentralisés (SFD) et de l’assurance dans l’espace UEMOA.',
     overview: [
@@ -186,18 +199,19 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Licence (BAC+3)',
     enrolCycleId: 'licence',
     domain: 'Commerce & Communication',
+    tuitionCategory: 'tertiaire',
     duration: '3 ans (6 semestres · LMD)',
     schedule: 'Présentiel (cours du jour et du soir) ou e-learning',
-    prerequisites: 'Baccalauréat séries A, B, C, D, G2 ou G3.',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Scolarité indicative env. 415 000–436 000 F CFA/an (à confirmer à la scolarité).',
+    prerequisites:
+      'Tout Baccalauréat ou équivalent (séries A, B, C, D, G2 ou G3 recommandées).',
+    tuitionSummary: TERTIAIRE_LICENCE_TUITION,
     accreditation:
       'Système LMD (MESRS / CAMES) · Certification numérique ICDL et réseau entreprises CCIB',
     campusesNote:
       'Disponible sur les principaux campus du Sud, Centre et Nord Bénin.',
-    imageSrc: '/assets/voix/tiktok-uniforme.jpg',
-    altText: 'Étudiantes et étudiants HECM réunis en uniforme officiel lors des activités de campus',
-    imageCaption: 'Projets collaboratifs, prise de parole et campagnes terrain dès le premier cycle.',
+    imageSrc: '/assets/formations/licence-mcc.jpg',
+    altText: 'Équipe créative présentant une stratégie marketing et commerciale',
+    imageCaption: 'Stratégie de marque, action commerciale B2B/B2C et communication digitale.',
     excerpt:
       'Concevoir des stratégies de marque, piloter l’action commerciale et déployer le marketing digital sur les marchés ouest-africains.',
     overview: [
@@ -248,18 +262,19 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Licence (BAC+3)',
     enrolCycleId: 'licence',
     domain: 'Gestion & Finance',
+    tuitionCategory: 'tertiaire',
     duration: '3 ans (6 semestres · LMD)',
     schedule: 'Présentiel (cours du jour et du soir) ou e-learning',
-    prerequisites: 'Baccalauréat séries A, B, C, D, G1, G2 ou G3.',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Scolarité indicative env. 415 000–436 000 F CFA/an (à confirmer à la scolarité).',
+    prerequisites:
+      'Tout Baccalauréat ou équivalent (séries A, B, C, D, G1, G2 ou G3 recommandées).',
+    tuitionSummary: TERTIAIRE_LICENCE_TUITION,
     accreditation:
       'Système LMD (MESRS / CAMES) · Centre de test ICDL et partenaires employeurs membres de la CCIB',
     campusesNote:
       'Filière proposée sur les campus de Cotonou, Abomey-Calavi, Porto-Novo et sur les antennes régionales.',
-    imageSrc: '/assets/campus/abomey-calavi.jpg',
-    altText: 'Campus HECM Abomey-Calavi où sont dispensés les cursus en Gestion des Ressources Humaines',
-    imageCaption: 'Campus HECM d’Abomey-Calavi accueillant les promotions en Gestion des Ressources Humaines.',
+    imageSrc: '/assets/formations/licence-grh.jpg',
+    altText: 'Candidats et responsables RH lors d’un processus de recrutement en entreprise',
+    imageCaption: 'Administration du personnel, droit du travail béninois, paie et recrutement.',
     excerpt:
       'Administrer le personnel, maîtriser le droit du travail béninois, gérer la paie et accompagner le recrutement et les compétences.',
     overview: [
@@ -310,18 +325,19 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Licence (BAC+3)',
     enrolCycleId: 'licence',
     domain: 'Gestion & Finance',
+    tuitionCategory: 'tertiaire',
     duration: '3 ans (6 semestres · LMD)',
     schedule: 'Présentiel (cours du jour et du soir) ou e-learning',
-    prerequisites: 'Baccalauréat, toutes séries (notamment C, D, G2, G3).',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Scolarité indicative env. 415 000–436 000 F CFA/an (à confirmer à la scolarité).',
+    prerequisites:
+      'Tout Baccalauréat ou équivalent, toutes séries (C, D, G2 ou G3 recommandées).',
+    tuitionSummary: TERTIAIRE_LICENCE_TUITION,
     accreditation:
       'Système LMD (MESRS / CAMES) · Proche de l’écosystème portuaire et transit de Cotonou (CCIB)',
     campusesNote:
       'Forte demande sur Cotonou (Jéricho, Akpakpa), Abomey-Calavi et campus connectés aux corridors logistiques.',
-    imageSrc: '/assets/campus/akpakpa.jpg',
-    altText: 'Campus HECM Akpakpa à Cotonou, proche de la zone portuaire et logistique',
-    imageCaption: 'Campus HECM Akpakpa à Cotonou, situé au cœur de l’activité portuaire et commerciale.',
+    imageSrc: '/assets/formations/licence-tl.jpg',
+    altText: 'Terminal portuaire à conteneurs et navires de fret illustrant la Licence Transport et Logistique',
+    imageCaption: 'Opérations portuaires, transit douanier UEMOA et transport multimodal.',
     excerpt:
       'Organiser la chaîne d’approvisionnement, piloter le transit douanier, gérer les entrepôts et coordonner les transports multimodaux.',
     overview: [
@@ -371,18 +387,18 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Licence (BAC+3)',
     enrolCycleId: 'licence',
     domain: 'Gestion & Finance',
+    tuitionCategory: 'tertiaire',
     duration: '3 ans (6 semestres · LMD)',
     schedule: 'Présentiel (cours du jour et du soir) ou e-learning',
-    prerequisites: 'Baccalauréat, toutes séries (ou diplôme reconnu équivalent).',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Scolarité indicative env. 415 000–436 000 F CFA/an (à confirmer à la scolarité).',
+    prerequisites: 'Tout Baccalauréat ou équivalent, toutes séries.',
+    tuitionSummary: TERTIAIRE_LICENCE_TUITION,
     accreditation:
       'Système LMD (MESRS / CAMES) · Appui à la création d’entreprise et certification ICDL',
     campusesNote:
       'Filière enseignée sur les campus du réseau HECM et accessible via hecm-elearning.net.',
-    imageSrc: '/assets/passeport/etape-04-carriere.jpg',
-    altText: 'Remise officielle de distinctions aux étudiants entrepreneurs et porteurs de projets HECM',
-    imageCaption: 'Valorisation des initiatives étudiantes et parcours de gestion de projets à HECM.',
+    imageSrc: '/assets/formations/licence-egp.jpg',
+    altText: 'Équipe d’entrepreneurs collaborant autour d’un plan d’affaires et d’un projet',
+    imageCaption: 'Création d’entreprise, montage de business plans et pilotage de projets.',
     excerpt:
       'Structurer des plans d’affaires viables, monter des dossiers de financement et piloter des projets économiques ou associatifs.',
     overview: [
@@ -432,18 +448,18 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Licence (BAC+3)',
     enrolCycleId: 'licence',
     domain: 'Services & Tourisme',
+    tuitionCategory: 'tertiaire',
     duration: '3 ans (6 semestres · LMD)',
     schedule: 'Présentiel (cours du jour) et immersion métier',
-    prerequisites: 'Baccalauréat séries A, B, C, D ou G.',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Scolarité indicative env. 415 000–436 000 F CFA/an (à confirmer à la scolarité).',
+    prerequisites: 'Tout Baccalauréat ou équivalent, toutes séries.',
+    tuitionSummary: TERTIAIRE_LICENCE_TUITION,
     accreditation:
       'Système LMD (MESRS / CAMES) · En phase avec l’essor touristique, mémoriel et hôtelier du Bénin',
     campusesNote:
       'Filière proposée notamment sur les campus de Cotonou / Calavi et Porto-Novo selon ouverture annuelle.',
-    imageSrc: '/assets/campus/porto-novo.jpg',
-    altText: 'Campus HECM de Porto-Novo au Bénin accueillant la vie étudiante et les filières de services',
-    imageCaption: 'Campus HECM de Porto-Novo, ville patrimoniale et pôle culturel majeur du Bénin.',
+    imageSrc: '/assets/formations/licence-th.jpg',
+    altText: 'Complexe hôtelier haut de gamme illustrant la Licence Tourisme et Hôtellerie',
+    imageCaption: 'Management hôtelier, ingénierie touristique et accueil international.',
     excerpt:
       'Gérer l’hébergement et la restauration, concevoir des offres touristiques culturelles et piloter des agences de voyages.',
     overview: [
@@ -493,18 +509,19 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Licence (BAC+3)',
     enrolCycleId: 'licence',
     domain: 'Commerce & Communication',
+    tuitionCategory: 'tertiaire',
     duration: '3 ans (6 semestres · LMD)',
     schedule: 'Présentiel avec ateliers rédactionnels et audiovisuels',
-    prerequisites: 'Baccalauréat, séries A, B, C, D ou G (excellente maîtrise écrite et orale du français).',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Scolarité indicative env. 415 000–436 000 F CFA/an (à confirmer à la scolarité).',
+    prerequisites:
+      'Tout Baccalauréat ou équivalent, toutes séries (bonne maîtrise écrite et orale du français).',
+    tuitionSummary: TERTIAIRE_LICENCE_TUITION,
     accreditation:
       'Système LMD (MESRS / CAMES) · Déontologie de l’information et outils numériques certifiés ICDL',
     campusesNote:
       'Filière dispensée sur les campus habilités de Cotonou / Abomey-Calavi selon effectifs annuels.',
-    imageSrc: '/assets/actualites/24eme-edition-soiree-hecm.jpg',
-    altText: 'Couverture et animation institutionnelle lors des événements officiels de HECM',
-    imageCaption: 'Reportage, maîtrise de la prise de parole et couverture d’événements institutionnels.',
+    imageSrc: '/assets/formations/licence-jl.jpg',
+    altText: 'Studio de journalisme et diffusion audiovisuelle pour la Licence Journalisme',
+    imageCaption: 'Enquête journalistique, presse écrite, radio, télévision et médias web.',
     excerpt:
       'Enquêter, vérifier les faits, rédiger pour la presse écrite et web et produire des reportages radio et télévision.',
     overview: [
@@ -554,18 +571,19 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Licence (BAC+3)',
     enrolCycleId: 'licence',
     domain: 'Services & Tourisme',
+    tuitionCategory: 'tertiaire',
     duration: '3 ans (6 semestres · LMD)',
     schedule: 'Présentiel (cours du jour et du soir) ou e-learning',
-    prerequisites: 'Baccalauréat, séries G1, A, B, C ou D.',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Scolarité indicative env. 415 000–436 000 F CFA/an (à confirmer à la scolarité).',
+    prerequisites:
+      'Tout Baccalauréat ou équivalent (séries G1, A, B, C ou D recommandées).',
+    tuitionSummary: TERTIAIRE_LICENCE_TUITION,
     accreditation:
       'Système LMD (MESRS / CAMES) · Filière adossée au centre de certification numérique ICDL de HECM',
     campusesNote:
       'Disponible sur l’ensemble des pôles principaux de HECM au Bénin.',
-    imageSrc: '/assets/campus/bohicon.jpg',
-    altText: 'Campus HECM Bohicon offrant le cursus Assistant de Direction au Centre Bénin',
-    imageCaption: 'Campus HECM de Bohicon dans le département du Zou, au plus près des étudiants.',
+    imageSrc: '/assets/formations/licence-ad.jpg',
+    altText: 'Assistantes de direction travaillant sur dossiers administratifs et ordinateurs en bureau lumineux',
+    imageCaption: 'Coordination de direction, rédaction professionnelle et bureautique certifiée ICDL.',
     excerpt:
       'Coordonner l’administration d’une direction générale, maîtriser la rédaction professionnelle, la bureautique ICDL et la gestion des réunions.',
     overview: [
@@ -615,18 +633,19 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Licence (BAC+3)',
     enrolCycleId: 'licence',
     domain: 'Sciences & Technologies',
+    tuitionCategory: 'industrielle',
     duration: '3 ans (6 semestres · LMD)',
     schedule: 'Présentiel (cours du jour et du soir) avec travaux pratiques sur machine',
-    prerequisites: 'Baccalauréat séries C, D, E ou F2 (ou équivalent scientifique/technique).',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Scolarité indicative env. 415 000–436 000 F CFA/an (à confirmer à la scolarité).',
+    prerequisites:
+      'Tout Baccalauréat ou équivalent (séries C, D, E ou F2 recommandées ; autres séries acceptées en assumant les prérequis scientifiques et la remise à niveau).',
+    tuitionSummary: INDUSTRIELLE_LICENCE_TUITION_35K,
     accreditation:
       'Système LMD (MESRS / CAMES) · Passerelle privilégiée vers le Master GI et la mobilité 1‑2‑1 Chine',
     campusesNote:
       'Salles informatiques équipées sur les campus de Cotonou, Abomey-Calavi, Porto-Novo et antennes habilitées.',
-    imageSrc: '/assets/campus/abomey-calavi.jpg',
-    altText: 'Campus HECM Abomey-Calavi hébergeant les salles informatiques du Génie Informatique',
-    imageCaption: 'Travaux pratiques sur poste informatique en Génie Informatique à HECM.',
+    imageSrc: '/assets/formations/licence-gi.jpg',
+    altText: 'Poste de développement logiciel double écran illustrant la Licence Génie Informatique',
+    imageCaption: 'Algorithmique, développement web/mobile et administration de bases de données.',
     excerpt:
       'Concevoir, développer et maintenir des applications web, mobiles et des systèmes d’information fiables pour les entreprises.',
     overview: [
@@ -676,18 +695,19 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Licence (BAC+3)',
     enrolCycleId: 'licence',
     domain: 'Sciences & Technologies',
+    tuitionCategory: 'industrielle',
     duration: '3 ans (6 semestres · LMD)',
     schedule: 'Présentiel (cours du jour et du soir) avec ateliers réseaux',
-    prerequisites: 'Baccalauréat séries C, D, E ou F2 (ou équivalent scientifique/technique).',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Scolarité indicative env. 415 000–436 000 F CFA/an (à confirmer à la scolarité).',
+    prerequisites:
+      'Tout Baccalauréat ou équivalent (séries C, D, E ou F2 recommandées ; autres séries acceptées en assumant les prérequis scientifiques et la charge supplémentaire).',
+    tuitionSummary: INDUSTRIELLE_LICENCE_TUITION_35K,
     accreditation:
       'Système LMD (MESRS / CAMES) · Centre de test ICDL et infrastructures pratiques dédiées',
     campusesNote:
       'Filière dispensée sur les principaux campus équipés (Cotonou, Abomey-Calavi, Porto-Novo et pôles régionaux habilités).',
-    imageSrc: '/assets/campus/natitingou.jpg',
-    altText: 'Campus HECM accueillant les formations techniques et réseaux informatiques au Bénin',
-    imageCaption: 'Infrastructure de campus connectée soutenant les travaux pratiques réseaux et systèmes.',
+    imageSrc: '/assets/formations/licence-rit.jpg',
+    altText: 'Technicien effectuant le raccordement de câbles à fibre optique dans une armoire télécoms',
+    imageCaption: 'Routage, commutation, liaisons fibre optique et administration systèmes.',
     excerpt:
       'Déployer, administrer et sécuriser les infrastructures réseaux d’entreprise, les serveurs et les équipements télécoms.',
     overview: [
@@ -733,22 +753,23 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
   {
     slug: 'licence-cqga',
     code: 'CQGA',
-    title: 'Contrôle Qualité et Génie Agroalimentaire',
+    title: 'Contrôle Qualité et Génie Agroalimentaire (CQ / GA)',
     cycle: 'Licence (BAC+3)',
     enrolCycleId: 'licence',
     domain: 'Sciences & Technologies',
+    tuitionCategory: 'industrielle',
     duration: '3 ans (6 semestres · LMD)',
     schedule: 'Présentiel avec travaux pratiques en laboratoire scientifique',
-    prerequisites: 'Baccalauréat séries scientifiques C ou D.',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Scolarité indicative env. 415 000–436 000 F CFA/an (frais de labo précisés à l’inscription).',
+    prerequisites:
+      'Tout Baccalauréat ou équivalent (séries scientifiques C ou D recommandées ; autres séries acceptées en assumant les prérequis scientifiques manquants).',
+    tuitionSummary: INDUSTRIELLE_LICENCE_TUITION_35K,
     accreditation:
       'Système LMD (MESRS / CAMES) · Filière adossée au laboratoire d’analyses des eaux LACQE inauguré fin 2025',
     campusesNote:
       'Filière dispensée sur les pôles équipés de laboratoires scientifiques (Cotonou / Abomey-Calavi).',
-    imageSrc: '/assets/campus/atrokpocodji.jpg',
-    altText: 'Campus HECM Atrokpocodji et pôles scientifiques dédiés au Contrôle Qualité Agroalimentaire',
-    imageCaption: 'Environnement universitaire dédié aux filières scientifiques et agroalimentaires.',
+    imageSrc: '/assets/formations/licence-cqga.jpg',
+    altText: 'Ligne automatisée de transformation et contrôle qualité en industrie agroalimentaire',
+    imageCaption: 'Procédés agroalimentaires, analyses physico-chimiques et normes HACCP / ISO 22000.',
     excerpt:
       'Garantir la sécurité sanitaire des aliments, maîtriser les procédés de transformation et piloter le contrôle qualité en laboratoire.',
     overview: [
@@ -798,18 +819,20 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Licence (BAC+3)',
     enrolCycleId: 'licence',
     domain: 'Sciences & Technologies',
+    tuitionCategory: 'industrielle',
     duration: '3 ans (6 semestres · LMD)',
     schedule: 'Présentiel avec travaux pratiques de biologie médicale et stages hospitaliers',
-    prerequisites: 'Baccalauréat séries scientifiques C ou D.',
+    prerequisites:
+      'Tout Baccalauréat ou équivalent (séries scientifiques C ou D recommandées ; autres séries acceptées en assumant les prérequis scientifiques manquants).',
     tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Conditions détaillées et frais pratiques précisés à la scolarité.',
+      'Droit d’inscription 65 000 F CFA · Scolarité industrielle L1/L2 : 440 000 F (jour) ou 395 000 F (soir) ; L3 : 670 000 F (anciens) ou 770 000 F CFA (nouveaux).',
     accreditation:
       'Système LMD (MESRS / CAMES) · Appui des équipements analytiques du laboratoire LACQE',
     campusesNote:
       'Filière dispensée sur les campus habilités dotés de plateaux techniques scientifiques.',
-    imageSrc: '/assets/actualites/recrutement-enseignants-docteurs.jpg',
-    altText: 'Encadrement doctoral et recherche appliquée pour la Licence Analyses Biomédicales à HECM',
-    imageCaption: 'Encadrement scientifique rigoureux par des docteurs et praticiens de laboratoire.',
+    imageSrc: '/assets/formations/licence-ab.jpg',
+    altText: 'Laboratoire d’analyses de biologie médicale et équipements d’hématologie clinique',
+    imageCaption: 'Hématologie, biochimie clinique, parasitologie et contrôle qualité biologique.',
     excerpt:
       'Réaliser des examens d’hématologie, de biochimie clinique, de parasitologie et de microbiologie avec rigueur diagnostique.',
     overview: [
@@ -853,7 +876,10 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     sourceLabel: 'Référentiel académique HECM · hecm-afrique.net',
   },
 
-  // ======================== 7 MASTERS PROFESSIONNELS ========================
+];
+
+const BASE_MASTERS: FormationTrack[] = [
+  // ======================== MASTERS PROFESSIONNELS ========================
   {
     slug: 'master-audit-controle-gestion',
     code: 'M‑ACG',
@@ -861,19 +887,19 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Master (BAC+5)',
     enrolCycleId: 'master',
     domain: 'Gestion & Finance',
+    tuitionCategory: 'tertiaire',
     duration: '2 ans (4 semestres · M1 & M2)',
     schedule: 'Présentiel (cours du soir adaptés aux actifs) ou e-learning',
     prerequisites:
       'Licence (BAC+3) en Finance-Comptabilité-Audit, Économie, Gestion ou diplôme équivalent ; accès direct M2 sur dossier avec M1 validé.',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Barème annuel et échelonnement communiqués selon le niveau (M1/M2) à la scolarité.',
+    tuitionSummary: MASTER_OFFICIAL_TUITION_35K,
     accreditation:
       'Système LMD (MESRS / CAMES) · Encadrement par des docteurs permanents et des experts-comptables praticiens',
     campusesNote:
       'Cours du soir sur Cotonou (Jéricho, Akpakpa), Abomey-Calavi, Porto-Novo et pôles régionaux, plus formule à distance.',
-    imageSrc: '/assets/actualites/recrutement-enseignants-docteurs.jpg',
-    altText: 'Enseignants-chercheurs et docteurs encadrant le Master Audit et Contrôle de Gestion HECM',
-    imageCaption: 'Encadrement doctoral et séminaires de haut niveau pour les promotions de Master.',
+    imageSrc: '/assets/formations/master-audit-controle-gestion.jpg',
+    altText: 'Tableaux analytiques et poste financier illustrant le Master Audit et Contrôle de Gestion',
+    imageCaption: 'Normes ISA, consolidation des comptes SYSCOHADA/IFRS et pilotage de la performance.',
     excerpt:
       'Piloter l’audit légal et interne, structurer le contrôle de gestion stratégique et fiabiliser l’information financière des groupes.',
     overview: [
@@ -923,19 +949,19 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Master (BAC+5)',
     enrolCycleId: 'master',
     domain: 'Commerce & Communication',
+    tuitionCategory: 'tertiaire',
     duration: '2 ans (4 semestres · M1 & M2)',
     schedule: 'Présentiel (cours du soir) ou e-learning (hecm-elearning.net)',
     prerequisites:
       'Licence (BAC+3) en Marketing, Communication, Commerce, Gestion ou diplôme équivalent.',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Barème annuel et modalités confirmés auprès de la scolarité.',
+    tuitionSummary: MASTER_OFFICIAL_TUITION_35K,
     accreditation:
       'Système LMD (MESRS / CAMES) · Études de cas marchés UEMOA et réseau d’entreprises CCIB',
     campusesNote:
       'Parcours organisé sur les pôles principaux du réseau HECM et accessible à distance.',
-    imageSrc: '/assets/actualites/24eme-edition-soiree-hecm.jpg',
-    altText: 'Lauréats et cadres en formation Master Marketing Stratégique et Publicité à HECM',
-    imageCaption: 'Exigence de présentation, stratégie de marque et prise de décision marketing.',
+    imageSrc: '/assets/formations/master-marketing-publicite.jpg',
+    altText: 'Panneaux publicitaires urbains illustrant le Master Marketing Stratégique et Publicité',
+    imageCaption: 'Stratégie de marque, campagnes publicitaires omnicanales et direction marketing.',
     excerpt:
       'Élaborer des stratégies marketing omnicanales, piloter la marque et concevoir des campagnes publicitaires à fort retour sur investissement.',
     overview: [
@@ -985,19 +1011,19 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Master (BAC+5)',
     enrolCycleId: 'master',
     domain: 'Gestion & Finance',
+    tuitionCategory: 'tertiaire',
     duration: '2 ans (4 semestres · M1 & M2)',
     schedule: 'Présentiel (cours du soir) ou e-learning (hecm-elearning.net)',
     prerequisites:
       'Licence (BAC+3) en Gestion, Économie, Sciences sociales, Ingénierie ou diplôme équivalent.',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Barème annuel et modalités confirmés auprès de la scolarité.',
+    tuitionSummary: MASTER_OFFICIAL_TUITION_35K,
     accreditation:
       'Système LMD (MESRS / CAMES) · Aligné sur les standards internationaux de gestion de projets et programmes',
     campusesNote:
       'Parcours proposé en cours du soir sur nos principaux campus et à distance sur hecm-elearning.net.',
-    imageSrc: '/assets/passeport/etape-04-carriere.jpg',
-    altText: 'Cérémonie académique HECM distinguant les diplômés de Master Management des Projets',
-    imageCaption: 'Promotion de Master préparée à la direction de projets et programmes de développement.',
+    imageSrc: '/assets/formations/master-management-projets.jpg',
+    altText: 'Équipe dirigeante réunie en conférence pour piloter un projet stratégique',
+    imageCaption: 'Ingénierie financière, gestion axée sur les résultats (GAR) et suivi-évaluation.',
     excerpt:
       'Concevoir, financer, diriger et évaluer des projets complexes publics, privés ou de coopération internationale.',
     overview: [
@@ -1047,19 +1073,19 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Master (BAC+5)',
     enrolCycleId: 'master',
     domain: 'Gestion & Finance',
+    tuitionCategory: 'tertiaire',
     duration: '2 ans (4 semestres · M1 & M2)',
     schedule: 'Présentiel (cours du soir) ou e-learning (hecm-elearning.net)',
     prerequisites:
       'Licence (BAC+3) en GRH, Droit, Sciences sociales, Gestion ou expérience professionnelle équivalente.',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Barème annuel et modalités confirmés auprès de la scolarité.',
+    tuitionSummary: MASTER_OFFICIAL_TUITION_35K,
     accreditation:
       'Système LMD (MESRS / CAMES) · Réseau employeurs CCIB et encadrement par docteurs permanents',
     campusesNote:
       'Disponible en cours du soir et sur la plateforme officielle e-learning.',
-    imageSrc: '/assets/campus/parakou.jpg',
-    altText: 'Campus HECM de Parakou reliant les régions du Bénin aux formations Master',
-    imageCaption: 'Un réseau national de 10 campus permettant l’accès au Master sur tout le territoire.',
+    imageSrc: '/assets/formations/master-grh.jpg',
+    altText: 'Équipe de cadres et professionnels collaborant autour d’une table de direction RH',
+    imageCaption: 'Politique sociale, négociation collective, SIRH et gestion des talents.',
     excerpt:
       'Définir la politique sociale, piloter la performance humaine, négocier le dialogue social et conduire le changement organisationnel.',
     overview: [
@@ -1109,19 +1135,19 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Master (BAC+5)',
     enrolCycleId: 'master',
     domain: 'Gestion & Finance',
+    tuitionCategory: 'tertiaire',
     duration: '2 ans (4 semestres · M1 & M2)',
     schedule: 'Présentiel (cours du soir) ou e-learning (hecm-elearning.net)',
     prerequisites:
       'Licence (BAC+3) en Banque-Finance-Assurance, Finance-Comptabilité, Économie ou gestion.',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Barème annuel et modalités confirmés auprès de la scolarité.',
+    tuitionSummary: MASTER_OFFICIAL_TUITION_35K,
     accreditation:
       'Système LMD (MESRS / CAMES) · Adossé aux standards prudentiels BCEAO / CIMA',
     campusesNote:
       'Cours du soir sur Cotonou / Abomey-Calavi / Porto-Novo et accès e-learning.',
-    imageSrc: '/assets/campus/jericho.jpg',
-    altText: 'Campus HECM Jéricho à Cotonou pour les promotions de Master Banque et Assurance',
-    imageCaption: 'Proximité directe avec le secteur bancaire et financier de Cotonou.',
+    imageSrc: '/assets/formations/master-banque-assurance.jpg',
+    altText: 'Siège d’une banque d’investissement illustrant le Master Banque et Assurance',
+    imageCaption: 'Corporate banking, risques prudentiels BCEAO/Bâle III et actuariat CIMA.',
     excerpt:
       'Maîtriser le pilotage des risques bancaires et assurantiels, les marchés de capitaux UMOA et le financement des grandes entreprises.',
     overview: [
@@ -1171,19 +1197,19 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Master (BAC+5)',
     enrolCycleId: 'master',
     domain: 'Gestion & Finance',
+    tuitionCategory: 'tertiaire',
     duration: '2 ans (4 semestres · M1 & M2)',
     schedule: 'Présentiel (cours du soir) ou e-learning (hecm-elearning.net)',
     prerequisites:
       'Licence (BAC+3) en Droit, Finance-Comptabilité-Audit, Économie ou Sciences de gestion.',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Barème annuel et modalités confirmés auprès de la scolarité.',
+    tuitionSummary: MASTER_OFFICIAL_TUITION_35K,
     accreditation:
       'Système LMD (MESRS / CAMES) · Encadrement par docteurs et praticiens fiscalistes',
     campusesNote:
       'Disponible en cours du soir et à distance via hecm-elearning.net.',
-    imageSrc: '/assets/campus/kandi.jpg',
-    altText: 'Réseau national HECM offrant le Master Fiscalité jusqu’au Nord Bénin',
-    imageCaption: 'Rayonnement territorial des enseignements supérieurs HECM à travers le Bénin.',
+    imageSrc: '/assets/formations/master-fiscalite.jpg',
+    altText: 'Conseil fiscal et analyse des dossiers d’imposition des sociétés',
+    imageCaption: 'Fiscalité des groupes, directives UEMOA, prix de transfert et contentieux fiscal.',
     excerpt:
       'Sécuriser la conformité fiscale des entreprises, optimiser les choix juridiques et accompagner les contrôles et contentieux fiscaux.',
     overview: [
@@ -1233,19 +1259,19 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Master (BAC+5)',
     enrolCycleId: 'master',
     domain: 'Sciences & Technologies',
+    tuitionCategory: 'industrielle',
     duration: '2 ans (4 semestres · M1 & M2)',
     schedule: 'Présentiel (cours du soir) avec projets d’architecture et recherche appliquée',
     prerequisites:
       'Licence (BAC+3) en Génie Informatique, Réseaux-Télécoms, Mathématiques appliquées ou diplôme d’ingénieur/bachelor équivalent.',
-    tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Barème annuel et modalités confirmés auprès de la scolarité.',
+    tuitionSummary: MASTER_OFFICIAL_TUITION_35K,
     accreditation:
       'Système LMD (MESRS / CAMES) · Encadrement doctoral et synergies avec les filières numériques',
     campusesNote:
       'Parcours dispensé sur les pôles techniques de Cotonou / Abomey-Calavi avec laboratoires informatiques.',
-    imageSrc: '/assets/actualites/recrutement-enseignants-docteurs.jpg',
-    altText: 'Corps professoral et docteurs encadrant le Master Génie Informatique à HECM',
-    imageCaption: 'Architecture logicielle, gouvernance SI et projets avancés à HECM.',
+    imageSrc: '/assets/formations/master-genie-informatique.jpg',
+    altText: 'Baies de serveurs haute performance en data center pour le Master Génie Informatique',
+    imageCaption: 'Architectures distribuées, cloud computing, cybersécurité SI et science des données.',
     excerpt:
       'Concevoir des architectures logicielles distribuées, piloter la sécurité des systèmes d’information et diriger des projets numériques complexes.',
     overview: [
@@ -1289,6 +1315,9 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     sourceLabel: 'Référentiel académique HECM · hecm-afrique.net',
   },
 
+];
+
+const SPECIAL_TRACKS: FormationTrack[] = [
   // ======================== 2 DISPOSITIFS MOBILITÉ & DISTANCE ========================
   {
     slug: 'mobilite-shandong-1-2-1',
@@ -1297,12 +1326,13 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Mobilité & E-learning',
     enrolCycleId: 'toutes',
     domain: 'Mobilité & Distance',
+    tuitionCategory: 'special',
     duration: '1 an au Bénin + 2 ans en Chine',
     schedule: 'Temps plein présentiel · Cotonou puis Shandong (Chine)',
     prerequisites:
       'Baccalauréat (séries scientifiques/techniques recommandées pour robotique & informatique) et sélection académique.',
     tuitionSummary:
-      'Conditions académiques, linguistiques et financières détaillées auprès du siège social (01 BP 3842 Jéricho, Cotonou).',
+      'Conditions académiques, linguistiques et financières détaillées auprès du siège social (Vons ORCA Deco Jéricho, 01 BP 3842 Cotonou).',
     accreditation:
       'Partenariat officiel HECM — Université Polytechnique de Shandong (Chine) · Première cohorte partie fin août 2026',
     campusesNote:
@@ -1364,19 +1394,20 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
     cycle: 'Mobilité & E-learning',
     enrolCycleId: 'toutes',
     domain: 'Mobilité & Distance',
+    tuitionCategory: 'special',
     duration: 'Cursus Licence (3 ans) ou Master (2 ans) en ligne',
     schedule: 'Plateforme asynchrone 24h/24 + classes virtuelles + examens encadrés',
     prerequisites:
       'Mêmes prérequis académiques que les filières en présentiel (BAC pour la Licence, BAC+3 pour le Master).',
     tuitionSummary:
-      'Droit d’inscription 35 000 F CFA · Barème adapté à la formation à distance confirmé lors de l’inscription.',
+      'Droit d’inscription 35 000 F CFA (selon filière) · Barèmes L1/L2, L3 et Master M1/M2 selon le tarif officiel réglable en 3 tranches.',
     accreditation:
       'Plateforme officielle hecm-elearning.net · Même exigence LMD et accès aux examens ICDL',
     campusesNote:
       'Accessible depuis tout le Bénin, la diaspora et la sous-région, avec rattachement administratif aux campus HECM.',
-    imageSrc: '/assets/campus/akpakpa.jpg',
-    altText: 'Campus HECM Akpakpa reliant les parcours en présentiel et à distance sur hecm-elearning.net',
-    imageCaption: 'Plateforme officielle hecm-elearning.net adossée à l’encadrement pédagogique HECM.',
+    imageSrc: '/assets/formations/e-learning-hecm.jpg',
+    altText: 'Étudiante suivant une formation universitaire à distance sur ordinateur connecté',
+    imageCaption: 'Plateforme officielle hecm-elearning.net active depuis avril 2020 et examens ICDL.',
     excerpt:
       'Suivre les cours de Licence et de Master à distance sans interrompre son activité professionnelle ni quitter sa ville.',
     overview: [
@@ -1396,8 +1427,8 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
       {
         title: 'Filières Accessibles à Distance',
         topics: [
-          'Principales Licences tertiaires (FCA, BFA, MCC, GRH, TL, EGP, AD…)',
-          'Spécialités de Master professionnel (ACG, MSP, MP, GRH, BA, Fiscalité)',
+          'Principales Licences tertiaires (FCA, BFA, MCC, GRH, TL, EGP, SJP, SE, GCL, GPM, RI…)',
+          'Spécialités de Master professionnel (M‑ACG, M‑MSP, M‑MP, M‑GRH, M‑BA, M‑FISC, M‑DA, M‑SE, M‑GCL, M‑GPM, M‑TL…)',
           'Accompagnement de mémoire à distance par des docteurs permanents',
         ],
       },
@@ -1416,11 +1447,21 @@ export const FORMATIONS_CATALOG: FormationTrack[] = [
       'Maîtrise démontrée des environnements de travail collaboratif à distance',
     ],
     requiredDocuments: [
-      'Inscription en ligne via hecm.inscription.africawebstudent.org ou hecm-elearning.net.',
+      'Inscription en ligne via hecm.inscription.africawebstudent.net ou hecm-elearning.net.',
       'Copies numérisées et légalisées des diplômes requis selon le cycle visé (BAC ou Licence).',
-      'Pièce d’identité valide, acte de naissance et photo numérique.',
+      'Pièce d’identité valide, extrait d’acte de naissance légalisé et 2 photos d’identité.',
       'Connexion internet régulière et équipement informatique personnel.',
     ],
     sourceLabel: 'Portail hecm-elearning.net · HECM — École Leader',
   },
 ];
+
+export const FORMATIONS_CATALOG: FormationTrack[] = [
+  ...BASE_LICENCES,
+  ...NEW_LICENCE_TERTIAIRES,
+  ...NEW_LICENCE_INDUSTRIELLES,
+  ...BASE_MASTERS,
+  ...NEW_MASTER_TRACKS,
+  ...SPECIAL_TRACKS,
+];
+

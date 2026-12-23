@@ -51,3 +51,25 @@ test('zone classification and filtering group all 10 Benin campuses accurately',
   assert.equal(filterCampusesByZone(sample, 'Centre').length, 2);
   assert.equal(filterCampusesByZone(sample, 'Nord').length, 3);
 });
+
+test('CAMPUSES_BENIN reflects official brochure phones & headquarters details including Azovè', async () => {
+  const { CAMPUSES_BENIN } = await import('../i18n/content');
+  assert.equal(CAMPUSES_BENIN.length, 10);
+
+  const azove = CAMPUSES_BENIN.find((c) => c.id === 'aplahoue');
+  assert.ok(azove);
+  assert.match(azove.name, /Azovè/);
+  assert.match(azove.address, /Azovè/);
+  assert.match(azove.address, /Couffo/);
+  assert.match(azove.statusNote, /2024/);
+  assert.ok(azove.phone?.includes('+229 01 63 63 05 42'));
+
+  const calavi = CAMPUSES_BENIN.find((c) => c.id === 'abomey-calavi');
+  assert.ok(calavi);
+  assert.ok(calavi.phone?.includes('+229 01 63 63 05 49'));
+  assert.ok(calavi.phone?.includes('+229 01 95 15 77 07'));
+
+  const jericho = CAMPUSES_BENIN.find((c) => c.id === 'jericho');
+  assert.ok(jericho);
+  assert.match(jericho.address, /Vons ORCA Deco Jéricho/);
+});

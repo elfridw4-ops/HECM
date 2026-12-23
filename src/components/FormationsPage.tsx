@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { FORMATIONS_CATALOG, FormationTrack } from '../data/formationsCatalog';
 import { getVerifiedTrackEnrichment } from '../data/formationVerificationAddenda';
+import { getCompactTrackCardPriceLabel } from '../data/tuitionSchedule';
 import {
   ALL_FORMATIONS_CYCLE,
   ALL_FORMATIONS_DOMAIN,
@@ -31,7 +32,10 @@ interface FormationsPageProps {
   activeCycle?: string;
   activeDomain?: string;
   slug?: string;
-  onNavigate: (url: string) => void;
+  onNavigate: (
+    url: string,
+    options?: { preserveScroll?: boolean; replace?: boolean }
+  ) => void;
   onOpenEnrol: (defaultCycle?: 'licence' | 'master' | 'toutes') => void;
   onOpenAdviser: () => void;
   reducedMotion: boolean;
@@ -210,7 +214,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
               </nav>
 
               <p className="mt-6 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#00A54F]">
-                HECM — Répertoire académique vérifié (MESRS / CAMES)
+                HECM — Répertoire académique (MESRS / CAMES)
               </p>
               <h1 className="mt-2 font-display text-[clamp(2.5rem,4.6vw,4.25rem)] leading-[1.06] tracking-[-0.015em] text-[#F6F3EC] [text-wrap:balance]">
                 <span className="block">Toutes les filières,</span>{' '}
@@ -278,7 +282,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Code, métier, filière…"
-                  className="w-full pl-9 pr-9 py-2.5 min-h-[44px] text-[15px] text-[#14181A] bg-[#F6F3EC]/65 border border-[#14181A]/18 rounded-sm placeholder:text-[#4A524E]/75 focus:outline-none focus:border-[#00743A]"
+                  className="w-full pl-9 pr-9 py-2.5 min-h-[44px] text-[15px] text-[#14181A] bg-[#F6F3EC]/65 border border-[#14181A]/18 rounded-sm placeholder:text-[#4A524E]/75 focus:outline-none focus:border-[#00743A] [&::-webkit-search-cancel-button]:appearance-none"
                 />
                 {searchQuery && (
                   <button
@@ -315,7 +319,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                       key={cycle}
                       type="button"
                       aria-pressed={isActive}
-                      onClick={() => onNavigate(nextUrl)}
+                      onClick={() => onNavigate(nextUrl, { preserveScroll: true })}
                       className={`w-full px-4 py-3.5 min-h-[48px] flex items-center justify-between gap-3 text-left text-[15px] cursor-pointer focus-ring-light transition-colors ${
                         isActive
                           ? 'bg-[#00743A] text-white font-semibold'
@@ -414,7 +418,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                       key={domain}
                       type="button"
                       aria-pressed={isDomainActive}
-                      onClick={() => onNavigate(nextUrl)}
+                      onClick={() => onNavigate(nextUrl, { preserveScroll: true })}
                       className={`text-left py-2 min-h-[38px] text-[15px] underline-offset-4 cursor-pointer focus-ring-dark rounded-sm flex items-center justify-between gap-2 ${
                         isDomainActive
                           ? 'text-[#00A54F] font-semibold underline'
@@ -450,7 +454,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                   type="button"
                   onClick={() => {
                     setSearchQuery('');
-                    onNavigate('/formations');
+                    onNavigate('/formations', { preserveScroll: true });
                   }}
                   className="self-start sm:self-auto text-[14px] font-semibold text-[#00743A] hover:text-[#00552B] underline underline-offset-4 cursor-pointer focus-ring-light"
                 >
@@ -472,7 +476,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                     type="button"
                     onClick={() => {
                       setSearchQuery('');
-                      onNavigate('/formations');
+                      onNavigate('/formations', { preserveScroll: true });
                     }}
                     className="btn-hecm bg-[#0B2A1C] text-[#F6F3EC] font-medium text-[15px] px-5 py-2.5 min-h-[44px] rounded cursor-pointer focus-ring-light"
                   >
@@ -548,8 +552,12 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                     </div>
 
                     <div className="px-5 pb-5 pt-3 border-t border-[#14181A]/8 flex items-center justify-between gap-3">
-                      <span className="text-[13px] text-[#4A524E] tabular-nums">
-                        Dès 35&nbsp;000&nbsp;F
+                      <span className="text-[13px] font-medium text-[#4A524E] tabular-nums">
+                        {getCompactTrackCardPriceLabel({
+                          slug: track.slug,
+                          cycle: track.cycle,
+                          category: track.tuitionCategory,
+                        })}
                       </span>
                       <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#00743A] group-hover:text-[#00552B]">
                         <span>Consulter</span>
@@ -598,7 +606,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
             Filière introuvable dans le répertoire
           </h1>
           <p className="mt-4 text-[17px] leading-[1.6] text-[#4A524E]">
-            La fiche demandée n’est plus active ou son adresse a été modifiée. Parcourez l’ensemble de nos 22 parcours officiels Licence, Master et Mobilité.
+            La fiche demandée n’est plus active ou son adresse a été modifiée. Parcourez l’ensemble de nos {FORMATIONS_CATALOG.length} parcours officiels Licence, Master et Mobilité.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -963,15 +971,23 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                   </h2>
                 </div>
                 <ul className="mt-4 space-y-3 text-[15px] leading-[1.6] text-[#14181A]">
-                  {track.requiredDocuments.map((doc) => (
-                    <li key={doc} className="flex items-start gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[#B5121B] shrink-0"
-                      />
-                      <span>{doc}</span>
-                    </li>
-                  ))}
+                  {track.requiredDocuments.map((doc) => {
+                    const isOptional = doc.includes('facultatif');
+                    return (
+                      <li
+                        key={doc}
+                        className={`flex items-start gap-3 ${isOptional ? 'text-[#4A524E]' : ''}`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`mt-2.5 w-1.5 h-1.5 rounded-full shrink-0 ${
+                            isOptional ? 'bg-[#14181A]/35' : 'bg-[#B5121B]'
+                          }`}
+                        />
+                        <span>{doc}</span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </section>
 
@@ -1035,6 +1051,11 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                     </dt>
                     <dd className="mt-1 font-medium text-[#14181A]">
                       {track.prerequisites}
+                      {track.cycle === 'Licence (BAC+3)' && (
+                        <span className="mt-1.5 block text-[13px] font-normal leading-[1.5] text-[#4A524E]">
+                          Aucune série du Baccalauréat n’est refusée : les séries mentionnées sont indicatives, sous réserve que l’étudiant soit conscient des éventuels prérequis manquants et de la charge de travail supplémentaire à fournir.
+                        </span>
+                      )}
                     </dd>
                   </div>
                   <div className="py-3">
@@ -1103,14 +1124,21 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                     Parler à un conseiller
                   </button>
                 </div>
-                <div className="pt-2 border-t border-[#F6F3EC]/14 text-[13px]">
+                <div className="pt-2 border-t border-[#F6F3EC]/14 text-[13px] flex flex-col gap-1.5">
                   <a
-                    href="https://hecm.inscription.africawebstudent.org/"
+                    href="https://hecm.inscription.africawebstudent.net/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[#F6F3EC]/85 hover:text-white underline underline-offset-4 focus-ring-dark"
                   >
                     Portail officiel d’inscription ↗
+                  </a>
+                  <a
+                    href="/admissions#scolarite-officielle"
+                    onClick={(e) => handleLinkClick(e, '/admissions')}
+                    className="text-[#00A54F] hover:text-white underline underline-offset-4 focus-ring-dark"
+                  >
+                    Barème complet des 3 tranches
                   </a>
                 </div>
               </div>
