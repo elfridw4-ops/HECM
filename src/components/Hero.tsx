@@ -15,16 +15,16 @@ const REAL_HERO_CAMPUS = {
 };
 
 const MOBILE_HERO_CAMPUS = {
-  src: '/assets/campus/hero-mobile-facade.jpg',
-  alt: 'Façade vitrée courbe du campus HECM entourée de palmiers sous un ciel lumineux.',
-  width: 680,
-  height: 989,
+  src: '/assets/campus/hero-mobile-hecm.jpg',
+  alt: 'Façade principale du campus HECM surmontée de l’enseigne HECM et de son entrée à colonnade blanche.',
+  width: 720,
+  height: 792,
 };
 
 /**
  * Section Hero : composition architecturale équilibrée pour mobile, portable (1280×720) et grand écran
  * - Images pleine hauteur dès y=0 sous un header transparent, sans bandeau opaque supérieur
- * - Sur mobile : façade verticale claire bien dégagée en haut, fondu maîtrisé sous le titre
+ * - Sur mobile : façade HECM complète avec enseigne dégagée sous le header et fondu maîtrisé sous le titre
  * - Sur ordinateur : façade d’Abomey-Calavi dégagée à droite, lisibilité éditoriale maximale à gauche
  */
 export const Hero: React.FC<HeroProps> = ({
@@ -93,11 +93,15 @@ export const Hero: React.FC<HeroProps> = ({
       className="relative bg-[#0B2A1C] text-[#F6F3EC] overflow-x-clip"
     >
       {/* Main Hero Canvas: Edge-to-edge starting at y=0 underneath transparent Header */}
-      <div className="relative min-h-[670px] sm:min-h-[700px] lg:min-h-[clamp(540px,calc(100svh-104px),660px)] flex flex-col justify-end overflow-hidden">
-        {/* Mobile Layer 0: Full-height vertical HECM building unobstructed across sky & upper architecture */}
+      <div className="relative min-h-[700px] sm:min-h-[720px] lg:min-h-[clamp(540px,calc(100svh-104px),660px)] flex flex-col justify-end overflow-hidden">
+        {/* Mobile Layer 0: HECM facade photo framed cleanly below the transparent header over a matched sky backdrop */}
         <div
           className="lg:hidden absolute inset-0 pointer-events-none animate-hero-fade"
-          style={{ animationDelay: '40ms' }}
+          style={{
+            animationDelay: '40ms',
+            background:
+              'linear-gradient(180deg, #4B7EB8 0%, #6193C9 14%, #0B2A1C 62%, #0B2A1C 100%)',
+          }}
         >
           {mobileImageFailed ? (
             <div
@@ -106,27 +110,37 @@ export const Hero: React.FC<HeroProps> = ({
               className="w-full h-full bg-gradient-to-br from-[#0B2A1C] via-[#00552B] to-[#0B2A1C]"
             />
           ) : (
-            <img
-              src={MOBILE_HERO_CAMPUS.src}
-              alt={MOBILE_HERO_CAMPUS.alt}
-              width={MOBILE_HERO_CAMPUS.width}
-              height={MOBILE_HERO_CAMPUS.height}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              referrerPolicy="no-referrer"
-              onError={() => setMobileImageFailed(true)}
-              className="w-full h-full object-cover object-top"
-            />
+            <div
+              className="absolute inset-x-0 top-[86px] h-[440px] sm:h-[490px]"
+              style={{
+                maskImage:
+                  'linear-gradient(180deg, transparent 0%, rgba(0,0,0,1) 2.5%, rgba(0,0,0,1) 100%)',
+                WebkitMaskImage:
+                  'linear-gradient(180deg, transparent 0%, rgba(0,0,0,1) 2.5%, rgba(0,0,0,1) 100%)',
+              }}
+            >
+              <img
+                src={MOBILE_HERO_CAMPUS.src}
+                alt={MOBILE_HERO_CAMPUS.alt}
+                width={MOBILE_HERO_CAMPUS.width}
+                height={MOBILE_HERO_CAMPUS.height}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                onError={() => setMobileImageFailed(true)}
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
           )}
 
-          {/* Ultra-light top contrast veil for transparent header + crisp lower scrim behind text leaving upper building unobstructed */}
+          {/* Soft lower emerald scrim for text legibility leaving rooftop HECM sign & facade completely clear */}
           <div
             aria-hidden="true"
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                'linear-gradient(180deg, rgba(11, 42, 28, 0.34) 0%, rgba(11, 42, 28, 0.06) 14%, rgba(11, 42, 28, 0) 35%, rgba(11, 42, 28, 0.62) 47%, rgba(11, 42, 28, 0.90) 60%, #0B2A1C 76%, #0B2A1C 100%)',
+                'linear-gradient(180deg, rgba(11, 42, 28, 0.14) 0%, rgba(11, 42, 28, 0) 11%, rgba(11, 42, 28, 0) 39%, rgba(11, 42, 28, 0.62) 51%, rgba(11, 42, 28, 0.92) 62%, #0B2A1C 74%, #0B2A1C 100%)',
             }}
           />
         </div>
@@ -191,7 +205,7 @@ export const Hero: React.FC<HeroProps> = ({
         />
 
         {/* Foreground Content Row: Generous top space on mobile so building shines above headline */}
-        <div className="relative z-10 w-full px-[4.4%] pt-[345px] sm:pt-[370px] pb-7 lg:pt-32 xl:pt-36 lg:pb-10">
+        <div className="relative z-10 w-full px-[4.4%] pt-[362px] sm:pt-[385px] pb-7 lg:pt-32 xl:pt-36 lg:pb-10">
           <div className="max-w-[590px]">
             <p
               className="inline-flex items-center gap-2 text-[13px] lg:text-[14px] font-medium tracking-[0.06em] uppercase text-[#F6F3EC] [text-shadow:0_1px_10px_rgba(11,42,28,0.85)] mb-2.5 animate-hero-fade"
