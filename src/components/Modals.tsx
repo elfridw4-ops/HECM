@@ -60,7 +60,7 @@ export const Modals: React.FC<ModalsProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
-  // Reset form state when modal opens/changes
+  // Réinitialise l’état du formulaire à l’ouverture ou au changement de modale
   useEffect(() => {
     if (!modal) return;
     setErrors({});
@@ -109,7 +109,7 @@ export const Modals: React.FC<ModalsProps> = ({
     }
 
     setIsSubmitting(true);
-    // Guarantee >= 350ms visible loading state to avoid flicker
+    // Garantit au moins 350 ms d’affichage de chargement pour éviter tout scintillement
     await new Promise((r) => window.setTimeout(r, 380));
     const refCode = generateReferenceCode(mode === 'enrol' ? 'HECM' : 'ADV');
     setIsSubmitting(false);
@@ -128,14 +128,14 @@ export const Modals: React.FC<ModalsProps> = ({
       aria-modal="true"
       aria-labelledby="hecm-modal-title"
     >
-      {/* Backdrop */}
+      {/* Voile d’arrière-plan */}
       <div
         onClick={onClose}
         className="fixed inset-0 bg-[#14181A]/60"
         aria-hidden="true"
       />
 
-      {/* Dialog surface */}
+      {/* Surface de la boîte de dialogue */}
       <div className="relative z-10 w-full max-w-xl max-h-[92vh] overflow-y-auto bg-[#F6F3EC] text-[#14181A] border border-[#14181A]/15 rounded-sm shadow-2xl p-5 sm:p-8">
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#14181A]/12">
           <div>
@@ -165,7 +165,7 @@ export const Modals: React.FC<ModalsProps> = ({
           </button>
         </div>
 
-        {/* Enrolment or Adviser Form */}
+        {/* Formulaire de pré-inscription ou de conseil */}
         {isFormModal && (
           <div className="mt-5">
             {submittedRef ? (
@@ -431,7 +431,7 @@ export const Modals: React.FC<ModalsProps> = ({
           </div>
         )}
 
-        {/* Programme Detail Modal */}
+        {/* Modale de détail de programme */}
         {modal.type === 'programme' && (
           <div className="mt-5 space-y-5">
             <p className="text-[17px] leading-[1.6] text-[#4A524E]">
@@ -494,7 +494,7 @@ export const Modals: React.FC<ModalsProps> = ({
           </div>
         )}
 
-        {/* Privacy-first Video Preview Modal */}
+        {/* Modale de prévisualisation vidéo respectueuse de la vie privée */}
         {modal.type === 'video' && (
           <div className="mt-5 space-y-4">
             <div
@@ -541,7 +541,7 @@ export const Modals: React.FC<ModalsProps> = ({
           </div>
         )}
 
-        {/* Legal / Privacy Draft Modal */}
+        {/* Modale des mentions légales et confidentialité */}
         {modal.type === 'legal' && (
           <div className="mt-5 space-y-4">
             {(modal.kind === 'privacy'

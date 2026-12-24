@@ -28,7 +28,7 @@ export const PassportSection: React.FC<PassportSectionProps> = ({
       className="bg-[#F6F3EC] text-[#14181A] py-16 lg:py-20 px-[4.4%] border-b border-[#14181A]/10"
     >
       <div className="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        {/* Left column: Concise 4-milestone editorial summary + CTAs */}
+        {/* Colonne gauche : synthèse éditoriale en 4 étapes et boutons d’action */}
         <div className={`lg:col-span-6 reveal-item ${visible ? 'is-visible' : ''}`}>
           <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-[#00743A]">
             {content.kicker}
@@ -100,7 +100,7 @@ export const PassportSection: React.FC<PassportSectionProps> = ({
           </div>
         </div>
 
-        {/* Right column: Single documentary highlight frame linking conceptually to /international */}
+        {/* Colonne droite : visuel documentaire principal renvoyant vers /international */}
         {leadStep && (
           <div
             className={`lg:col-span-6 reveal-item ${visible ? 'is-visible' : ''}`}

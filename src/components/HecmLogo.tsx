@@ -7,8 +7,8 @@ interface HecmLogoProps {
 }
 
 /**
- * Official HECM — École Leader brand mark (untouched authentic logo PNG).
- * Transparent background integrates cleanly on both Vert Nuit (#0B2A1C) and light surfaces.
+ * Logo officiel HECM — École Leader (image PNG authentique non modifiée).
+ * Son fond transparent s’intègre aussi bien sur Vert Nuit (#0B2A1C) que sur fond clair.
  */
 export const HecmLogo: React.FC<HecmLogoProps> = ({
   className = '',

@@ -23,7 +23,7 @@ test('FORMATIONS_CATALOG includes all 25 verified Licences, 15 Masters, and 2 sp
   assert.equal(mobility.length, 2);
   assert.equal(FORMATIONS_CATALOG.length, 42);
 
-  // Verify unique slugs across full catalog
+  // Vérifie l’unicité des identifiants (slugs) sur tout le catalogue
   const slugSet = new Set(FORMATIONS_CATALOG.map((f) => f.slug));
   assert.equal(slugSet.size, FORMATIONS_CATALOG.length);
 });

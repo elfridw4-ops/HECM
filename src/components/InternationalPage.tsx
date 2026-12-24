@@ -29,10 +29,10 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({
 
   return (
     <div className="bg-[#F6F3EC] text-[#14181A]">
-      {/* HERO — Asymmetric Dual-Photo Prestige Collage on Vert Nuit (inspired by Unipix variant & Journey.jpg) */}
+      {/* HÉROS — Collage asymétrique à deux photos sur Vert Nuit */}
       <header className="bg-[#0B2A1C] text-[#F6F3EC] pt-[122px] pb-20 px-[4.4%] overflow-x-clip">
         <div className="max-w-[1380px] mx-auto grid grid-cols-1 lg:grid-cols-[3fr_6fr_3fr] gap-8 lg:gap-8 items-center">
-          {/* Left offset photo */}
+          {/* Photo décalée à gauche */}
           <figure className="hidden lg:block lg:mt-14">
             <div className="aspect-[4/3] w-full overflow-hidden rounded-sm border border-[#F6F3EC]/18 bg-[#0B2A1C]">
               <img
@@ -51,7 +51,7 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({
             </figcaption>
           </figure>
 
-          {/* Center editorial hero message */}
+          {/* Message éditorial central */}
           <div className="text-left lg:text-center flex flex-col lg:items-center">
             <nav aria-label="Fil d’Ariane" className="text-[14px] text-[#F6F3EC]/80">
               <ol className="flex flex-wrap items-center gap-2 lg:justify-center">
@@ -103,7 +103,7 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({
             </div>
           </div>
 
-          {/* Right offset photo (landscape 4/3 preserves entire 6-student cohort) */}
+          {/* Photo décalée à droite (format 4/3 préservant toute la promotion de 6 étudiants) */}
           <figure className="lg:-mt-12">
             <div className="aspect-[16/10] lg:aspect-[4/3] w-full overflow-hidden rounded-sm border border-[#F6F3EC]/18 bg-[#0B2A1C]">
               <img
@@ -124,7 +124,7 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({
         </div>
       </header>
 
-      {/* BAND 2 — Chronological 4-Step Passeport HECM */}
+      {/* BANDEAU 2 — Parcours chronologique Passeport HECM en 4 étapes */}
       <section aria-labelledby="passport-steps-heading" className="bg-[#F6F3EC] py-20 px-[4.4%] border-b border-[#14181A]/10">
         <div className="max-w-[1320px] mx-auto">
           <div className="max-w-[680px]">
@@ -195,7 +195,7 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({
         </div>
       </section>
 
-      {/* BAND 3 — 3 Verified Institutional Pillars */}
+      {/* BANDEAU 3 — 3 piliers institutionnels vérifiés */}
       <section aria-labelledby="pillars-heading" className="bg-white py-20 px-[4.4%] border-b border-[#14181A]/10">
         <div className="max-w-[1320px] mx-auto">
           <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#00743A]">
@@ -273,7 +273,7 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({
         </div>
       </section>
 
-      {/* BAND 4 — Official video reports (click-to-load) */}
+      {/* BANDEAU 4 — Reportages vidéo officiels (chargement au clic) */}
       {featuredVideos.length > 0 && (
         <section aria-labelledby="intl-videos-heading" className="bg-[#F6F3EC] py-20 px-[4.4%]">
           <div className="max-w-[1320px] mx-auto">

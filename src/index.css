@@ -5,10 +5,7 @@
   --hecm-palmier: #00743A;
   --hecm-foret: #00552B;
   --hecm-nuit: #0B2A1C;
-  --hecm-rouge: #EE1C23;
   --hecm-brique: #B5121B;
-  --hecm-brique-hover: #960E16;
-  --hecm-rouge-clair: #FF5A5F;
   --hecm-ivoire: #F6F3EC;
   --hecm-encre: #14181A;
   --hecm-ardoise: #4A524E;
@@ -35,21 +32,17 @@ body {
   font-weight: 600;
 }
 
-.font-body {
-  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-}
-
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Scroll margin for anchored sections under 88px fixed header */
+/* Marge de défilement pour les sections ancrées sous l’en-tête fixe de 88px */
 section[id],
 main[id] {
   scroll-margin-top: calc(var(--header-h) + 16px);
 }
 
-/* Focus rings adapted to surface polarity */
+/* Contours de focus adaptés au contraste de la surface */
 .focus-ring-light:focus-visible {
   outline: 2px solid var(--hecm-palmier);
   outline-offset: 3px;
@@ -60,7 +53,7 @@ main[id] {
   outline-offset: 3px;
 }
 
-/* Tactile button press and micro-lift — explicit properties only (never transition: all) */
+/* Micro-élévation et appui tactile des boutons (propriétés explicites uniquement) */
 .btn-hecm {
   transition-property: transform, background-color, border-color, color, box-shadow;
   transition-duration: 200ms;
@@ -75,7 +68,7 @@ main[id] {
   transform: scale(0.97);
 }
 
-/* Nav link animated underline from left */
+/* Soulignement animé des liens de navigation depuis la gauche */
 .nav-link-underline {
   position: relative;
 }
@@ -101,7 +94,7 @@ main[id] {
   transform: scaleX(1);
 }
 
-/* Scrolled navbar translucent frosted glass + @supports fallback */
+/* Effet verre dépoli translucide au défilement de l’en-tête avec repli @supports */
 .header-scrolled-glass {
   background: rgb(11 42 28 / 0.64);
   backdrop-filter: blur(18px) saturate(1.3);
@@ -115,7 +108,7 @@ main[id] {
   }
 }
 
-/* Section reveal helper */
+/* Apparition progressive des sections au défilement */
 .reveal-item {
   opacity: 0;
   transform: translateY(16px);
@@ -129,17 +122,7 @@ main[id] {
   transform: translateY(0);
 }
 
-/* Hero initial entrance keyframes */
-@keyframes hero-photo-in {
-  from {
-    opacity: 0;
-    transform: scale(1.06);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
+/* Animations d’entrée du bloc principal d’accueil */
 
 @keyframes hero-line-in {
   from {
@@ -197,10 +180,6 @@ main[id] {
   }
 }
 
-.animate-hero-photo {
-  animation: hero-photo-in 800ms var(--ease-sceau) both;
-}
-
 .animate-hero-line {
   animation: hero-line-in 600ms var(--ease-sceau) both;
 }
@@ -223,7 +202,7 @@ main[id] {
   animation: map-pin-pulse 300ms var(--ease-sceau) 1;
 }
 
-/* Mobile footer accordion smooth grid transition */
+/* Transition fluide des accordéons du pied de page mobile */
 .accordion-panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -252,7 +231,6 @@ main[id] {
     scroll-behavior: auto;
   }
 
-  .animate-hero-photo,
   .animate-hero-line,
   .animate-hero-fade,
   .animate-hero-cta,

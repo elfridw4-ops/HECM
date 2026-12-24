@@ -94,9 +94,9 @@ export const Hero: React.FC<HeroProps> = ({
       aria-labelledby="hero-heading"
       className="relative bg-[#0B2A1C] text-[#F6F3EC] overflow-x-clip"
     >
-      {/* Main Hero Canvas: Edge-to-edge starting at y=0 underneath transparent Header */}
+      {/* Toile principale du héros : bord à bord dès y=0 sous l’en-tête transparent */}
       <div className="relative min-h-[700px] sm:min-h-[720px] lg:min-h-[clamp(540px,calc(100svh-104px),660px)] flex flex-col justify-end overflow-hidden">
-        {/* Mobile Layer 0: HECM facade photo framed cleanly below the transparent header over a matched sky backdrop */}
+        {/* Couche mobile 0 : façade HECM cadrée sous l’en-tête transparent sur un ciel assorti */}
         <div
           className="lg:hidden absolute inset-0 pointer-events-none animate-hero-fade"
           style={{
@@ -136,7 +136,7 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
           )}
 
-          {/* Soft lower emerald scrim for text legibility leaving rooftop HECM sign & facade completely clear */}
+          {/* Voile émeraude inférieur pour la lisibilité du texte en gardant l’enseigne HECM nette */}
           <div
             aria-hidden="true"
             className="absolute inset-0 pointer-events-none"
@@ -147,7 +147,7 @@ export const Hero: React.FC<HeroProps> = ({
           />
         </div>
 
-        {/* Desktop Layer 0: Wide HECM campus building framed edge-to-edge from y=0 underneath transparent header */}
+        {/* Couche ordinateur 0 : façade HECM panoramique bord à bord dès y=0 sous l’en-tête transparent */}
         <div
           className="hidden lg:block absolute inset-0 pointer-events-none animate-hero-fade"
           style={{ animationDelay: '40ms' }}
@@ -184,7 +184,7 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
         </div>
 
-        {/* Desktop Layer 1: Left-edge emerald scrim over text column + light transparent header veil */}
+        {/* Couche ordinateur 1 : dégradé émeraude à gauche et léger voile supérieur pour le menu */}
         <div
           aria-hidden="true"
           className="hidden lg:block absolute inset-0 z-[2] pointer-events-none"
@@ -202,7 +202,7 @@ export const Hero: React.FC<HeroProps> = ({
           }}
         />
 
-        {/* Foreground Content Row: Generous top space on mobile so building shines above headline */}
+        {/* Contenu principal : marge haute généreuse sur mobile pour dégager la façade */}
         <div className="relative z-10 w-full px-[4.4%] pt-[362px] sm:pt-[385px] pb-7 lg:pt-32 xl:pt-36 lg:pb-10">
           <div className="max-w-[590px]">
             <p
@@ -265,7 +265,7 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
       </div>
 
-      {/* Full-width 4-column institutional KPI strip (visible within initial laptop fold) */}
+      {/* Bandeau pleine largeur des 4 indicateurs clés (visible dès l’écran d’ouverture) */}
       <div className="relative z-10 bg-[#0B2A1C] border-t border-[#F6F3EC]/16">
         <dl className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#F6F3EC]/14">
           {content.stats.map((stat, idx) => (

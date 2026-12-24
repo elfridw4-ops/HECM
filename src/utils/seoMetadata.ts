@@ -34,13 +34,13 @@ export interface SocialShareTargets {
 
 const DEFAULT_OG_IMAGE_PATH = '/assets/share/og-hecm.jpg';
 
-/** Normalize internal paths as clean root-relative URLs independent of final domain */
+/** Normalise les chemins internes en URL relatives à la racine, indépendantes du domaine final */
 export function normalizeRelativeUrl(path: string): string {
   if (!path) return '/';
   return path.startsWith('/') ? path : `/${path}`;
 }
 
-/** Build encoded outbound share links for major social channels */
+/** Génère les liens encodés de partage pour les principaux réseaux sociaux */
 export function buildSocialShareTargets(params: {
   url: string;
   title: string;
@@ -77,7 +77,7 @@ function buildBreadcrumbJsonLd(
   };
 }
 
-/** Compute domain-agnostic relative SEO, OpenGraph, Twitter & JSON-LD structured data */
+/** Calcule les métadonnées SEO, OpenGraph, Twitter et données structurées JSON-LD relatives au domaine */
 export function buildRouteSeoMetadata(params: {
   route: AppRoute;
   content: SiteContent;

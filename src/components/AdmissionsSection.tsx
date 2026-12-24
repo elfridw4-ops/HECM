@@ -28,7 +28,7 @@ export const AdmissionsSection: React.FC<AdmissionsSectionProps> = ({
       className="bg-[#0B2A1C] text-[#F6F3EC] py-16 lg:py-20 px-[4.4%]"
     >
       <div className="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-        {/* Left column: Surtitre, titre, intro, primary CTAs & link to /admissions */}
+        {/* Colonne gauche : surtitre, titre, introduction, boutons d’action et lien vers /admissions */}
         <div className={`lg:col-span-6 reveal-item ${visible ? 'is-visible' : ''}`}>
           <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-[#F6F3EC]/75">
             {content.kicker}
@@ -85,7 +85,7 @@ export const AdmissionsSection: React.FC<AdmissionsSectionProps> = ({
           </div>
         </div>
 
-        {/* Right column: Compact fee, calendar & portals card (full 01-04 staircase lives on /admissions) */}
+        {/* Colonne droite : fiche concise frais, calendrier et portails (le détail 01–04 est sur /admissions) */}
         <div
           className={`lg:col-span-6 reveal-item ${visible ? 'is-visible' : ''}`}
           style={{ transitionDelay: visible ? '80ms' : '0ms' }}

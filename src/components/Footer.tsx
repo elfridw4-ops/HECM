@@ -69,9 +69,9 @@ export const Footer: React.FC<FooterProps> = ({
   return (
     <footer className="bg-[#0B2A1C] text-[#F6F3EC] py-16 px-[4.4%]">
       <div className="max-w-[1320px] mx-auto">
-        {/* Desktop 5-column layout / Mobile logo + accordions */}
+        {/* Grille 5 colonnes sur ordinateur / logo + accordéons sur mobile */}
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10 pb-12 border-b border-[#F6F3EC]/16">
-          {/* Column 1: Official brand emblem + tagline */}
+          {/* Colonne 1 : logo officiel et slogan */}
           <div className="lg:col-span-1">
             <HecmLogo />
             <p className="mt-4 text-[15px] leading-[1.55] text-[#F6F3EC]/82 max-w-[26ch]">
@@ -79,12 +79,12 @@ export const Footer: React.FC<FooterProps> = ({
             </p>
           </div>
 
-          {/* Columns 2-5 */}
+          {/* Colonnes 2 à 5 */}
           {content.columns.map((col) => {
             const isOpen = openColId === col.id;
             return (
               <div key={col.id} className="border-b border-[#F6F3EC]/14 lg:border-b-0 pb-3 lg:pb-0">
-                {/* Mobile accordion button */}
+                {/* Bouton accordéon sur mobile */}
                 <button
                   type="button"
                   onClick={() => toggleCol(col.id)}
@@ -100,12 +100,12 @@ export const Footer: React.FC<FooterProps> = ({
                   />
                 </button>
 
-                {/* Desktop static column heading */}
+                {/* Titre de colonne statique sur ordinateur */}
                 <h3 className="hidden lg:block font-medium text-[17px] tracking-[0.01em] text-[#F6F3EC]">
                   {col.title}
                 </h3>
 
-                {/* Mobile accordion body + Desktop always visible */}
+                {/* Contenu repliable sur mobile / toujours visible sur ordinateur */}
                 <div
                   className="accordion-panel lg:block"
                   data-open={isOpen ? 'true' : 'false'}
@@ -140,7 +140,7 @@ export const Footer: React.FC<FooterProps> = ({
           })}
         </div>
 
-        {/* Bottom bar: Copyright left, Legal links right */}
+        {/* Barre inférieure : droits d’auteur à gauche, liens légaux à droite */}
         <div className="pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[14px] text-[#F6F3EC]/75">
           <p>{content.copyright}</p>
 

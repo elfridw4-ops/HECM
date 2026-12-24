@@ -35,7 +35,7 @@ export default function App() {
 
   const content = SITE_CONTENT[locale];
 
-  // Respect prefers-reduced-motion dynamically
+  // Respecte dynamiquement la préférence système de réduction des animations
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReducedMotion(mq.matches);
@@ -44,7 +44,7 @@ export default function App() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Listen to browser Back/Forward history navigation
+  // Écoute la navigation Précédent / Suivant de l’historique du navigateur
   useEffect(() => {
     const onPopState = () => {
       setRoute(parseAppRoute(window.location.pathname, window.location.search));
@@ -55,7 +55,7 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  // Central SPA navigation helper supporting /, /#section, /formations*, and /actualites*
+  // Helper central de navigation SPA gérant /, /#section, /formations* et /actualites*
   const navigateTo = useCallback(
     (target: string, options?: { preserveScroll?: boolean; replace?: boolean }) => {
       setDrawerOpen(false);
@@ -97,7 +97,7 @@ export default function App() {
     [reducedMotion]
   );
 
-  // Sync <html lang>, <title>, meta tags, OpenGraph/Twitter share cards, canonical, and JSON-LD structured data
+  // Synchronise <html lang>, <title>, balises meta, OpenGraph/Twitter, canonical et JSON-LD
   useEffect(() => {
     document.documentElement.lang = locale;
 
@@ -182,7 +182,7 @@ export default function App() {
     syncJsonLd('hecm-breadcrumb-jsonld', seo.breadcrumbJsonLd);
   }, [locale, route, content]);
 
-  // Track visible section or active sub-route for header aria-current="page"
+  // Suit la section visible ou la sous-route active pour aria-current="page" dans l’en-tête
   useEffect(() => {
     if (route.view === 'news-index' || route.view === 'news-article') {
       setActiveSection('actualites');
@@ -230,7 +230,7 @@ export default function App() {
     return () => observer.disconnect();
   }, [route]);
 
-  // Auto-dismiss live toast
+  // Masquage automatique de la notification temporaire
   useEffect(() => {
     if (!toastMessage) return;
     const t = window.setTimeout(() => setToastMessage(null), 5000);
@@ -245,7 +245,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F3EC] text-[#14181A]">
-      {/* First element in DOM: accessible Skip Link */}
+      {/* Premier élément du DOM : lien d’évitement accessible */}
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[500] focus:bg-[#0B2A1C] focus:text-[#F6F3EC] focus:px-4 focus:py-2.5 focus:rounded focus:shadow-lg focus:outline-2 focus:outline-[#F6F3EC]"
@@ -394,7 +394,7 @@ export default function App() {
         onNotify={(msg) => setToastMessage(msg)}
       />
 
-      {/* Polite aria-live toast notification (z-400) */}
+      {/* Notification aria-live polie (z-400) */}
       <div
         aria-live="polite"
         aria-atomic="true"

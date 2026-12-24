@@ -58,7 +58,7 @@ export const ShareCard: React.FC<ShareCardProps> = ({
         url: shareUrl,
       });
     } catch {
-      // User dismissed share sheet cleanly
+      // L’utilisateur a fermé le panneau de partage volontairement
     }
   };
 
@@ -73,7 +73,7 @@ export const ShareCard: React.FC<ShareCardProps> = ({
         </p>
       </div>
 
-      {/* Primary Copy Link button */}
+      {/* Bouton principal de copie du lien */}
       <button
         type="button"
         onClick={handleCopy}
@@ -96,7 +96,7 @@ export const ShareCard: React.FC<ShareCardProps> = ({
         )}
       </button>
 
-      {/* Outbound Social Channels (2x2 rectangular editorial grid, no pills) */}
+      {/* Réseaux sociaux externes (grille éditoriale 2×2 rectangulaire) */}
       <div className="grid grid-cols-2 gap-2" role="group" aria-label={heading}>
         <a
           href={targets.whatsapp}

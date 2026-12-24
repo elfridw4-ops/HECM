@@ -55,7 +55,7 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
           </p>
         </div>
 
-        {/* Sub-band 1: Vertical Short Reels (TikTok & Campus Shorts) */}
+        {/* Sous-bandeau 1 : formats courts verticaux (TikTok et campus) */}
         <div
           className={`mt-12 reveal-item ${visible ? 'is-visible' : ''}`}
           style={{ transitionDelay: visible ? '60ms' : '0ms' }}
@@ -124,7 +124,7 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
                           style={{ transitionTimingFunction: 'var(--ease-sceau)' }}
                         />
 
-                        {/* Dark gradient for crisp title & play legibility */}
+                        {/* Dégradé sombre garantissant la lisibilité du titre et du bouton Lire */}
                         <div
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-0"
@@ -134,7 +134,7 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
                           }}
                         />
 
-                        {/* Top-left format label */}
+                        {/* Étiquette de format en haut à gauche */}
                         <span
                           aria-hidden="true"
                           className="pointer-events-none absolute top-3 left-3 px-2 py-0.5 rounded-sm bg-[#0B2A1C]/85 text-[#F6F3EC] text-[11px] font-medium tracking-[0.06em] uppercase border border-[#F6F3EC]/18"
@@ -142,7 +142,7 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
                           {reel.tag}
                         </span>
 
-                        {/* Full-frame accessible Play action */}
+                        {/* Zone cliquable accessible « Lire » sur toute la carte */}
                         <button
                           type="button"
                           onClick={() => handlePlayReel(reel.id)}
@@ -171,7 +171,7 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
             })}
           </div>
 
-          {/* Crisp editorial TikTok notice */}
+          {/* Encart éditorial TikTok concis */}
           <div className="mt-5 px-4 py-3.5 bg-[#F6F3EC] border border-[#14181A]/10 rounded-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[14px]">
             <div>
               <strong className="font-semibold text-[#14181A]">
@@ -191,7 +191,7 @@ export const VoicesSection: React.FC<VoicesSectionProps> = ({
           </div>
         </div>
 
-        {/* Concise Editorial Strip redirecting full official reports to /international & /campus */}
+        {/* Bandeau éditorial concis renvoyant vers les reportages (/international) et les campus */}
         <div className="mt-10 pt-7 border-t border-[#14181A]/12 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <p className="text-[15px] text-[#4A524E] max-w-[60ch]">
             Les reportages officiels ainsi que la galerie complète des 10 campus sont disponibles sur nos pages dédiées.

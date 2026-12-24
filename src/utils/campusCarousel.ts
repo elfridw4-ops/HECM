@@ -1,4 +1,4 @@
-/** Pure carousel index helpers for the 10-campus hero showcase */
+/** Utilitaires purs d’indexation du carrousel des 10 campus */
 
 export function normalizeCarouselIndex(index: number, total: number): number {
   if (total <= 0) return 0;

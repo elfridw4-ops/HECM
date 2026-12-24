@@ -149,7 +149,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
     }
   }, [mode, activeCycle, activeDomain]);
 
-  // ==================== VIEW 1: ACADEMIC DIRECTORY (/formations) ====================
+  // ==================== VUE 1 : RÉPERTOIRE DES FORMATIONS (/formations) ====================
   if (mode === 'index') {
     const cycles = getFormationCycles(FORMATIONS_CATALOG);
     const domains = getFormationDomains(FORMATIONS_CATALOG);
@@ -172,7 +172,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
 
     return (
       <div className="bg-[#F6F3EC] text-[#14181A]">
-        {/* Architectural Full-Width Hero Banner (inspired by Burman.jpg on Vert Nuit) */}
+        {/* Bannière héro pleine largeur sur Vert Nuit */}
         <header className="relative bg-[#0B2A1C] text-[#F6F3EC] pt-[124px] pb-14 lg:pb-16 px-[4.4%] overflow-hidden">
           <img
             src="/assets/campus/abomey-calavi.jpg"
@@ -226,7 +226,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
               </p>
             </div>
 
-            {/* Key Academic Figures Strip */}
+            {/* Bandeau des chiffres clés académiques */}
             <dl className="lg:col-span-4 grid grid-cols-3 gap-4 pt-5 lg:pt-0 lg:border-l lg:border-[#F6F3EC]/22 lg:pl-8 border-t border-[#F6F3EC]/20 lg:border-t-0">
               <div>
                 <dt className="text-[12px] uppercase tracking-[0.07em] text-[#F6F3EC]/75">
@@ -256,14 +256,14 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
           </div>
         </header>
 
-        {/* Burman-Inspired Two-Column Academic Navigator & Directory */}
+        {/* Navigateur académique et répertoire en deux colonnes */}
         <div className="max-w-[1320px] mx-auto px-[4.4%] py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* LEFT RAIL: Instant Search + Vertical Cycle Menu */}
+          {/* Colonne gauche : recherche instantanée et menu vertical des cycles */}
           <aside
             aria-label="Filtrer les formations"
             className="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-[104px] space-y-6"
           >
-            {/* Search input */}
+            {/* Champ de recherche */}
             <div className="bg-white border border-[#14181A]/14 rounded-sm p-4">
               <label
                 htmlFor="formations-search"
@@ -297,7 +297,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
               </div>
             </div>
 
-            {/* Burman vertical stacked cycle selector */}
+            {/* Sélecteur vertical des cycles */}
             <div
               role="group"
               aria-label="Filtrer par cycle d’études"
@@ -348,7 +348,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
               </div>
             </div>
 
-            {/* Secondary quick orientation card */}
+            {/* Carte secondaire d’orientation rapide */}
             <div className="bg-white border border-[#14181A]/14 rounded-sm p-5">
               <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00743A]">
                 Besoin d’un avis ?
@@ -366,9 +366,9 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
             </div>
           </aside>
 
-          {/* RIGHT COLUMN: Vert Nuit Highlight Band (Domains) + Filières Grid */}
+          {/* Colonne droite : bandeau Vert Nuit des domaines et grille des filières */}
           <div className="lg:col-span-8 xl:col-span-9 min-w-0">
-            {/* Vert Nuit Editorial Highlight Block (Burman red block adapted to HECM palette) */}
+            {/* Bloc éditorial Vert Nuit des domaines académiques */}
             <section
               aria-labelledby="domains-panel-heading"
               className="bg-[#0B2A1C] text-[#F6F3EC] rounded-sm p-6 sm:p-8 mb-8 border border-[#0B2A1C]"
@@ -435,7 +435,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
               </div>
             </section>
 
-            {/* Result Counter & Reset Bar */}
+            {/* Barre du compteur de résultats et réinitialisation */}
             <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[#14181A]/12">
               <p className="text-[15px] text-[#4A524E] tabular-nums">
                 <strong className="font-semibold text-[#14181A]">
@@ -572,7 +572,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
               </div>
             )}
 
-            {/* Institutional Guidance Footer Strip */}
+            {/* Bandeau institutionnel d’accompagnement */}
             <div className="mt-14 pt-8 border-t border-[#14181A]/12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <p className="text-[14px] text-[#4A524E] max-w-[68ch]">
                 Toutes les filières sont organisées selon l’architecture LMD (MESRS / CAMES), avec préparation au certificat numérique ICDL et stages appuyés par le réseau d’entreprises CCIB.
@@ -592,7 +592,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
     );
   }
 
-  // ==================== VIEW 2: DEDICATED FILIÈRE PAGE (/formations/<slug>) ====================
+  // ==================== VUE 2 : FICHE DÉTAILLÉE FILIÈRE (/formations/<slug>) ====================
   const track = FORMATIONS_CATALOG.find((t) => t.slug === slug) ?? null;
 
   if (!track) {
@@ -644,7 +644,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
 
   return (
     <article className="bg-[#F6F3EC] text-[#14181A]">
-      {/* Thin horizontal reading progress bar */}
+      {/* Fine barre horizontale de progression de lecture */}
       {!reducedMotion && (
         <div
           aria-hidden="true"
@@ -657,7 +657,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
         </div>
       )}
 
-      {/* White Editorial Programme Masthead */}
+      {/* En-tête éditorial clair de la fiche programme */}
       <header className="bg-white border-b border-[#14181A]/12 pt-[124px] pb-12 px-[4.4%]">
         <div className="max-w-[1140px] mx-auto">
           <nav aria-label="Fil d’Ariane" className="text-[14px] text-[#4A524E]">
@@ -691,7 +691,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
             </ol>
           </nav>
 
-          {/* Unboxed typographic metadata strip */}
+          {/* Bandeau typographique épuré des métadonnées */}
           <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[14px] font-medium text-[#4A524E]">
             <span
               translate="no"
@@ -747,7 +747,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
         </div>
       </header>
 
-      {/* Main Content + Sticky Margin Sidebar */}
+      {/* Contenu principal et barre latérale fixe */}
       <div className="py-12 lg:py-16 px-[4.4%]">
         <div className="max-w-[1140px] mx-auto">
           <figure className="bg-white border border-[#14181A]/12 rounded-sm overflow-hidden">
@@ -760,9 +760,9 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
           </figure>
 
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left 8-col Academic Specification */}
+            {/* Spécification académique gauche (8 colonnes) */}
             <div className="lg:col-span-8 max-w-[68ch] space-y-10">
-              {/* Narrative Overview */}
+              {/* Présentation générale */}
               <section aria-labelledby="filiere-overview-heading" className="space-y-5">
                 <h2
                   id="filiere-overview-heading"
@@ -784,7 +784,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                 ))}
               </section>
 
-              {/* Curriculum Pillars */}
+              {/* Piliers du programme */}
               <section aria-labelledby="filiere-syllabus-heading">
                 <div className="flex items-center gap-2.5">
                   <BookOpen className="w-5 h-5 text-[#00743A]" aria-hidden="true" />
@@ -823,7 +823,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                   ))}
                 </div>
 
-                {/* Verified Annual & Two-Semesters-Per-Year Cadence */}
+                {/* Cadence annuelle et découpage semestriel vérifiés */}
                 <div className="mt-6 bg-[#0B2A1C] text-[#F6F3EC] rounded-sm p-6 sm:p-7 border border-[#0B2A1C]">
                   <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 pb-4 border-b border-[#F6F3EC]/16">
                     <div>
@@ -866,7 +866,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                 </div>
               </section>
 
-              {/* Career Outcomes */}
+              {/* Débouchés professionnels */}
               <section
                 aria-labelledby="filiere-outcomes-heading"
                 className="bg-white border border-[#14181A]/14 rounded-sm p-6 sm:p-7"
@@ -893,7 +893,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                 </ul>
               </section>
 
-              {/* Verified Internship, Defense & Academic Bridges */}
+              {/* Stages, soutenance et passerelles académiques vérifiés */}
               <section
                 aria-labelledby="filiere-stage-bridges-heading"
                 className="bg-white border border-[#14181A]/14 rounded-sm p-6 sm:p-7 space-y-5"
@@ -956,7 +956,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                 </dl>
               </section>
 
-              {/* Required Documents Checklist */}
+              {/* Liste des pièces du dossier d’inscription */}
               <section
                 aria-labelledby="filiere-dossier-heading"
                 className="bg-white border border-[#14181A]/14 rounded-sm p-6 sm:p-7"
@@ -991,7 +991,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                 </ul>
               </section>
 
-              {/* Previous / Next Filière Links */}
+              {/* Liens vers les filières précédente et suivante */}
               <nav
                 aria-label="Navigation entre les filières"
                 className="pt-8 border-t border-[#14181A]/14 grid grid-cols-1 sm:grid-cols-2 gap-4"
@@ -1036,7 +1036,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
               </nav>
             </div>
 
-            {/* Right Sticky Margin Rail */}
+            {/* Colonne latérale droite fixe */}
             <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-[116px]">
               {/* Fiche Technique */}
               <div className="bg-white border border-[#14181A]/12 rounded-sm p-6">
@@ -1097,7 +1097,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                 </dl>
               </div>
 
-              {/* Direct Admission CTA */}
+              {/* Appel à l’action direct vers l’admission */}
               <div className="bg-[#0B2A1C] text-[#F6F3EC] rounded-sm p-6 space-y-4">
                 <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-[#00A54F]">
                   Candidature en ligne
@@ -1143,7 +1143,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                 </div>
               </div>
 
-              {/* Social & Link Share Card */}
+              {/* Carte de partage social et copie du lien */}
               <ShareCard
                 heading="Partager cette fiche"
                 shareUrl={trackShareUrl}
@@ -1168,7 +1168,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
         </div>
       </div>
 
-      {/* Related Filières Band */}
+      {/* Bandeau des filières associées */}
       {related.length > 0 && (
         <section
           aria-labelledby="related-formations-heading"

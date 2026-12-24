@@ -3,7 +3,7 @@ import type { FormationTrack } from '../data/formationsCatalog';
 export const ALL_FORMATIONS_CYCLE = 'Toutes';
 export const ALL_FORMATIONS_DOMAIN = 'Tous les domaines';
 
-/** Normalize cycle filter strings robustly */
+/** Normalise les filtres de cycle de manière robuste */
 export function getFormationCycles(tracks: readonly FormationTrack[]): string[] {
   const seen = new Set<string>();
   const cycles: string[] = [ALL_FORMATIONS_CYCLE];
@@ -16,7 +16,7 @@ export function getFormationCycles(tracks: readonly FormationTrack[]): string[] 
   return cycles;
 }
 
-/** Extract unique domain filters in display order */
+/** Extrait les filtres de domaine uniques dans l’ordre d’affichage */
 export function getFormationDomains(tracks: readonly FormationTrack[]): string[] {
   const seen = new Set<string>();
   const domains: string[] = [ALL_FORMATIONS_DOMAIN];
@@ -29,7 +29,7 @@ export function getFormationDomains(tracks: readonly FormationTrack[]): string[]
   return domains;
 }
 
-/** Normalize string for accent-, punctuation-, and case-insensitive matching */
+/** Normalise une chaîne pour une recherche insensible aux accents, à la ponctuation et à la casse */
 function normalizeSearchText(value: string): string {
   return value
     .normalize('NFD')
@@ -41,8 +41,8 @@ function normalizeSearchText(value: string): string {
 }
 
 /**
- * Domain synonyms and career keywords for tracks whose official degree title
- * uses a broader or institutional name (e.g. "cybersecurite" -> SSI / RIT).
+ * Synonymes de domaines et mots-clés métiers pour les filières dont l’intitulé officiel
+ * est plus large ou institutionnel (ex. « cybersécurité » -> SSI / RIT).
  */
 const FORMATION_DOMAIN_KEYWORDS: Record<string, string> = {
   'licence-fca': 'comptable expert comptable audit finance tresorerie fiscalite syscohada',
@@ -89,7 +89,7 @@ const FORMATION_DOMAIN_KEYWORDS: Record<string, string> = {
   'e-learning-hecm': 'elearning e learning foad cours en ligne distance numerique icdl',
 };
 
-/** Filter filières by cycle and/or academic domain */
+/** Filtre les filières par cycle et/ou domaine académique */
 export function filterFormationsCatalog(
   tracks: readonly FormationTrack[],
   cycle: string = ALL_FORMATIONS_CYCLE,
@@ -104,7 +104,7 @@ export function filterFormationsCatalog(
   });
 }
 
-/** Filter filières by cycle, domain, and instant text query across all academic fields & keywords */
+/** Filtre les filières par cycle, domaine et recherche instantanée sur tous les champs et mots-clés */
 export function searchFormationsCatalog(
   tracks: readonly FormationTrack[],
   cycle: string = ALL_FORMATIONS_CYCLE,
@@ -143,7 +143,7 @@ export function searchFormationsCatalog(
   });
 }
 
-/** Build a canonical root-relative URL for /formations or /formations/<slug> */
+/** Construit une URL canonique relative à la racine pour /formations ou /formations/<slug> */
 export function buildFormationsUrl(
   slug?: string,
   cycle?: string,
@@ -164,7 +164,7 @@ export function buildFormationsUrl(
   return qs ? `/formations?${qs}` : '/formations';
 }
 
-/** Return neighboring tracks and up to 3 related filières for academic continuity */
+/** Retourne les filières voisines et jusqu’à 3 parcours proches pour la continuité académique */
 export function getAdjacentFormations(
   tracks: readonly FormationTrack[],
   currentSlug: string

@@ -240,7 +240,7 @@ export const OFFICIAL_MASTER_DOSSIER: readonly string[] = [
   'Justificatif de paiement du droit d’inscription et fiche générée sur hecm.inscription.africawebstudent.net (facultatif — non obligatoire).',
 ];
 
-/** Return official registration fee (35 000 / 65 000 / 85 000 F CFA) for a track slug */
+/** Retourne les frais officiels d’inscription (35 000 / 65 000 / 85 000 F CFA) d’une filière */
 export function getRegistrationFeeForSlug(slug: string): {
   amount: number;
   formatted: string;
@@ -253,7 +253,7 @@ export function getRegistrationFeeForSlug(slug: string): {
   return { amount: 35000, formatted: '35 000 F CFA' };
 }
 
-/** Return concise formatted tuition range & tranches summary for a filière card or sidebar */
+/** Retourne un résumé concis de la scolarité et des tranches pour une carte ou fiche filière */
 export function getTrackPaymentScheduleText(params: {
   slug: string;
   cycle: 'Licence (BAC+3)' | 'Master (BAC+5)' | 'Mobilité & E-learning';
@@ -284,7 +284,7 @@ export function getTrackPaymentScheduleText(params: {
   return `Droit d’inscription officiel de ${reg.formatted}. Scolarité filières tertiaires — L1/L2 : 415 000 F (jour) ou 365 000 F CFA/an (soir) ; L3 : 640 000 F (anciens) ou 740 000 F CFA (nouveaux), en 3 tranches (à l’inscription, 02 décembre, 02 février).`;
 }
 
-/** Format a compact 1-line price label for catalog cards */
+/** Formate un libellé de tarif compact sur une ligne pour les cartes du catalogue */
 export function getCompactTrackCardPriceLabel(params: {
   slug: string;
   cycle: 'Licence (BAC+3)' | 'Master (BAC+5)' | 'Mobilité & E-learning';

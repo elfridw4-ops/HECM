@@ -390,7 +390,7 @@ const TRACK_BRIDGE_DETAILS: Record<
   },
 };
 
-/** Return verified stage, tuition schedule, portal & academic bridge facts for any filière */
+/** Retourne les informations vérifiées (stages, scolarité, portail et passerelles) pour chaque filière */
 export function getVerifiedTrackEnrichment(track: FormationTrack): VerifiedTrackEnrichment {
   const override = TRACK_BRIDGE_DETAILS[track.slug] ?? {
     nextTrackSlugs: [],

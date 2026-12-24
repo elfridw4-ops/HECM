@@ -34,17 +34,17 @@ test('all 3-tranche tuition breakdowns sum exactly to their annualTotal', () => 
 test('getRegistrationFeeForSlug resolves 35k, 65k, and 85k official fee tiers accurately', () => {
   assert.equal(REGISTRATION_FEE_TIERS.length, 3);
 
-  // 85 000 F CFA exception tracks
+  // Filières à frais exceptionnels de 85 000 F CFA
   assert.equal(getRegistrationFeeForSlug('licence-genie-civil').amount, 85000);
   assert.equal(getRegistrationFeeForSlug('licence-geometre-topographe').amount, 85000);
 
-  // 65 000 F CFA exception tracks
+  // Filières à frais exceptionnels de 65 000 F CFA
   assert.equal(getRegistrationFeeForSlug('licence-hotellerie-restauration').amount, 65000);
   assert.equal(getRegistrationFeeForSlug('licence-eau-assainissement').amount, 65000);
   assert.equal(getRegistrationFeeForSlug('licence-ab').amount, 65000);
   assert.equal(getRegistrationFeeForSlug('master-analyses-biomedicales').amount, 65000);
 
-  // Standard 35 000 F CFA tracks
+  // Filières au tarif standard de 35 000 F CFA
   assert.equal(getRegistrationFeeForSlug('licence-fca').amount, 35000);
   assert.equal(getRegistrationFeeForSlug('licence-ssi').amount, 35000);
   assert.equal(getRegistrationFeeForSlug('master-audit-controle-gestion').amount, 35000);

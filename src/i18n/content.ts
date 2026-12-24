@@ -10,7 +10,7 @@ export interface CampusItem {
   imageSrc?: string;
   statusNote: string;
   confirmed: boolean;
-  /** Coordinates normalized to Benin SVG viewBox (0..400 x 0..540) */
+  /** Coordonnées normalisées dans le viewBox SVG du Bénin (0..400 x 0..540) */
   svgX: number;
   svgY: number;
 }

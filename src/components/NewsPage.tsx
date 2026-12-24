@@ -90,7 +90,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
     onNavigate(url);
   };
 
-  // Thin horizontal reading progress indicator on single article pages
+  // Indicateur horizontal fin de progression de lecture sur la page d’article
   useEffect(() => {
     if (mode !== 'article' || reducedMotion) {
       setReadingProgress(0);
@@ -126,7 +126,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
     setFeaturedIndex(0);
   }, [activeCategory]);
 
-  // View 1: Editorial Journal Archive (/actualites)
+  // Vue 1 : archives du journal éditorial (/actualites)
   if (mode === 'index') {
     const categories = getNewsCategories(content.articles);
     const filtered = filterNewsArticles(content.articles, activeCategory);
@@ -138,11 +138,11 @@ export const NewsPage: React.FC<NewsPageProps> = ({
 
     return (
       <div className="bg-[#F6F3EC] text-[#14181A]">
-        {/* Dark Vert Nuit Editorial Cover Hero (inspired by Pergamum.jpg) */}
+        {/* Couverture héro sombre Vert Nuit du journal */}
         <header className="relative bg-[#0B2A1C] text-[#F6F3EC] pt-[108px] overflow-hidden">
           {lead ? (
             <div className="relative max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[410px]">
-              {/* Left editorial cover message */}
+              {/* Message de couverture éditorial à gauche */}
               <div className="relative z-10 lg:col-span-6 px-[4.4%] lg:pl-[8.8%] lg:pr-10 py-8 lg:py-12 flex flex-col justify-center">
                 <nav aria-label="Fil d’Ariane" className="text-[14px] text-[#F6F3EC]/78">
                   <ol className="flex flex-wrap items-center gap-2">
@@ -197,14 +197,14 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                 </div>
               </div>
 
-              {/* Right blended editorial photograph */}
+              {/* Photographie éditoriale fondue à droite */}
               <div className="relative lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:min-h-[410px] overflow-hidden bg-[#0B2A1C]">
                 <ArticleFigureImage
                   article={lead}
                   priority
                   className="object-cover object-[50%_20%]"
                 />
-                {/* Soft left gradient fade into Vert Nuit (desktop only) */}
+                {/* Fondu dégradé gauche vers Vert Nuit (ordinateur uniquement) */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none hidden lg:block absolute inset-0"
@@ -226,7 +226,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
             </div>
           )}
 
-          {/* Pergamum-inspired Bottom Dispatch Index Strip */}
+          {/* Bandeau inférieur d’index des dernières dépêches */}
           {railItems.length > 0 && (
             <div className="border-t border-[#F6F3EC]/14 bg-[#0B2A1C]">
               <div className="max-w-[1320px] mx-auto px-[4.4%] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#F6F3EC]/12">
@@ -265,7 +265,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
             </div>
           )}
 
-          {/* Category Filter Rail in Brand Green Strip */}
+          {/* Barre de filtrage par catégorie sur bandeau vert */}
           <div className="bg-[#00552B] border-t border-[#F6F3EC]/14">
             <div className="max-w-[1320px] mx-auto px-[4.4%] py-3.5 flex flex-wrap items-center justify-between gap-3">
               <div
@@ -305,7 +305,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
           </div>
         </header>
 
-        {/* Journal Broadsheet Archive Grid */}
+        {/* Grille éditoriale des archives du journal */}
         <div className="py-16 lg:py-20 px-[4.4%]">
           <div className="max-w-[1320px] mx-auto">
             {filtered.length === 0 ? (
@@ -422,7 +422,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
     );
   }
 
-  // View 2: Dedicated Long-Form Editorial Article (/actualites/<slug>)
+  // Vue 2 : page complète d’un article éditorial (/actualites/<slug>)
   const article = content.articles.find((a) => a.id === slug) ?? null;
 
   if (!article) {
@@ -470,7 +470,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
 
   return (
     <article className="bg-[#F6F3EC] text-[#14181A]">
-      {/* Thin horizontal reading progress indicator below 88px fixed header */}
+      {/* Fine barre horizontale de progression de lecture sous l’en-tête fixe de 88px */}
       {!reducedMotion && (
         <div
           aria-hidden="true"
@@ -483,7 +483,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
         </div>
       )}
 
-      {/* Editorial Article Masthead Band */}
+      {/* En-tête éditorial de l’article */}
       <header className="bg-white border-b border-[#14181A]/12 pt-[124px] pb-12 px-[4.4%]">
         <div className="max-w-[1140px] mx-auto">
           <nav aria-label="Fil d’Ariane" className="text-[14px] text-[#4A524E]">
@@ -514,7 +514,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
             </ol>
           </nav>
 
-          {/* Clean unboxed metadata separators */}
+          {/* Séparateurs typographiques épurés des métadonnées */}
           <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[14px] font-medium text-[#4A524E]">
             <a
               href={buildNewsUrl(undefined, article.category)}
@@ -560,7 +560,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
         </div>
       </header>
 
-      {/* Lead Documentary Figure + Asymmetric Reading Column */}
+      {/* Visuel principal et colonne de lecture asymétrique */}
       <div className="py-12 lg:py-16 px-[4.4%]">
         <div className="max-w-[1140px] mx-auto">
           <figure className="bg-white border border-[#14181A]/12 rounded-sm overflow-hidden">
@@ -572,9 +572,9 @@ export const NewsPage: React.FC<NewsPageProps> = ({
             </figcaption>
           </figure>
 
-          {/* 70% Narrative Prose / 30% Institutional Margin Rail */}
+          {/* 70 % prose narrative / 30 % colonne latérale institutionnelle */}
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Main Editorial Prose */}
+            {/* Corps principal de l’article */}
             <div className="lg:col-span-8 max-w-[68ch] space-y-6">
               {article.fullText.map((paragraph, idx) => (
                 <p
@@ -589,7 +589,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                 </p>
               ))}
 
-              {/* Hairline Pull Quote (no thick left border per constitution) */}
+              {/* Citation en exergue avec filet fin */}
               {article.pullQuote && (
                 <blockquote className="my-10 py-6 border-y border-[#14181A]/18">
                   <p className="font-display italic text-[28px] leading-[1.3] text-[#0B2A1C]">
@@ -598,7 +598,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                 </blockquote>
               )}
 
-              {/* Factual Takeaways Box */}
+              {/* Encadré des points clés factuels */}
               {article.highlights.length > 0 && (
                 <section
                   aria-labelledby="article-highlights-heading"
@@ -624,7 +624,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                 </section>
               )}
 
-              {/* Previous / Next Dispatch Links */}
+              {/* Liens vers les dépêches précédente et suivante */}
               <nav
                 aria-label="Navigation entre les articles"
                 className="pt-8 border-t border-[#14181A]/14 grid grid-cols-1 sm:grid-cols-2 gap-4"
@@ -665,9 +665,9 @@ export const NewsPage: React.FC<NewsPageProps> = ({
               </nav>
             </div>
 
-            {/* Right Margin Sidebar */}
+            {/* Colonne latérale droite */}
             <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-[116px]">
-              {/* Social & Link Share Card */}
+              {/* Carte de partage social et copie du lien */}
               <ShareCard
                 heading="Partager cette dépêche"
                 shareUrl={articleShareUrl}
@@ -677,7 +677,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
                 copiedLabel={content.copiedLabel}
               />
 
-              {/* Direct Admission CTA */}
+              {/* Appel à l’action direct vers l’admission */}
               <div className="bg-[#0B2A1C] text-[#F6F3EC] rounded-sm p-6 space-y-4">
                 <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-[#00A54F]">
                   Rentrée & orientation
@@ -721,7 +721,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({
         </div>
       </div>
 
-      {/* Related Dispatches Band */}
+      {/* Bandeau des dépêches connexes */}
       {related.length > 0 && (
         <section
           aria-labelledby="related-news-heading"

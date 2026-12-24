@@ -38,7 +38,7 @@ export const Header: React.FC<HeaderProps> = ({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Manage drawer Escape, browser Back button, and focus trap
+  // Gère la touche Échap, le bouton Retour du navigateur et le piège de focus du tiroir
   useEffect(() => {
     if (!drawerOpen) return;
 
@@ -138,7 +138,7 @@ export const Header: React.FC<HeaderProps> = ({
         {...(drawerOpen ? { inert: true as unknown as boolean } : {})}
       >
         <div className="h-full w-full px-[4.4%] flex items-center justify-between gap-8">
-          {/* Zone 1: Brand mark */}
+          {/* Zone 1 : logo de l’école */}
           <a
             href="/"
             onClick={(e) => handleNavClick(e, '/')}
@@ -148,7 +148,7 @@ export const Header: React.FC<HeaderProps> = ({
             <HecmLogo />
           </a>
 
-          {/* Zone 2: Centered single-line navigation */}
+          {/* Zone 2 : navigation centrée sur une ligne */}
           <nav
             aria-label={locale === 'fr' ? 'Navigation principale' : 'Primary navigation'}
             className="hidden lg:flex items-center justify-center gap-7"
@@ -175,7 +175,7 @@ export const Header: React.FC<HeaderProps> = ({
             })}
           </nav>
 
-          {/* Zone 3: Primary CTA + Mobile menu trigger */}
+          {/* Zone 3 : bouton principal et ouverture du menu mobile */}
           <div className="flex items-center gap-3 sm:gap-4 shrink-0">
             <button
               type="button"
@@ -201,14 +201,14 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </header>
 
-      {/* Mobile Drawer Backdrop + Panel (z-300) */}
+      {/* Voile et tiroir de navigation mobile (z-300) */}
       <div
         className={`fixed inset-0 z-[300] lg:hidden ${
           drawerOpen ? 'pointer-events-auto visible' : 'pointer-events-none invisible'
         }`}
         aria-hidden={!drawerOpen}
       >
-        {/* Backdrop */}
+        {/* Voile d’arrière-plan */}
         <div
           onClick={() => onDrawerOpenChange(false)}
           className="fixed inset-0 bg-[#14181A]"
@@ -220,7 +220,7 @@ export const Header: React.FC<HeaderProps> = ({
           }}
         />
 
-        {/* Right Drawer */}
+        {/* Panneau latéral droit */}
         <div
           id="mobile-nav-drawer"
           ref={drawerRef}

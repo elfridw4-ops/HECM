@@ -45,7 +45,7 @@ export const CampusSection: React.FC<CampusSectionProps> = ({
       className="bg-[#F6F3EC] text-[#14181A] py-16 lg:py-20 px-[4.4%] border-b border-[#14181A]/10"
     >
       <div className="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        {/* Left column: Concise national coverage overview + CTA to /campus */}
+        {/* Colonne gauche : aperçu synthétique de la couverture nationale et lien vers /campus */}
         <div
           className={`lg:col-span-7 reveal-item ${visible ? 'is-visible' : ''}`}
         >
@@ -118,7 +118,7 @@ export const CampusSection: React.FC<CampusSectionProps> = ({
           </p>
         </div>
 
-        {/* Right column: Compact interactive Benin SVG map + live selected pin footer */}
+        {/* Colonne droite : carte SVG interactive compacte du Bénin et résumé du repère actif */}
         <div
           className={`lg:col-span-5 flex flex-col items-center reveal-item ${
             visible ? 'is-visible' : ''

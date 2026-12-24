@@ -79,7 +79,7 @@ export const CampusPage: React.FC<CampusPageProps> = ({
 
   return (
     <div className="bg-[#F6F3EC] text-[#14181A]">
-      {/* HERO — Architectural 01/10 Carousel on Vert Nuit (inspired by Oxford 2025 + Russo.jpg) */}
+      {/* HÉROS — Carrousel architectural 01/10 sur Vert Nuit */}
       <header
         className="bg-[#0B2A1C] text-[#F6F3EC] pt-[116px] pb-12 px-[4.4%]"
         onKeyDown={(e) => {
@@ -88,7 +88,7 @@ export const CampusPage: React.FC<CampusPageProps> = ({
         }}
       >
         <div className="max-w-[1320px] mx-auto">
-          {/* Editorial top row: breadcrumb + title + counter & controls */}
+          {/* Ligne supérieure : fil d’Ariane, titre, compteur et commandes */}
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div>
               <nav aria-label="Fil d’Ariane" className="text-[14px] text-[#F6F3EC]/80">
@@ -119,7 +119,7 @@ export const CampusPage: React.FC<CampusPageProps> = ({
               </h1>
             </div>
 
-            {/* Carousel counter + prev/next buttons */}
+            {/* Compteur du carrousel et boutons précédent / suivant */}
             <div className="flex items-center gap-4 shrink-0">
               <span
                 aria-live="polite"
@@ -148,7 +148,7 @@ export const CampusPage: React.FC<CampusPageProps> = ({
             </div>
           </div>
 
-          {/* Large Framed Real Campus Photograph */}
+          {/* Grande photographie réelle encadrée du campus */}
           <div className="mt-8 overflow-hidden rounded-sm bg-[#0B2A1C] border border-[#F6F3EC]/16">
             <div className="relative aspect-[16/10] sm:aspect-[16/8.2] lg:aspect-[21/9.5] w-full overflow-hidden bg-[#0B2A1C]">
               {items.map((campus, idx) => {
@@ -175,7 +175,7 @@ export const CampusPage: React.FC<CampusPageProps> = ({
                 );
               })}
 
-              {/* Bottom readability gradient (desktop overlay only) */}
+              {/* Dégradé inférieur de lisibilité (sur ordinateur uniquement) */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none hidden md:block absolute inset-0"
@@ -185,7 +185,7 @@ export const CampusPage: React.FC<CampusPageProps> = ({
                 }}
               />
 
-              {/* Active campus overlay metadata (desktop only) */}
+              {/* Métadonnées du campus actif en surimpression (ordinateur uniquement) */}
               <div
                 aria-live="polite"
                 className="hidden md:flex absolute inset-x-0 bottom-0 p-8 lg:p-10 items-end justify-between gap-6"
@@ -225,7 +225,7 @@ export const CampusPage: React.FC<CampusPageProps> = ({
               </div>
             </div>
 
-            {/* Active campus metadata below photo on mobile (unobstructed facade) */}
+            {/* Métadonnées du campus actif sous la photo sur mobile (façade dégagée) */}
             <div
               aria-live="polite"
               className="md:hidden p-5 border-t border-[#F6F3EC]/16 bg-[#0B2A1C] flex flex-col gap-4"
@@ -265,7 +265,7 @@ export const CampusPage: React.FC<CampusPageProps> = ({
             </div>
           </div>
 
-          {/* 10-campus index jump strip */}
+          {/* Bandeau d’accès rapide aux 10 campus */}
           <div
             role="tablist"
             aria-label="Choisir l’un des 10 campus HECM"
@@ -300,7 +300,7 @@ export const CampusPage: React.FC<CampusPageProps> = ({
         </div>
       </header>
 
-      {/* BAND 2 — Synchronized Benin Interactive Map + Zone Filter Register */}
+      {/* BANDEAU 2 — Carte interactive du Bénin et registre filtré par zone */}
       <section aria-labelledby="campus-map-heading" className="bg-[#F6F3EC] py-20 px-[4.4%] border-b border-[#14181A]/10">
         <div className="max-w-[1320px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
@@ -316,7 +316,7 @@ export const CampusPage: React.FC<CampusPageProps> = ({
               </h2>
             </div>
 
-            {/* Clean zone filter tabs (underline style, zero pills) */}
+            {/* Onglets de filtre par zone (style souligné) */}
             <div role="tablist" aria-label="Filtrer les campus par zone" className="flex flex-wrap items-center gap-5 border-b border-[#14181A]/14">
               {CAMPUS_ZONE_FILTERS.map((z) => {
                 const isSelected = z === zone;
@@ -341,7 +341,7 @@ export const CampusPage: React.FC<CampusPageProps> = ({
           </div>
 
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-[7fr_5fr] gap-10 lg:gap-14 items-start">
-            {/* Filtered campus directory */}
+            {/* Répertoire filtré des campus */}
             <div className="order-2 lg:order-1">
               <ul className="divide-y divide-[#14181A]/12 border-t border-b border-[#14181A]/12">
                 {filteredItems.map((item) => {
@@ -399,7 +399,7 @@ export const CampusPage: React.FC<CampusPageProps> = ({
               </p>
             </div>
 
-            {/* Interactive SVG Benin Map */}
+            {/* Carte SVG interactive du Bénin */}
             <div className="order-1 lg:order-2 flex justify-center">
               <div className="w-full max-w-[440px] bg-white border border-[#14181A]/12 rounded-sm p-5">
                 <svg
@@ -554,7 +554,7 @@ export const CampusPage: React.FC<CampusPageProps> = ({
         </div>
       </section>
 
-      {/* BAND 3 — Vie étudiante & Reels TikTok (inspired by Oxford gallery + Campus Life) */}
+      {/* BANDEAU 3 — Vie étudiante et formats courts TikTok */}
       <section aria-labelledby="campus-life-heading" className="bg-white py-20 px-[4.4%]">
         <div className="max-w-[1320px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-6 border-b border-[#14181A]/12">

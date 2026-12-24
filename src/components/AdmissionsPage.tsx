@@ -108,10 +108,10 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
 
   return (
     <div className="bg-[#F6F3EC] text-[#14181A]">
-      {/* HERO — 50/50 Light Editorial Split on Ivoire (inspired by Eud.jpg) */}
+      {/* HÉROS — Répartition éditoriale 50/50 sur fond Ivoire */}
       <header className="pt-[88px] bg-[#F6F3EC] border-b border-[#14181A]/12">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 items-stretch">
-          {/* Left editorial column */}
+          {/* Colonne éditoriale gauche */}
           <div className="px-[4.4%] lg:pl-[8.8%] lg:pr-14 py-12 lg:py-20 flex flex-col justify-center">
             <nav aria-label="Fil d’Ariane" className="text-[14px] text-[#4A524E]">
               <ol className="flex flex-wrap items-center gap-2">
@@ -186,7 +186,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
             </div>
           </div>
 
-          {/* Right full-height editorial photo column */}
+          {/* Colonne photo éditoriale pleine hauteur à droite */}
           <figure className="relative bg-[#0B2A1C] flex flex-col justify-between">
             <div className="aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[540px] w-full overflow-hidden">
               <img
@@ -207,7 +207,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
         </div>
       </header>
 
-      {/* BAND 2 — Horizontal numbered admissions timeline (inspired by Ashoka.jpg) */}
+      {/* BANDEAU 2 — Frise horizontale numérotée des étapes d’admission */}
       <section aria-labelledby="timeline-heading" className="bg-white py-20 px-[4.4%] border-b border-[#14181A]/10">
         <div className="max-w-[1320px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
@@ -259,7 +259,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
             ))}
           </ol>
 
-          {/* Official 2026-2027 Intake Calendar from Headquarters Brochure */}
+          {/* Calendrier officiel des rentrées 2026–2027 issu de la brochure du siège */}
           <div className="mt-14 pt-12 border-t border-[#14181A]/12">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
               <div>
@@ -301,7 +301,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
         </div>
       </section>
 
-      {/* BAND 3 — Official Tuition Schedule & Documents (Vert Nuit / Ivoire) */}
+      {/* BANDEAU 3 — Grille tarifaire officielle et pièces à fournir */}
       <section
         id="scolarite-officielle"
         aria-labelledby="fees-heading"
@@ -327,7 +327,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
             </p>
           </div>
 
-          {/* Official Registration Fee Tiers */}
+          {/* Paliers officiels des frais d’inscription */}
           <div className="mt-8 bg-white border border-[#14181A]/14 rounded-sm p-6">
             <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00743A]">
               Droits d’inscription (selon la filière)
@@ -350,7 +350,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
           </div>
 
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Licence card (Vert Nuit) */}
+            {/* Carte Licence (Vert Nuit) */}
             <article className="bg-[#0B2A1C] text-[#F6F3EC] rounded-sm p-7 lg:p-9 flex flex-col justify-between">
               <div>
                 <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00A54F]">
@@ -363,7 +363,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                   Accès ouvert à toutes les séries du Baccalauréat : les séries recommandées par filière ne sont pas exclusives (y compris en informatique/SSI ou technique), dès lors que l’étudiant assume les prérequis manquants et la charge de travail supplémentaire.
                 </p>
 
-                {/* L1 & L2 table */}
+                {/* Tableau L1 et L2 */}
                 <h4 className="mt-6 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00A54F]">
                   Licences 1re &amp; 2e années (L1 &amp; L2)
                 </h4>
@@ -407,7 +407,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                   </table>
                 </div>
 
-                {/* L3 table */}
+                {/* Tableau L3 */}
                 <h4 className="mt-7 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00A54F]">
                   Licences 3e année (L3 · Anciens &amp; Nouveaux étudiants)
                 </h4>
@@ -494,7 +494,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
               </div>
             </article>
 
-            {/* Master & Mobilité card (White/Ivoire hairline) */}
+            {/* Carte Master et Mobilité (blanc / ivoire) */}
             <article className="bg-white border border-[#14181A]/14 rounded-sm p-7 lg:p-9 flex flex-col justify-between">
               <div>
                 <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00743A]">
@@ -611,7 +611,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
         </div>
       </section>
 
-      {/* BAND 4 — Integrated Enrolment Form (inspired by Ashoka.jpg) */}
+      {/* BANDEAU 4 — Formulaire de pré-inscription intégré */}
       <section
         id="pre-inscription"
         ref={formRef}
@@ -619,7 +619,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
         className="bg-white py-20 px-[4.4%]"
       >
         <div className="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-10 lg:gap-12 items-stretch">
-          {/* Left dark institutional contact panel */}
+          {/* Panneau de contact institutionnel sombre à gauche */}
           <aside className="bg-[#0B2A1C] text-[#F6F3EC] rounded-sm p-8 lg:p-10 flex flex-col justify-between">
             <div>
               <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00A54F]">
@@ -704,7 +704,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
             </div>
           </aside>
 
-          {/* Right inline enrolment form */}
+          {/* Formulaire de pré-inscription en ligne à droite */}
           <div className="bg-[#F6F3EC] border border-[#14181A]/12 rounded-sm p-8 lg:p-10">
             {submittedRef ? (
               <div className="h-full flex flex-col justify-center bg-white border border-[#00743A]/35 rounded-sm p-8 space-y-4">

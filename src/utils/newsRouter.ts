@@ -16,7 +16,7 @@ export type AppRoute =
   | { view: 'formations-index'; cycle: string; domain: string }
   | { view: 'formations-detail'; slug: string };
 
-/** Normalize a URL pathname + query search into an application route */
+/** Convertit un chemin d’URL et ses paramètres de requête en route applicative */
 export function parseAppRoute(pathname: string, search = ''): AppRoute {
   const cleanPath = (pathname || '/').replace(/\/+$/, '') || '/';
 
@@ -93,7 +93,7 @@ export function parseAppRoute(pathname: string, search = ''): AppRoute {
   return { view: 'home' };
 }
 
-/** Build a canonical root-relative URL for the journal index or a specific article */
+/** Construit une URL canonique relative à la racine pour l’index du journal ou un article */
 export function buildNewsUrl(slug?: string, category?: string): string {
   if (slug) {
     return `/actualites/${encodeURIComponent(slug)}`;
@@ -104,7 +104,7 @@ export function buildNewsUrl(slug?: string, category?: string): string {
   return '/actualites';
 }
 
-/** Extract unique editorial categories in display order */
+/** Extrait les catégories éditoriales uniques dans l’ordre d’affichage */
 export function getNewsCategories(articles: readonly NewsArticleData[]): string[] {
   const seen = new Set<string>();
   const categories: string[] = [ALL_NEWS_CATEGORY];
@@ -117,7 +117,7 @@ export function getNewsCategories(articles: readonly NewsArticleData[]): string[
   return categories;
 }
 
-/** Filter journal dispatches by selected category */
+/** Filtre les dépêches du journal selon la catégorie sélectionnée */
 export function filterNewsArticles(
   articles: readonly NewsArticleData[],
   category: string
@@ -128,7 +128,7 @@ export function filterNewsArticles(
   return articles.filter((article) => article.category === category);
 }
 
-/** Return neighboring dispatches and up to 3 related articles for editorial continuity */
+/** Retourne les dépêches voisines et jusqu’à 3 articles connexes pour la continuité de lecture */
 export function getAdjacentArticles(
   articles: readonly NewsArticleData[],
   currentId: string

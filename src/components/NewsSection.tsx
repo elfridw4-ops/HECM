@@ -104,9 +104,9 @@ export const NewsSection: React.FC<NewsSectionProps> = ({
           </a>
         </div>
 
-        {/* 12-column layout: 7 cols lead story + 5 cols stacked secondary stories */}
+        {/* Grille 12 colonnes : article principal (7 col.) et 2 brèves empilées (5 col.) */}
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-          {/* Lead story */}
+          {/* Article principal */}
           <article
             className={`lg:col-span-7 group relative bg-white border border-[#14181A]/12 rounded-sm overflow-hidden reveal-item ${
               visible ? 'is-visible' : ''
@@ -152,7 +152,7 @@ export const NewsSection: React.FC<NewsSectionProps> = ({
             </div>
           </article>
 
-          {/* 2 Secondary stories stacked on 5 columns */}
+          {/* 2 articles secondaires empilés sur 5 colonnes */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             {secondary.map((article, idx) => (
               <article
