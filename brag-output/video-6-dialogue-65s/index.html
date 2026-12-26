@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, initial-scale=1.0" />
+    <title>HECM — Choisir son avenir (16:9 · 65s · Dialogue Double Voix Féminine)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        --nuit: #0B2A1C;
+        --palmier: #00743A;
+        --vert: #00A54F;
+        --brique: #B5121B;
+        --ivoire: #F6F3EC;
+        --encre: #14181A;
+        --ardoise: #4A524E;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--ivoire);
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+        color: var(--encre);
+        -webkit-font-smoothing: antialiased;
+      }
+      .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--ivoire); }
+      .scene { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; opacity: 0; visibility: hidden; }
+      .font-display { font-family: 'EB Garamond', Georgia, serif; font-weight: 600; }
+      .tabular-nums { font-variant-numeric: tabular-nums; }
+
+      .hdr {
+        position: absolute; top: 48px; left: 92px; right: 92px; z-index: 15;
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 16px; }
+      .seal { width: 54px; height: 54px; border-radius: 8px; background: #fff; padding: 6px; box-shadow: 0 10px 26px rgba(0,0,0,0.12); }
+      .seal img { width: 100%; height: 100%; object-fit: contain; }
+      .brand-t { font-size: 16px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+      .tag { font-size: 15px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 20px; border-radius: 4px; }
+
+      /* GABARIT DIALOGUE ÉDITORIAL : QUESTION À GAUCHE, PREUVES VISUELLES À DROITE */
+      .qa-light { background: var(--ivoire); color: var(--encre); }
+      .qa-dark { background: var(--nuit); color: var(--ivoire); }
+      .qa-grid {
+        width: 1736px; height: 1080px; margin: 0 auto; padding: 144px 0 68px;
+        display: grid; grid-template-columns: 680px 1fr; gap: 58px; align-items: stretch;
+      }
+      .left-col { display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+
+      .q-card {
+        border-radius: 12px; padding: 34px 36px;
+      }
+      .q-card-light { background: #fff; border: 1px solid rgba(20,24,26,0.12); box-shadow: 0 18px 46px rgba(11,42,28,0.08); }
+      .q-card-dark { background: rgba(255,255,255,0.07); border: 1px solid rgba(246,243,236,0.2); }
+
+      .speaker-pill {
+        display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 4px;
+        font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      }
+      .sp-q { background: rgba(181,18,27,0.1); color: var(--brique); }
+      .sp-q-dk { background: var(--brique); color: #fff; }
+      .sp-a { background: var(--palmier); color: #fff; }
+      .q-text { margin-top: 20px; font-size: 42px; line-height: 1.14; }
+
+      .a-card {
+        border-radius: 12px; padding: 34px 36px;
+      }
+      .a-card-light { background: var(--nuit); color: var(--ivoire); box-shadow: 0 22px 54px rgba(11,42,28,0.18); }
+      .a-card-dark { background: var(--ivoire); color: var(--encre); box-shadow: 0 22px 54px rgba(0,0,0,0.26); }
+      .a-text { margin-top: 18px; font-size: 26px; line-height: 1.44; }
+      .a-stat-row { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.16); display: flex; gap: 36px; }
+      .a-card-dark .a-stat-row { border-top-color: rgba(20,24,26,0.14); }
+      .a-stat-v { font-size: 42px; line-height: 1; }
+      .a-stat-l { margin-top: 4px; font-size: 14px; opacity: 0.8; }
+
+      .right-col { display: grid; gap: 22px; min-height: 0; height: 868px; }
+      .grid-2x2 { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+      .grid-1x2 { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); }
+      .grid-3row { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+      .grid-3row .proof-card:first-child { grid-column: 1 / -1; }
+
+      .proof-card {
+        position: relative; border-radius: 12px; overflow: hidden; min-height: 0;
+        box-shadow: 0 18px 46px rgba(11,42,28,0.12); background: var(--nuit);
+      }
+      .proof-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+      .proof-grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,42,28,0) 40%, rgba(11,42,28,0.92) 92%); }
+      .proof-cap { position: absolute; left: 26px; right: 26px; bottom: 22px; color: var(--ivoire); }
+      .proof-k { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #63E69A; }
+      .proof-t { margin-top: 6px; font-size: 32px; line-height: 1.1; }
+      .proof-d { margin-top: 6px; font-size: 16px; color: rgba(246,243,236,0.88); }
+
+      /* SCÈNE 1 INTRO SPLASH (0 -> 3.30s) */
+      .intro-hero { position: absolute; inset: 0; background: var(--nuit); color: var(--ivoire); display: flex; align-items: center; padding: 0 96px; z-index: 20; }
+      .intro-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 50%; opacity: 0.65; }
+      .intro-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0B2A1C 0%, rgba(11,42,28,0.92) 42%, rgba(11,42,28,0.35) 100%); }
+      .intro-box { position: relative; z-index: 2; max-width: 1120px; }
+      .intro-h { font-size: 102px; line-height: 1.03; margin-top: 16px; }
+      .intro-h em { font-style: italic; color: #63E69A; display: block; }
+      .intro-sub { margin-top: 24px; font-size: 28px; color: rgba(246,243,236,0.9); }
+
+      /* SCÈNE 4 FINALE (49.80 -> 65.00s) */
+      .s4-full { display: grid; grid-template-columns: 740px 1fr; gap: 60px; align-items: center; width: 1736px; height: 100%; margin: 0 auto; padding: 144px 0 68px; }
+      .s4-end-card {
+        background: rgba(255,255,255,0.06); border: 1px solid rgba(246,243,236,0.22); border-radius: 14px;
+        padding: 46px 48px; text-align: center; display: flex; flex-direction: column; align-items: center;
+      }
+      .s4-seal { width: 124px; height: 124px; border-radius: 14px; background: #fff; padding: 14px; }
+      .s4-seal img { width: 100%; height: 100%; object-fit: contain; }
+      .s4-num { margin-top: 24px; font-size: 110px; line-height: 0.95; color: #63E69A; }
+      .s4-t { margin-top: 12px; font-size: 62px; line-height: 1.06; color: var(--ivoire); }
+      .s4-t em { font-style: italic; display: block; color: #fff; }
+      .s4-pill { margin-top: 28px; background: var(--brique); color: #fff; padding: 14px 30px; border-radius: 6px; font-size: 20px; font-weight: 600; }
+
+      .curtain { position: absolute; inset: 0; pointer-events: none; z-index: 80; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <!-- SCÈNE 1 : INTRO + Q1 (0.00 -> 21.80s ; Voix Aïcha 3.40s, Conseillère 9.92s) -->
+      <section class="scene qa-light" id="s1">
+        <div class="intro-hero" id="s1-intro">
+          <img src="assets/images/hero-desktop-hecm.jpg" alt="Façade HECM" class="intro-bg" />
+          <div class="intro-box">
+            <span class="speaker-pill sp-a">Rencontre · Double voix féminine</span>
+            <h1 class="intro-h font-display">Choisir son avenir <em>à HECM.</em></h1>
+            <p class="intro-sub">Aïcha, jeune bachelière, échange avec une conseillère académique de l’École Leader.</p>
+          </div>
+        </div>
+
+        <header class="hdr">
+          <div class="brand"><div class="seal"><img src="assets/images/hecm-logo-officiel.png" alt="HECM" /></div><span class="brand-t" style="color:var(--nuit)">HECM — Orientation LMD</span></div>
+          <span class="tag" style="background:#fff;border:1px solid rgba(20,24,26,0.14);color:var(--palmier)">Question 1 / 4 · Filières</span>
+        </header>
+        <div class="qa-grid">
+          <div class="left-col">
+            <article class="q-card q-card-light" id="s1-q">
+              <span class="speaker-pill sp-q">Aïcha · Candidate</span>
+              <p class="q-text font-display">« Quelle filière mène vraiment à un métier après le bac ? »</p>
+            </article>
+            <article class="a-card a-card-light" id="s1-a">
+              <span class="speaker-pill sp-a">Conseillère académique HECM</span>
+              <p class="a-text">Quarante filières LMD calées sur les besoins réels des entreprises : finance, droit, cybersécurité certifiée ICDL, génie civil ou analyses biomédicales.</p>
+              <div class="a-stat-row">
+                <div><div class="a-stat-v font-display tabular-nums">25</div><div class="a-stat-l">Licences pro</div></div>
+                <div><div class="a-stat-v font-display tabular-nums">15</div><div class="a-stat-l">Masters pro</div></div>
+                <div><div class="a-stat-v font-display tabular-nums">40</div><div class="a-stat-l">Parcours LMD</div></div>
+              </div>
+            </article>
+          </div>
+          <div class="right-col grid-2x2">
+            <article class="proof-card" id="s1-p0"><img src="assets/images/licence-bfa.jpg" alt="Finance" /><div class="proof-grad"></div><div class="proof-cap"><span class="proof-k">Tertiaire</span><h3 class="proof-t font-display">Finance &amp; Droit</h3></div></article>
+            <article class="proof-card" id="s1-p1"><img src="assets/images/licence-ssi.jpg" alt="Cybersécurité" /><div class="proof-grad"></div><div class="proof-cap"><span class="proof-k">Centre ICDL</span><h3 class="proof-t font-display">Cybersécurité</h3></div></article>
+            <article class="proof-card" id="s1-p2"><img src="assets/images/licence-genie-civil.jpg" alt="Génie Civil" /><div class="proof-grad"></div><div class="proof-cap"><span class="proof-k">Ingénierie</span><h3 class="proof-t font-display">Génie Civil &amp; BTP</h3></div></article>
+            <article class="proof-card" id="s1-p3"><img src="assets/images/licence-cqga.jpg" alt="Labo" /><div class="proof-grad"></div><div class="proof-cap"><span class="proof-k">Labo LACQE</span><h3 class="proof-t font-display">Biomédical &amp; Eau</h3></div></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCÈNE 2 : Q2 FLEXIBILITÉ & 10 CAMPUS (21.80 -> 35.00s ; Conseillère 26.80s) -->
+      <section class="scene qa-dark" id="s2">
+        <header class="hdr">
+          <div class="brand"><div class="seal"><img src="assets/images/hecm-logo-officiel.png" alt="HECM" /></div><span class="brand-t">HECM — Accessibilité</span></div>
+          <span class="tag" style="background:rgba(255,255,255,0.08);border:1px solid rgba(246,243,236,0.28);color:var(--ivoire)">Question 2 / 4 · Horaires &amp; Campus</span>
+        </header>
+        <div class="qa-grid">
+          <div class="left-col">
+            <article class="q-card q-card-dark" id="s2-q">
+              <span class="speaker-pill sp-q-dk">Aïcha · Candidate</span>
+              <p class="q-text font-display">« Et pour ceux qui travaillent ou habitent hors de Cotonou ? »</p>
+            </article>
+            <article class="a-card a-card-dark" id="s2-a">
+              <span class="speaker-pill sp-a">Conseillère académique HECM</span>
+              <p class="a-text">Nos 10 campus dans 9 villes assurent les cours du jour et du soir, renforcés par la plateforme de formation à distance active depuis avril 2020.</p>
+              <div class="a-stat-row">
+                <div><div class="a-stat-v font-display tabular-nums" style="color:var(--palmier)">10</div><div class="a-stat-l">Campus au Bénin</div></div>
+                <div><div class="a-stat-v font-display tabular-nums" style="color:var(--palmier)">2020</div><div class="a-stat-l">E-learning HECM</div></div>
+              </div>
+            </article>
+          </div>
+          <div class="right-col grid-1x2">
+            <article class="proof-card" id="s2-p0"><img src="assets/images/parakou.jpg" alt="Campus Parakou" /><div class="proof-grad"></div><div class="proof-cap"><span class="proof-k">Jour &amp; Soir · 9 villes</span><h3 class="proof-t font-display">De Cotonou à Kandi</h3><p class="proof-d">Jéricho, Akpakpa, Calavi, Atrokpocodji, Porto-Novo, Bohicon, Azovè, Parakou, Natitingou, Kandi.</p></div></article>
+            <article class="proof-card" id="s2-p1"><img src="assets/images/e-learning-hecm.jpg" alt="E-learning" /><div class="proof-grad"></div><div class="proof-cap"><span class="proof-k">Formation à distance</span><h3 class="proof-t font-display">Étudier à son rythme</h3><p class="proof-d">Suivi pédagogique en ligne par nos enseignants-chercheurs permanents.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCÈNE 3 : Q3 STAGES CCIB & MOBILITÉ CHINE (35.00 -> 49.80s ; Conseillère 39.75s) -->
+      <section class="scene qa-light" id="s3">
+        <header class="hdr">
+          <div class="brand"><div class="seal"><img src="assets/images/hecm-logo-officiel.png" alt="HECM" /></div><span class="brand-t" style="color:var(--nuit)">HECM — Insertion</span></div>
+          <span class="tag" style="background:#fff;border:1px solid rgba(20,24,26,0.14);color:var(--palmier)">Question 3 / 4 · Débouchés</span>
+        </header>
+        <div class="qa-grid">
+          <div class="left-col">
+            <article class="q-card q-card-light" id="s3-q">
+              <span class="speaker-pill sp-q">Aïcha · Candidate</span>
+              <p class="q-text font-display">« Comment passe-t-on des cours au terrain professionnel ? »</p>
+            </article>
+            <article class="a-card a-card-light" id="s3-a">
+              <span class="speaker-pill sp-a">Conseillère académique HECM</span>
+              <p class="a-text">Dès le premier cycle, grâce aux stages avec les entreprises membres de la CCIB, aux analyses du laboratoire LACQE et au programme 1‑2‑1 vers la Chine.</p>
+              <div class="a-stat-row">
+                <div><div class="a-stat-v font-display">CCIB</div><div class="a-stat-l">Partenaires industriels</div></div>
+                <div><div class="a-stat-v font-display tabular-nums">1‑2‑1</div><div class="a-stat-l">Mobilité Shandong</div></div>
+              </div>
+            </article>
+          </div>
+          <div class="right-col grid-3row">
+            <article class="proof-card" id="s3-p0"><img src="assets/images/24eme-edition-soiree-hecm.jpg" alt="Partenaires CCIB" /><div class="proof-grad"></div><div class="proof-cap"><span class="proof-k">Réseau entreprises</span><h3 class="proof-t font-display">Stages &amp; parrainages CCIB</h3></div></article>
+            <article class="proof-card" id="s3-p1"><img src="assets/images/etape-02-pratique.jpg" alt="Laboratoire LACQE" /><div class="proof-grad"></div><div class="proof-cap"><span class="proof-k">Recherche appliquée</span><h3 class="proof-t font-display">Laboratoire d’analyses LACQE</h3></div></article>
+            <article class="proof-card" id="s3-p2"><img src="assets/images/etape-03-mobilite.jpg" alt="Chine Shandong" /><div class="proof-grad"></div><div class="proof-cap"><span class="proof-k">International</span><h3 class="proof-t font-display">Université Polytechnique de Shandong</h3></div></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCÈNE 4 : Q4 + OUTRO (49.80 -> 65.00s ; Conseillère 54.87s) -->
+      <section class="scene qa-dark" id="s4">
+        <header class="hdr">
+          <div class="brand"><div class="seal"><img src="assets/images/hecm-logo-officiel.png" alt="HECM" /></div><span class="brand-t">HECM — École Leader</span></div>
+          <span class="tag" style="background:rgba(255,255,255,0.08);border:1px solid rgba(246,243,236,0.28);color:var(--ivoire)">Question 4 / 4 · Impact</span>
+        </header>
+        <div class="s4-full">
+          <div class="left-col" style="height:100%">
+            <article class="q-card q-card-dark" id="s4-q">
+              <span class="speaker-pill sp-q-dk">Aïcha · Candidate</span>
+              <p class="q-text font-display">« Combien de diplômés représentent ce réseau aujourd’hui ? »</p>
+            </article>
+            <article class="a-card a-card-dark" id="s4-a">
+              <span class="speaker-pill sp-a">Conseillère académique HECM</span>
+              <p class="a-text">Plus de 50 000 apprenants formés depuis 1999 à travers l’Afrique de l’Ouest. Ici, chaque promotion devient un véritable réseau d’avenir.</p>
+            </article>
+          </div>
+          <div class="s4-end-card" id="s4-end">
+            <div class="s4-seal"><img src="assets/images/hecm-logo-officiel.png" alt="Sceau HECM" /></div>
+            <div class="s4-num font-display tabular-nums">50 000+</div>
+            <h2 class="s4-t font-display">Commencez ici.<em>Continuez partout.</em></h2>
+            <div class="s4-pill">HECM — École Leader · Depuis 1999</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="curtain" id="curtain"></div>
+    </main>
+
+    <script>
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const prog = (t, s, d) => clamp01((t - s) / Math.max(0.001, d));
+      const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+      const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+      function animY(id, t, s, d, y = 22) {
+        const p = easeOut(prog(t, s, d));
+        const el = document.getElementById(id);
+        el.style.opacity = p;
+        el.style.transform = `translateY(${((1 - p) * y).toFixed(2)}px)`;
+      }
+
+      window.setVideoTime = function (tRaw) {
+        const t = Math.max(0, Math.min(65, tRaw));
+        const s1 = document.getElementById('s1'), s2 = document.getElementById('s2'), s3 = document.getElementById('s3'), s4 = document.getElementById('s4');
+        s1.style.visibility = t < 21.80 ? 'visible' : 'hidden'; s1.style.opacity = t < 21.80 ? '1' : '0';
+        s2.style.visibility = t >= 21.80 && t < 35.00 ? 'visible' : 'hidden'; s2.style.opacity = t >= 21.80 && t < 35.00 ? '1' : '0';
+        s3.style.visibility = t >= 35.00 && t < 49.80 ? 'visible' : 'hidden'; s3.style.opacity = t >= 35.00 && t < 49.80 ? '1' : '0';
+        s4.style.visibility = t >= 49.80 ? 'visible' : 'hidden'; s4.style.opacity = t >= 49.80 ? '1' : '0';
+
+        const cur = document.getElementById('curtain');
+        let cOp = 0, cCol = '#0B2A1C';
+        if (t >= 21.56 && t <= 22.04) { cCol = '#0B2A1C'; cOp = t < 21.80 ? easeInOut(prog(t, 21.56, 0.24)) : 1 - easeInOut(prog(t, 21.80, 0.24)); }
+        else if (t >= 34.76 && t <= 35.24) { cCol = '#F6F3EC'; cOp = t < 35.00 ? easeInOut(prog(t, 34.76, 0.24)) : 1 - easeInOut(prog(t, 35.00, 0.24)); }
+        else if (t >= 49.56 && t <= 50.04) { cCol = '#0B2A1C'; cOp = t < 49.80 ? easeInOut(prog(t, 49.56, 0.24)) : 1 - easeInOut(prog(t, 49.80, 0.24)); }
+        cur.style.background = cCol; cur.style.opacity = String(cOp);
+
+        if (t < 21.80) {
+          const introEl = document.getElementById('s1-intro');
+          const introOp = t < 2.8 ? 1 : 1 - easeInOut(prog(t, 2.8, 0.55));
+          introEl.style.opacity = String(introOp);
+          introEl.style.visibility = introOp > 0.01 ? 'visible' : 'hidden';
+          animY('s1-q', t, 3.35, 0.55);
+          animY('s1-a', t, 9.85, 0.55);
+          [0, 1, 2, 3].forEach((i) => animY(`s1-p${i}`, t, 10.3 + i * 0.65, 0.5));
+        } else if (t < 35.00) {
+          animY('s2-q', t, 22.0, 0.55);
+          animY('s2-a', t, 26.75, 0.55);
+          animY('s2-p0', t, 27.1, 0.55); animY('s2-p1', t, 28.0, 0.55);
+        } else if (t < 49.80) {
+          animY('s3-q', t, 35.2, 0.55);
+          animY('s3-a', t, 39.7, 0.55);
+          [0, 1, 2].forEach((i) => animY(`s3-p${i}`, t, 40.2 + i * 0.7, 0.55));
+        } else {
+          animY('s4-q', t, 50.0, 0.55);
+          animY('s4-a', t, 54.8, 0.55);
+          animY('s4-end', t, 55.3, 0.65);
+        }
+      };
+
+      window.compositionReady = (async () => {
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        await Promise.all(Array.from(document.querySelectorAll('img')).map((img) => img.complete ? Promise.resolve() : new Promise((r) => { img.onload = r; img.onerror = r; })));
+        window.setVideoTime(0);
+        return true;
+      })();
+    </script>
+  </body>
+</html>

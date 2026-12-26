@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, initial-scale=1.0" />
+    <title>HECM — La visite guidée des 10 campus (1:1 · 75s · Voix off féminine)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        --nuit: #0B2A1C;
+        --palmier: #00743A;
+        --vert: #00A54F;
+        --brique: #B5121B;
+        --ivoire: #F6F3EC;
+        --encre: #14181A;
+        --ardoise: #4A524E;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px; height: 1080px; overflow: hidden;
+        background: var(--nuit);
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+        color: var(--ivoire);
+        -webkit-font-smoothing: antialiased;
+      }
+      .stage { position: relative; width: 1080px; height: 1080px; overflow: hidden; background: var(--nuit); }
+      .scene { position: absolute; inset: 0; width: 1080px; height: 1080px; overflow: hidden; opacity: 0; visibility: hidden; }
+      .font-display { font-family: 'EB Garamond', Georgia, serif; font-weight: 600; }
+      .tabular-nums { font-variant-numeric: tabular-nums; }
+
+      .top-bar {
+        position: absolute; top: 44px; left: 52px; right: 52px; z-index: 15;
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 12px; }
+      .seal { width: 48px; height: 48px; border-radius: 7px; background: #fff; padding: 5px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+      .seal img { width: 100%; height: 100%; object-fit: contain; }
+      .brand-t { font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+      .etape-pill { padding: 8px 16px; border-radius: 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+      /* SCÈNES 1 À 4 : ÉTAPES DU TOUR NATIONAL (0 -> 52.00s) */
+      .tour-scene { background: var(--ivoire); color: var(--encre); padding: 118px 52px 52px; display: flex; flex-direction: column; justify-content: space-between; }
+      .tour-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+      .tour-k { font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--palmier); }
+      .tour-h { margin-top: 6px; font-size: 54px; line-height: 1.04; color: var(--encre); }
+      .tour-badge { background: var(--nuit); color: var(--ivoire); padding: 12px 20px; border-radius: 8px; text-align: right; flex-shrink: 0; }
+      .tour-bn { font-size: 36px; line-height: 1; }
+      .tour-bl { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.84; margin-top: 4px; }
+
+      .tour-body { display: grid; grid-template-columns: 1fr 310px; gap: 24px; height: 610px; }
+      .photo-stage { position: relative; border-radius: 12px; overflow: hidden; background: var(--nuit); box-shadow: 0 22px 52px rgba(11,42,28,0.14); }
+      .photo-slide { position: absolute; inset: 0; opacity: 0; }
+      .photo-slide img { width: 100%; height: 100%; object-fit: cover; }
+      .photo-grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,42,28,0) 48%, rgba(11,42,28,0.94) 90%); }
+      .photo-cap { position: absolute; left: 32px; right: 32px; bottom: 30px; color: var(--ivoire); }
+      .photo-city { font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #63E69A; }
+      .photo-name { margin-top: 6px; font-size: 46px; line-height: 1.06; }
+      .photo-desc { margin-top: 8px; font-size: 19px; color: rgba(246,243,236,0.9); line-height: 1.38; }
+
+      .map-mini {
+        background: #fff; border: 1px solid rgba(20,24,26,0.12); border-radius: 12px; padding: 20px;
+        display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 14px 36px rgba(11,42,28,0.08);
+      }
+      .map-mini-t { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--palmier); }
+      .map-mini svg { width: 100%; height: 430px; }
+      .map-mini-f { font-size: 15px; font-weight: 600; color: var(--encre); border-top: 1px solid rgba(20,24,26,0.1); padding-top: 10px; text-align: center; }
+
+      .rail { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .rail-step { background: #fff; border: 1px solid rgba(20,24,26,0.12); border-radius: 6px; padding: 14px 16px; }
+      .rail-step.on { background: var(--nuit); color: var(--ivoire); border-color: var(--nuit); }
+      .rail-step strong { display: block; font-size: 15px; }
+      .rail-step span { display: block; margin-top: 3px; font-size: 13px; opacity: 0.78; }
+
+      /* SCÈNE 5 : MÊME DIPLÔME PARTOUT (52.00 -> 63.50s) */
+      .s5 { background: var(--nuit); color: var(--ivoire); padding: 120px 56px 56px; display: flex; flex-direction: column; justify-content: space-between; }
+      .s5-h { font-size: 62px; line-height: 1.04; margin-top: 8px; }
+      .s5-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+      .s5-card {
+        background: rgba(255,255,255,0.06); border: 1px solid rgba(246,243,236,0.18); border-radius: 10px;
+        overflow: hidden; display: flex; flex-direction: column; height: 440px;
+      }
+      .s5-card img { width: 100%; height: 250px; object-fit: cover; object-position: center 5%; }
+      .s5-cb { padding: 22px 24px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+      .s5-ck { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #63E69A; }
+      .s5-ct { margin-top: 6px; font-size: 30px; line-height: 1.12; color: #fff; }
+      .s5-cd { margin-top: 8px; font-size: 16px; line-height: 1.42; color: rgba(246,243,236,0.84); }
+      .s5-foot {
+        padding: 20px 28px; border-radius: 8px; background: rgba(0,116,58,0.34); border: 1px solid rgba(99,230,154,0.32);
+        display: flex; justify-content: space-between; align-items: center; font-size: 20px; font-weight: 500;
+      }
+
+      /* SCÈNE 6 : PANORAMA & OUTRO (63.50 -> 75.00s) */
+      .s6 { background: var(--nuit); color: var(--ivoire); display: flex; align-items: center; justify-content: center; text-align: center; padding: 68px; }
+      .s6-box { max-width: 900px; display: flex; flex-direction: column; align-items: center; }
+      .s6-seal { width: 132px; height: 132px; border-radius: 16px; background: #fff; padding: 14px; box-shadow: 0 24px 60px rgba(0,0,0,0.34); }
+      .s6-seal img { width: 100%; height: 100%; object-fit: contain; }
+      .s6-k { margin-top: 28px; font-size: 18px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #63E69A; }
+      .s6-t { margin-top: 14px; font-size: 84px; line-height: 1.03; }
+      .s6-t em { font-style: italic; display: block; color: #fff; }
+      .s6-bar { margin-top: 36px; background: var(--brique); color: #fff; padding: 18px 36px; border-radius: 6px; font-size: 23px; font-weight: 600; }
+      .s6-cities { margin-top: 26px; font-size: 19px; line-height: 1.5; color: rgba(246,243,236,0.85); }
+
+      .curtain { position: absolute; inset: 0; pointer-events: none; z-index: 80; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <!-- SCÈNES 1 À 4 : STAGE PARTAGÉ POUR LE TOUR DES 10 CAMPUS -->
+      <section class="scene tour-scene" id="s_tour">
+        <header class="top-bar">
+          <div class="brand"><div class="seal"><img src="assets/images/hecm-logo-officiel.png" alt="HECM" /></div><span class="brand-t" style="color:var(--nuit)">HECM — Tour des 10 campus</span></div>
+          <span class="etape-pill" id="t-pill" style="background:#fff;border:1px solid rgba(20,24,26,0.14);color:var(--palmier)">Étape 1 / 4</span>
+        </header>
+
+        <div class="tour-head" id="t-head">
+          <div>
+            <p class="tour-k" id="t-k">Cotonou · Point de départ</p>
+            <h1 class="tour-h font-display" id="t-h">Jéricho &amp; Akpakpa</h1>
+          </div>
+          <div class="tour-badge">
+            <div class="tour-bn font-display tabular-nums" id="t-num">02 / 10</div>
+            <div class="tour-bl">Campus visités</div>
+          </div>
+        </div>
+
+        <div class="tour-body">
+          <div class="photo-stage" id="p-stage">
+            <div class="photo-slide" id="ps-0"><img src="assets/images/jericho.jpg" alt="Jéricho" /><div class="photo-grad"></div><div class="photo-cap"><span class="photo-city">Cotonou · Siège depuis 1999</span><h2 class="photo-name font-display">Campus de Jéricho</h2><p class="photo-desc">Le campus historique fondé en 1999 au cœur de Cotonou.</p></div></div>
+            <div class="photo-slide" id="ps-1"><img src="assets/images/akpakpa.jpg" alt="Akpakpa" /><div class="photo-grad"></div><div class="photo-cap"><span class="photo-city">Cotonou Est</span><h2 class="photo-name font-display">Campus d’Akpakpa</h2><p class="photo-desc">Proximité immédiate pour les étudiants et travailleurs de l’Est de Cotonou.</p></div></div>
+            <div class="photo-slide" id="ps-2"><img src="assets/images/abomey-calavi.jpg" alt="Calavi" /><div class="photo-grad"></div><div class="photo-cap"><span class="photo-city">Atlantique</span><h2 class="photo-name font-display">Abomey-Calavi</h2><p class="photo-desc">Un pôle universitaire dynamique au cœur de l’agglomération.</p></div></div>
+            <div class="photo-slide" id="ps-3"><img src="assets/images/atrokpocodji.jpg" alt="Atrokpocodji" /><div class="photo-grad"></div><div class="photo-cap"><span class="photo-city">Atlantique</span><h2 class="photo-name font-display">Atrokpocodji</h2><p class="photo-desc">Un cadre calme et structuré tourné vers la pratique LMD.</p></div></div>
+            <div class="photo-slide" id="ps-4"><img src="assets/images/porto-novo.jpg" alt="Porto-Novo" /><div class="photo-grad"></div><div class="photo-cap"><span class="photo-city">Ouémé · Avakpa</span><h2 class="photo-name font-display">Campus de Porto-Novo</h2><p class="photo-desc">Infrastructures LMD dans la capitale administrative du Bénin.</p></div></div>
+            <div class="photo-slide" id="ps-5"><img src="assets/images/bohicon.jpg" alt="Bohicon" /><div class="photo-grad"></div><div class="photo-cap"><span class="photo-city">Zou</span><h2 class="photo-name font-display">Campus de Bohicon</h2><p class="photo-desc">La référence universitaire privée au carrefour du Centre.</p></div></div>
+            <div class="photo-slide" id="ps-6"><img src="assets/images/aplahoue.jpg" alt="Azovè" /><div class="photo-grad"></div><div class="photo-cap"><span class="photo-city">Couffo · 10e campus (2024)</span><h2 class="photo-name font-display">Azovè — Aplahoué</h2><p class="photo-desc">Inauguré en 2024 pour rapprocher l’université des familles du Couffo.</p></div></div>
+            <div class="photo-slide" id="ps-7"><img src="assets/images/parakou.jpg" alt="Parakou" /><div class="photo-grad"></div><div class="photo-cap"><span class="photo-city">Borgou · Wansirou</span><h2 class="photo-name font-display">Campus de Parakou</h2><p class="photo-desc">Pôle d’enseignement supérieur majeur du Septentrion.</p></div></div>
+            <div class="photo-slide" id="ps-8"><img src="assets/images/natitingou.jpg" alt="Natitingou" /><div class="photo-grad"></div><div class="photo-cap"><span class="photo-city">Atacora</span><h2 class="photo-name font-display">Campus de Natitingou</h2><p class="photo-desc">Mêmes programmes, mêmes équipements et même suivi académique.</p></div></div>
+            <div class="photo-slide" id="ps-9"><img src="assets/images/kandi.jpg" alt="Kandi" /><div class="photo-grad"></div><div class="photo-cap"><span class="photo-city">Alibori · Extrême Nord</span><h2 class="photo-name font-display">Campus de Kandi</h2><p class="photo-desc">Des docteurs permanents jusqu’à la porte nord du Bénin.</p></div></div>
+          </div>
+
+          <aside class="map-mini">
+            <span class="map-mini-t">Carte · Bénin</span>
+            <svg viewBox="48 12 304 490">
+              <defs><clipPath id="bclip5"><path id="bclip-p5" d=""></path></clipPath></defs>
+              <path id="bfill5" d="" fill="#0B2A1C" fill-opacity="0.07"></path>
+              <g id="bdepts5" clip-path="url(#bclip5)"></g>
+              <path id="bout5" d="" fill="none" stroke="#0B2A1C" stroke-width="2" stroke-linejoin="round"></path>
+              <g id="bpins5"></g>
+            </svg>
+            <div class="map-mini-f" id="map-loc">Cotonou (Littoral)</div>
+          </aside>
+        </div>
+
+        <div class="rail">
+          <div class="rail-step" id="rl-0"><strong>1 · Cotonou</strong><span>Jéricho &amp; Akpakpa</span></div>
+          <div class="rail-step" id="rl-1"><strong>2 · Sud &amp; Capitale</strong><span>Calavi, Atrokpocodji, Porto-Novo</span></div>
+          <div class="rail-step" id="rl-2"><strong>3 · Centre &amp; Couffo</strong><span>Bohicon &amp; Azovè 2024</span></div>
+          <div class="rail-step" id="rl-3"><strong>4 · Septentrion</strong><span>Parakou, Natitingou, Kandi</span></div>
+        </div>
+      </section>
+
+      <!-- SCÈNE 5 : MÊME DIPLÔME PARTOUT (52.00 -> 63.50s) -->
+      <section class="scene s5" id="s5">
+        <header class="top-bar">
+          <div class="brand"><div class="seal"><img src="assets/images/hecm-logo-officiel.png" alt="HECM" /></div><span class="brand-t">HECM — École Leader</span></div>
+          <span class="etape-pill" style="background:rgba(255,255,255,0.08);border:1px solid rgba(246,243,236,0.28);color:var(--ivoire)">Égalité LMD</span>
+        </header>
+        <div>
+          <p class="tour-k" style="color:#63E69A">Partout sur le territoire</p>
+          <h2 class="s5-h font-display">Un seul diplôme. La même exigence.</h2>
+        </div>
+        <div class="s5-grid">
+          <article class="s5-card" id="s5-c0"><img src="assets/images/tiktok-uniforme.jpg" alt="Vie étudiante HECM" /><div class="s5-cb"><span class="s5-ck">25 Licences · 15 Masters</span><h3 class="s5-ct font-display">Cours du jour &amp; du soir</h3><p class="s5-cd">Des emplois du temps adaptés aux jeunes bacheliers comme aux salariés en reprise d’études.</p></div></article>
+          <article class="s5-card" id="s5-c1"><img src="assets/images/e-learning-hecm.jpg" alt="E-learning HECM" /><div class="s5-cb"><span class="s5-ck">Plateforme active depuis 2020</span><h3 class="s5-ct font-display">Formation à distance</h3><p class="s5-cd">Continuité pédagogique numérique et accompagnement par des docteurs permanents partout.</p></div></article>
+        </div>
+        <div class="s5-foot" id="s5-foot">
+          <span>Centre de test accrédité ICDL · Laboratoire LACQE</span>
+          <span class="tabular-nums" style="color:#63E69A;font-weight:700">10 / 10 campus</span>
+        </div>
+      </section>
+
+      <!-- SCÈNE 6 : OUTRO (63.50 -> 75.00s) -->
+      <section class="scene s6" id="s6">
+        <div class="s6-box">
+          <div class="s6-seal" id="s6-seal"><img src="assets/images/hecm-logo-officiel.png" alt="Logo HECM" /></div>
+          <p class="s6-k" id="s6-k">10 campus officiels · 9 villes · 1 exigence</p>
+          <h2 class="s6-t font-display" id="s6-t">Rejoignez l’École <em>Leader.</em></h2>
+          <div class="s6-bar" id="s6-bar">Rentrées académiques 2026–2027</div>
+          <p class="s6-cities" id="s6-cities">Cotonou (Jéricho &amp; Akpakpa) · Abomey-Calavi · Atrokpocodji · Porto-Novo<br />Bohicon · Azovè (Aplahoué) · Parakou · Natitingou · Kandi</p>
+        </div>
+      </section>
+
+      <div class="curtain" id="curtain"></div>
+    </main>
+
+    <script>
+      const BENIN_OUTLINE_PATH = 'M 238.1 22.0 L 247.8 31.0 L 251.5 32.4 L 255.2 38.0 L 259.8 40.7 L 266.5 47.7 L 266.2 49.7 L 270.2 53.8 L 273.2 60.4 L 284.9 62.1 L 288.3 65.5 L 288.3 67.5 L 291.3 68.5 L 290.6 72.1 L 294.6 75.2 L 291.9 77.5 L 287.6 85.5 L 285.6 93.9 L 300.0 114.9 L 303.3 116.3 L 303.3 123.6 L 307.0 130.7 L 304.6 139.3 L 307.3 144.7 L 311.3 147.4 L 312.0 156.4 L 308.7 162.4 L 307.3 169.1 L 305.6 169.8 L 298.6 166.8 L 294.3 169.8 L 291.6 177.8 L 294.9 184.8 L 298.3 186.8 L 296.6 192.5 L 293.3 193.8 L 294.6 201.9 L 291.6 205.2 L 291.3 207.9 L 288.3 210.2 L 282.2 210.2 L 274.6 214.2 L 274.2 217.2 L 276.9 221.6 L 273.6 224.9 L 269.9 224.9 L 264.9 235.3 L 261.5 237.3 L 260.5 240.6 L 262.5 251.0 L 259.8 255.4 L 257.2 265.1 L 247.1 268.1 L 235.8 268.4 L 235.1 269.4 L 233.8 286.4 L 231.4 288.5 L 233.4 293.5 L 232.4 296.8 L 234.1 307.2 L 232.4 313.2 L 229.8 314.5 L 230.4 317.2 L 228.8 319.2 L 233.1 331.9 L 231.1 335.3 L 231.8 337.6 L 229.1 350.0 L 226.7 353.6 L 230.8 358.0 L 231.4 377.4 L 235.8 381.4 L 235.8 386.7 L 232.1 387.7 L 234.1 408.1 L 232.1 410.1 L 233.4 413.8 L 230.8 417.5 L 230.4 420.8 L 232.1 422.8 L 231.4 432.5 L 235.1 434.2 L 235.4 436.9 L 235.1 440.2 L 231.4 444.2 L 232.8 449.3 L 229.8 453.3 L 229.4 463.3 L 221.4 465.0 L 186.6 467.0 L 150.2 474.0 L 151.2 471.3 L 159.9 469.7 L 161.9 467.0 L 158.5 456.9 L 154.5 454.3 L 154.9 451.6 L 148.5 446.6 L 148.2 442.6 L 145.8 440.6 L 148.8 435.2 L 147.5 432.9 L 148.2 425.5 L 146.2 423.9 L 144.8 417.2 L 150.2 416.5 L 149.5 385.7 L 151.2 375.0 L 149.5 357.3 L 150.2 329.9 L 148.5 322.2 L 151.2 310.2 L 149.5 305.8 L 149.2 268.4 L 144.8 260.4 L 142.2 259.0 L 134.5 250.0 L 132.8 238.0 L 130.5 237.6 L 128.8 233.0 L 130.8 224.3 L 129.8 199.9 L 106.4 185.5 L 88.0 171.8 L 88.7 160.7 L 90.3 157.1 L 89.7 147.0 L 95.4 140.0 L 98.0 126.6 L 102.7 121.3 L 102.7 119.3 L 105.7 119.0 L 107.7 121.6 L 111.1 121.3 L 110.7 118.6 L 108.1 116.3 L 108.7 114.6 L 115.4 112.3 L 115.4 109.9 L 113.7 108.6 L 114.7 105.6 L 117.1 104.6 L 123.8 106.9 L 123.4 102.2 L 125.8 101.6 L 128.5 102.9 L 128.1 98.9 L 132.5 95.9 L 133.5 92.2 L 136.8 90.5 L 142.5 91.9 L 145.5 90.5 L 149.2 96.6 L 152.9 96.2 L 156.5 93.5 L 159.2 94.5 L 166.2 92.5 L 169.2 92.5 L 172.3 94.9 L 178.3 94.2 L 190.3 81.8 L 199.0 76.2 L 199.0 71.5 L 203.7 67.1 L 204.3 62.8 L 206.0 61.8 L 205.0 58.1 L 209.7 52.8 L 205.0 44.7 L 204.7 33.7 L 213.4 32.4 L 215.0 30.4 L 216.7 31.4 L 221.7 29.7 L 227.7 30.4 L 229.4 26.0 L 232.4 26.0 L 234.4 23.3 L 238.1 22.0 Z';
+      const CAMPUSES5 = [
+        { name: 'Jéricho', x: 207.6, y: 463.8, reg: 'Cotonou · Littoral' },
+        { name: 'Akpakpa', x: 210.7, y: 463.6, reg: 'Cotonou Est · Littoral' },
+        { name: 'Calavi', x: 203.1, y: 457.7, reg: 'Abomey-Calavi · Atlantique' },
+        { name: 'Atrokpocodji', x: 199.1, y: 460.9, reg: 'Atrokpocodji · Atlantique' },
+        { name: 'Porto-Novo', x: 223.0, y: 454.1, reg: 'Porto-Novo · Ouémé' },
+        { name: 'Bohicon', x: 182.1, y: 404.4, reg: 'Bohicon · Zou' },
+        { name: 'Azovè', x: 153.8, y: 422.3, reg: 'Azovè / Aplahoué · Couffo' },
+        { name: 'Parakou', x: 223.1, y: 246.9, reg: 'Parakou · Borgou' },
+        { name: 'Natitingou', x: 132.1, y: 176.3, reg: 'Natitingou · Atacora' },
+        { name: 'Kandi', x: 245.5, y: 115.7, reg: 'Kandi · Alibori' },
+      ];
+
+      (function initMap5() {
+        const NS = 'http://www.w3.org/2000/svg';
+        document.getElementById('bclip-p5').setAttribute('d', BENIN_OUTLINE_PATH);
+        document.getElementById('bfill5').setAttribute('d', BENIN_OUTLINE_PATH);
+        document.getElementById('bout5').setAttribute('d', BENIN_OUTLINE_PATH);
+        const pg = document.getElementById('bpins5');
+        CAMPUSES5.forEach((c, idx) => {
+          const g = document.createElementNS(NS, 'g');
+          const ring = document.createElementNS(NS, 'circle');
+          ring.setAttribute('id', `p5r-${idx}`); ring.setAttribute('cx', c.x); ring.setAttribute('cy', c.y);
+          ring.setAttribute('r', '14'); ring.setAttribute('fill', '#B5121B'); ring.setAttribute('fill-opacity', '0');
+          const dot = document.createElementNS(NS, 'circle');
+          dot.setAttribute('id', `p5d-${idx}`); dot.setAttribute('cx', c.x); dot.setAttribute('cy', c.y);
+          dot.setAttribute('r', '5.5'); dot.setAttribute('fill', '#00743A'); dot.setAttribute('stroke', '#fff'); dot.setAttribute('stroke-width', '2');
+          g.appendChild(ring); g.appendChild(dot);
+          if ([0, 4, 5, 6, 7, 8, 9].includes(idx)) {
+            const lbl = document.createElementNS(NS, 'text');
+            lbl.setAttribute('x', c.x + (idx === 6 || idx === 8 ? -10 : 10));
+            lbl.setAttribute('y', c.y + (idx === 0 ? 15 : 4));
+            lbl.setAttribute('text-anchor', idx === 6 || idx === 8 ? 'end' : 'start');
+            lbl.setAttribute('font-size', '12'); lbl.setAttribute('font-weight', '600');
+            lbl.setAttribute('font-family', 'IBM Plex Sans, sans-serif');
+            lbl.setAttribute('fill', '#0B2A1C'); lbl.setAttribute('stroke', '#FFFFFF');
+            lbl.setAttribute('stroke-width', '4'); lbl.setAttribute('stroke-linejoin', 'round');
+            lbl.setAttribute('paint-order', 'stroke'); lbl.textContent = c.name;
+            g.appendChild(lbl);
+          }
+          pg.appendChild(g);
+        });
+      })();
+
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const prog = (t, s, d) => clamp01((t - s) / Math.max(0.001, d));
+      const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+      const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+      // 10 campus en 4 étapes : 0..14.5s (Jéricho, Akpakpa), 14.5..26.5s (Calavi, Atrokpo, Porto-Novo),
+      // 26.5..39.5s (Bohicon, Azovè), 39.5..52.0s (Parakou, Natitingou, Kandi)
+      const SLIDES = [
+        [0.00, 8.20, 0, 0, 'Étape 1 / 4', 'Cotonou · Point de départ', 'Jéricho & Akpakpa', '01 / 10'],
+        [8.20, 14.50, 1, 0, 'Étape 1 / 4', 'Cotonou · Point de départ', 'Jéricho & Akpakpa', '02 / 10'],
+        [14.50, 18.60, 2, 1, 'Étape 2 / 4', 'Agglomération Sud & Capitale', 'Calavi, Atrokpocodji & Porto-Novo', '03 / 10'],
+        [18.60, 22.30, 3, 1, 'Étape 2 / 4', 'Agglomération Sud & Capitale', 'Calavi, Atrokpocodji & Porto-Novo', '04 / 10'],
+        [22.30, 26.50, 4, 1, 'Étape 2 / 4', 'Agglomération Sud & Capitale', 'Calavi, Atrokpocodji & Porto-Novo', '05 / 10'],
+        [26.50, 32.20, 5, 2, 'Étape 3 / 4', 'Zou & Couffo', 'Bohicon & Azovè (Aplahoué)', '06 / 10'],
+        [32.20, 39.50, 6, 2, 'Étape 3 / 4', 'Zou & Couffo', 'Bohicon & Azovè (Aplahoué)', '07 / 10'],
+        [39.50, 44.20, 7, 3, 'Étape 4 / 4', 'Septentrion du Bénin', 'Parakou, Natitingou & Kandi', '08 / 10'],
+        [44.20, 48.00, 8, 3, 'Étape 4 / 4', 'Septentrion du Bénin', 'Parakou, Natitingou & Kandi', '09 / 10'],
+        [48.00, 52.00, 9, 3, 'Étape 4 / 4', 'Septentrion du Bénin', 'Parakou, Natitingou & Kandi', '10 / 10'],
+      ];
+
+      window.setVideoTime = function (tRaw) {
+        const t = Math.max(0, Math.min(75, tRaw));
+        const st = document.getElementById('s_tour'), s5 = document.getElementById('s5'), s6 = document.getElementById('s6');
+        st.style.visibility = t < 52.00 ? 'visible' : 'hidden'; st.style.opacity = t < 52.00 ? '1' : '0';
+        s5.style.visibility = t >= 52.00 && t < 63.50 ? 'visible' : 'hidden'; s5.style.opacity = t >= 52.00 && t < 63.50 ? '1' : '0';
+        s6.style.visibility = t >= 63.50 ? 'visible' : 'hidden'; s6.style.opacity = t >= 63.50 ? '1' : '0';
+
+        const cur = document.getElementById('curtain');
+        let cOp = 0, cCol = '#0B2A1C';
+        if (t >= 51.76 && t <= 52.24) { cCol = '#0B2A1C'; cOp = t < 52.00 ? easeInOut(prog(t, 51.76, 0.24)) : 1 - easeInOut(prog(t, 52.00, 0.24)); }
+        else if (t >= 63.26 && t <= 63.74) { cCol = '#0B2A1C'; cOp = t < 63.50 ? easeInOut(prog(t, 63.26, 0.24)) : 1 - easeInOut(prog(t, 63.50, 0.24)); }
+        cur.style.background = cCol; cur.style.opacity = String(cOp);
+
+        if (t < 52.00) {
+          let active = SLIDES[0];
+          for (const sl of SLIDES) { if (t >= sl[0] && t < sl[1]) { active = sl; break; } }
+          const [a, b, idx, stepIdx, pill, k, h, num] = active;
+          document.getElementById('t-pill').textContent = pill;
+          document.getElementById('t-k').textContent = k;
+          document.getElementById('t-h').textContent = h;
+          document.getElementById('t-num').textContent = num;
+          document.getElementById('map-loc').textContent = CAMPUSES5[idx].reg;
+          [0, 1, 2, 3].forEach((r) => document.getElementById(`rl-${r}`).classList.toggle('on', r === stepIdx));
+          for (let i = 0; i < 10; i++) {
+            const ps = document.getElementById(`ps-${i}`);
+            const on = i === idx;
+            ps.style.opacity = on ? '1' : '0';
+            if (on) {
+              const pSl = prog(t, a, b - a);
+              ps.querySelector('img').style.transform = `scale(${(1.06 - 0.06 * pSl).toFixed(4)})`;
+            }
+            const dot = document.getElementById(`p5d-${i}`);
+            const ring = document.getElementById(`p5r-${i}`);
+            dot.setAttribute('fill', i === idx ? '#B5121B' : (i < idx ? '#00743A' : '#8CA196'));
+            dot.setAttribute('r', i === idx ? '7.5' : '5');
+            ring.setAttribute('fill-opacity', i === idx ? '0.28' : '0');
+          }
+        } else if (t < 63.50) {
+          [0, 1].forEach((i) => {
+            const p = easeOut(prog(t, 52.4 + i * 0.7, 0.55));
+            const el = document.getElementById(`s5-c${i}`);
+            el.style.opacity = p; el.style.transform = `translateY(${((1 - p) * 24).toFixed(2)}px)`;
+          });
+          const pf = easeOut(prog(t, 54.0, 0.55));
+          document.getElementById('s5-foot').style.opacity = pf;
+        } else {
+          const ps = easeOut(prog(t, 63.55, 0.5));
+          document.getElementById('s6-seal').style.opacity = ps;
+          document.getElementById('s6-seal').style.transform = `scale(${(0.9 + 0.1 * ps).toFixed(4)})`;
+          ['s6-k', 's6-t', 's6-bar', 's6-cities'].forEach((id, i) => {
+            const p = easeOut(prog(t, 63.9 + i * 0.4, 0.55));
+            const el = document.getElementById(id);
+            el.style.opacity = p; el.style.transform = `translateY(${((1 - p) * 22).toFixed(2)}px)`;
+          });
+        }
+      };
+
+      window.compositionReady = (async () => {
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        await Promise.all(Array.from(document.querySelectorAll('img')).map((img) => img.complete ? Promise.resolve() : new Promise((r) => { img.onload = r; img.onerror = r; })));
+        window.setVideoTime(0);
+        return true;
+      })();
+    </script>
+  </body>
+</html>
