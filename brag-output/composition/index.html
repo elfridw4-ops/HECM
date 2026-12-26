@@ -1,0 +1,1457 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, initial-scale=1.0" />
+    <title>HECM — École Leader · Vidéo de lancement</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        --hecm-nuit: #0B2A1C;
+        --hecm-foret: #00552B;
+        --hecm-palmier: #00743A;
+        --hecm-green: #00A54F;
+        --hecm-brique: #B5121B;
+        --hecm-ivoire: #F6F3EC;
+        --hecm-encre: #14181A;
+        --hecm-ardoise: #4A524E;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--hecm-nuit);
+        font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+        color: var(--hecm-ivoire);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--hecm-nuit);
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .font-display {
+        font-family: 'EB Garamond', Georgia, serif;
+        font-weight: 600;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ==================== SCÈNE 1 : HERO & FAÇADE ==================== */
+      .s1 {
+        background: var(--hecm-nuit);
+      }
+
+      .s1-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 78% 54%;
+        transform-origin: 72% 48%;
+      }
+
+      .s1-scrim-h {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          #0B2A1C 0%,
+          rgba(11, 42, 28, 0.97) 29%,
+          rgba(11, 42, 28, 0.84) 41%,
+          rgba(11, 42, 28, 0.24) 59%,
+          rgba(11, 42, 28, 0.08) 100%
+        );
+      }
+
+      .s1-scrim-v {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(11, 42, 28, 0.44) 0%,
+          rgba(11, 42, 28, 0) 26%,
+          rgba(11, 42, 28, 0.35) 75%,
+          #0B2A1C 100%
+        );
+      }
+
+      .s1-glow {
+        position: absolute;
+        left: -140px;
+        top: 120px;
+        width: 820px;
+        height: 820px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 165, 79, 0.26) 0%, rgba(0, 165, 79, 0) 70%);
+        pointer-events: none;
+      }
+
+      .s1-topbar {
+        position: absolute;
+        top: 52px;
+        left: 96px;
+        right: 96px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .s1-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .s1-logo-box {
+        width: 56px;
+        height: 56px;
+        border-radius: 6px;
+        background: #ffffff;
+        padding: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      }
+
+      .s1-logo-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .s1-kicker {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--hecm-ivoire);
+      }
+
+      .s1-year {
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(246, 243, 236, 0.88);
+        padding: 10px 20px;
+        border: 1px solid rgba(246, 243, 236, 0.28);
+        border-radius: 4px;
+        background: rgba(11, 42, 28, 0.65);
+      }
+
+      .s1-copy {
+        position: absolute;
+        left: 96px;
+        top: 265px;
+        max-width: 840px;
+      }
+
+      .s1-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #5CE092;
+        margin-bottom: 20px;
+      }
+
+      .s1-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--hecm-green);
+      }
+
+      .s1-title {
+        font-size: 112px;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        color: var(--hecm-ivoire);
+        text-shadow: 0 4px 24px rgba(11, 42, 28, 0.6);
+      }
+
+      .s1-title-line {
+        display: block;
+      }
+
+      .s1-title-line.italic {
+        font-style: italic;
+        color: #FFFFFF;
+      }
+
+      .s1-sub {
+        margin-top: 28px;
+        font-size: 27px;
+        line-height: 1.48;
+        color: rgba(246, 243, 236, 0.92);
+        max-width: 580px;
+      }
+
+      .s1-stats {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 184px;
+        background: rgba(11, 42, 28, 0.96);
+        border-top: 1px solid rgba(246, 243, 236, 0.18);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .s1-stat {
+        padding: 32px 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-right: 1px solid rgba(246, 243, 236, 0.14);
+      }
+
+      .s1-stat:last-child {
+        border-right: none;
+      }
+
+      .s1-stat-val {
+        font-size: 58px;
+        line-height: 1;
+        color: var(--hecm-ivoire);
+        letter-spacing: -0.015em;
+      }
+
+      .s1-stat-lbl {
+        margin-top: 10px;
+        font-size: 18px;
+        color: rgba(246, 243, 236, 0.84);
+      }
+
+      /* ==================== SCÈNE 2 : RECHERCHE /FORMATIONS ==================== */
+      .s2 {
+        background: var(--hecm-ivoire);
+        color: var(--hecm-encre);
+      }
+
+      .s2-bg-accent {
+        position: absolute;
+        right: -120px;
+        top: -120px;
+        width: 780px;
+        height: 780px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 116, 58, 0.09) 0%, rgba(0, 116, 58, 0) 70%);
+      }
+
+      .s2-wrap {
+        position: relative;
+        width: 1728px;
+        height: 100%;
+        margin: 0 auto;
+        padding: 76px 0 64px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .s2-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 48px;
+      }
+
+      .s2-kicker {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--hecm-palmier);
+      }
+
+      .s2-title {
+        margin-top: 10px;
+        font-size: 68px;
+        line-height: 1.06;
+        letter-spacing: -0.015em;
+        color: var(--hecm-encre);
+      }
+
+      .s2-counters {
+        display: flex;
+        gap: 20px;
+      }
+
+      .s2-counter-card {
+        background: #FFFFFF;
+        border: 1px solid rgba(20, 24, 26, 0.12);
+        border-radius: 6px;
+        padding: 20px 30px;
+        min-width: 220px;
+        box-shadow: 0 12px 30px rgba(11, 42, 28, 0.06);
+      }
+
+      .s2-counter-val {
+        font-size: 46px;
+        line-height: 1;
+        color: var(--hecm-nuit);
+      }
+
+      .s2-counter-lbl {
+        margin-top: 6px;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--hecm-ardoise);
+      }
+
+      /* Barre de recherche réelle du répertoire */
+      .s2-search-panel {
+        position: relative;
+        background: #FFFFFF;
+        border: 2px solid rgba(20, 24, 26, 0.14);
+        border-radius: 8px;
+        padding: 24px 30px;
+        box-shadow: 0 20px 50px rgba(11, 42, 28, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .s2-search-panel.focused {
+        border-color: var(--hecm-palmier);
+        box-shadow: 0 20px 55px rgba(0, 116, 58, 0.15);
+      }
+
+      .s2-search-left {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex: 1;
+      }
+
+      .s2-search-icon {
+        width: 30px;
+        height: 30px;
+        color: var(--hecm-palmier);
+        flex-shrink: 0;
+      }
+
+      .s2-search-text {
+        font-size: 30px;
+        font-weight: 500;
+        color: var(--hecm-encre);
+        letter-spacing: -0.01em;
+      }
+
+      .s2-placeholder {
+        color: rgba(74, 82, 78, 0.55);
+      }
+
+      .s2-caret {
+        display: inline-block;
+        width: 3px;
+        height: 32px;
+        background: var(--hecm-palmier);
+        vertical-align: middle;
+        margin-left: 4px;
+      }
+
+      .s2-search-badge {
+        padding: 12px 22px;
+        border-radius: 4px;
+        background: var(--hecm-nuit);
+        color: var(--hecm-ivoire);
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+      }
+
+      /* Carte résultat SSI */
+      .s2-result-card {
+        display: grid;
+        grid-template-columns: 640px 1fr;
+        background: #FFFFFF;
+        border: 1px solid rgba(20, 24, 26, 0.12);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 28px 70px rgba(11, 42, 28, 0.12);
+        min-height: 430px;
+      }
+
+      .s2-card-media {
+        position: relative;
+        background: var(--hecm-nuit);
+        overflow: hidden;
+      }
+
+      .s2-card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .s2-card-media-tag {
+        position: absolute;
+        left: 24px;
+        bottom: 24px;
+        background: rgba(11, 42, 28, 0.92);
+        color: var(--hecm-ivoire);
+        padding: 10px 18px;
+        border-radius: 4px;
+        border: 1px solid rgba(246, 243, 236, 0.22);
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .s2-card-body {
+        padding: 44px 52px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .s2-card-meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--hecm-palmier);
+      }
+
+      .s2-card-code {
+        background: var(--hecm-palmier);
+        color: #FFFFFF;
+        padding: 5px 12px;
+        border-radius: 3px;
+      }
+
+      .s2-card-title {
+        margin-top: 16px;
+        font-size: 52px;
+        line-height: 1.08;
+        color: var(--hecm-encre);
+      }
+
+      .s2-card-desc {
+        margin-top: 16px;
+        font-size: 22px;
+        line-height: 1.5;
+        color: var(--hecm-ardoise);
+      }
+
+      .s2-card-footer {
+        margin-top: 26px;
+        padding-top: 22px;
+        border-top: 1px solid rgba(20, 24, 26, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .s2-card-fee {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--hecm-nuit);
+      }
+
+      .s2-card-cta {
+        background: var(--hecm-brique);
+        color: #FFFFFF;
+        font-size: 18px;
+        font-weight: 600;
+        padding: 14px 28px;
+        border-radius: 4px;
+      }
+
+      /* Curseur simulé */
+      .cursor {
+        position: absolute;
+        width: 28px;
+        height: 28px;
+        pointer-events: none;
+        z-index: 50;
+        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+      }
+
+      /* ==================== SCÈNE 3 : CARTE BÉNIN & PASSEPORT ==================== */
+      .s3 {
+        background: var(--hecm-ivoire);
+        color: var(--hecm-encre);
+      }
+
+      .s3-wrap {
+        width: 1728px;
+        height: 100%;
+        margin: 0 auto;
+        padding: 72px 0;
+        display: grid;
+        grid-template-columns: 740px 1fr;
+        gap: 72px;
+        align-items: center;
+      }
+
+      .s3-map-box {
+        background: #FFFFFF;
+        border: 1px solid rgba(20, 24, 26, 0.12);
+        border-radius: 8px;
+        padding: 36px 40px;
+        height: 936px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 24px 60px rgba(11, 42, 28, 0.08);
+      }
+
+      .s3-map-title {
+        font-size: 40px;
+        line-height: 1.1;
+        color: var(--hecm-encre);
+        margin-top: 8px;
+      }
+
+      .s3-svg-wrap {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 0;
+      }
+
+      .s3-svg-wrap svg {
+        height: 640px;
+        width: auto;
+      }
+
+      .s3-campus-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 16px;
+        border-top: 1px solid rgba(20, 24, 26, 0.1);
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--hecm-nuit);
+      }
+
+      .s3-right {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 28px;
+      }
+
+      .s3-passport-title {
+        font-size: 64px;
+        line-height: 1.06;
+        letter-spacing: -0.015em;
+        color: var(--hecm-encre);
+      }
+
+      .s3-steps {
+        list-style: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .s3-step {
+        background: #FFFFFF;
+        border: 1px solid rgba(20, 24, 26, 0.12);
+        border-radius: 6px;
+        padding: 22px 24px;
+        box-shadow: 0 10px 26px rgba(11, 42, 28, 0.05);
+      }
+
+      .s3-step.active {
+        border-color: var(--hecm-palmier);
+        box-shadow: 0 14px 34px rgba(0, 116, 58, 0.12);
+      }
+
+      .s3-step-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .s3-step-idx {
+        color: var(--hecm-palmier);
+      }
+
+      .s3-step.red .s3-step-idx {
+        color: var(--hecm-brique);
+      }
+
+      .s3-step-word {
+        color: var(--hecm-ardoise);
+      }
+
+      .s3-step-name {
+        margin-top: 10px;
+        font-family: 'EB Garamond', Georgia, serif;
+        font-size: 32px;
+        font-weight: 600;
+        color: var(--hecm-encre);
+      }
+
+      .s3-photo-card {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        background: var(--hecm-nuit);
+        color: var(--hecm-ivoire);
+        border-radius: 8px;
+        overflow: hidden;
+        height: 256px;
+        box-shadow: 0 22px 50px rgba(11, 42, 28, 0.18);
+      }
+
+      .s3-photo-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 25%;
+      }
+
+      .s3-photo-info {
+        padding: 32px 36px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .s3-photo-tag {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #5CE092;
+      }
+
+      .s3-photo-headline {
+        margin-top: 10px;
+        font-size: 36px;
+        line-height: 1.15;
+      }
+
+      .s3-photo-sub {
+        margin-top: 10px;
+        font-size: 18px;
+        line-height: 1.45;
+        color: rgba(246, 243, 236, 0.85);
+      }
+
+      /* ==================== SCÈNE 4 : SIGNATURE & OUTRO ==================== */
+      .s4 {
+        background: var(--hecm-nuit);
+        color: var(--hecm-ivoire);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .s4-halo {
+        position: absolute;
+        width: 1120px;
+        height: 1120px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 165, 79, 0.22) 0%, rgba(11, 42, 28, 0) 68%);
+      }
+
+      .s4-center {
+        position: relative;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 1200px;
+        padding: 0 64px;
+      }
+
+      .s4-seal {
+        width: 124px;
+        height: 124px;
+        border-radius: 14px;
+        background: #FFFFFF;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+      }
+
+      .s4-seal img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .s4-kicker {
+        margin-top: 34px;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #5CE092;
+      }
+
+      .s4-title {
+        margin-top: 18px;
+        font-size: 106px;
+        line-height: 1.04;
+        letter-spacing: -0.02em;
+        color: var(--hecm-ivoire);
+      }
+
+      .s4-title span.italic {
+        font-style: italic;
+        color: #FFFFFF;
+      }
+
+      .s4-cta-row {
+        margin-top: 44px;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .s4-btn {
+        background: var(--hecm-brique);
+        color: #FFFFFF;
+        font-size: 24px;
+        font-weight: 600;
+        padding: 20px 44px;
+        border-radius: 6px;
+        box-shadow: 0 14px 34px rgba(181, 18, 27, 0.35);
+      }
+
+      .s4-url {
+        font-size: 24px;
+        font-weight: 500;
+        color: rgba(246, 243, 236, 0.9);
+        padding: 18px 34px;
+        border: 1px solid rgba(246, 243, 236, 0.32);
+        border-radius: 6px;
+      }
+
+      .s4-foot {
+        margin-top: 38px;
+        font-size: 18px;
+        letter-spacing: 0.06em;
+        color: rgba(246, 243, 236, 0.78);
+      }
+
+      /* Rideau de transition propre (évite toute double exposition) */
+      .curtain {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 80;
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage" id="stage">
+      <!-- ==================== SCÈNE 1 ==================== -->
+      <section class="scene s1" id="scene-1">
+        <img
+          src="assets/images/hero-desktop-hecm.jpg"
+          alt="Façade du campus HECM"
+          class="s1-photo"
+          id="s1-photo"
+        />
+        <div class="s1-scrim-h"></div>
+        <div class="s1-scrim-v"></div>
+        <div class="s1-glow" id="s1-glow"></div>
+
+        <header class="s1-topbar" id="s1-topbar">
+          <div class="s1-brand">
+            <div class="s1-logo-box">
+              <img src="assets/images/hecm-logo-officiel.png" alt="HECM" />
+            </div>
+            <span class="s1-kicker">HECM — École Leader</span>
+          </div>
+          <span class="s1-year">Bénin · Depuis 1999</span>
+        </header>
+
+        <div class="s1-copy">
+          <p class="s1-eyebrow" id="s1-eyebrow">
+            <span class="s1-dot"></span>
+            <span>Haute École de Commerce et de Management</span>
+          </p>
+          <h1 class="s1-title font-display">
+            <span class="s1-title-line" id="s1-line-1">Commencez ici.</span>
+            <span class="s1-title-line italic" id="s1-line-2">Continuez partout.</span>
+          </h1>
+          <p class="s1-sub" id="s1-sub">
+            Des formations orientées emploi, une inscription en ligne et un parcours conçu pour vous mener plus loin.
+          </p>
+        </div>
+
+        <dl class="s1-stats">
+          <div class="s1-stat" id="s1-stat-0">
+            <dd class="s1-stat-val font-display tabular-nums">25+</dd>
+            <dt class="s1-stat-lbl">années d’existence (depuis 1999)</dt>
+          </div>
+          <div class="s1-stat" id="s1-stat-1">
+            <dd class="s1-stat-val font-display tabular-nums">50 000+</dd>
+            <dt class="s1-stat-lbl">apprenants formés</dt>
+          </div>
+          <div class="s1-stat" id="s1-stat-2">
+            <dd class="s1-stat-val font-display tabular-nums">10</dd>
+            <dt class="s1-stat-lbl">campus officiels au Bénin</dt>
+          </div>
+          <div class="s1-stat" id="s1-stat-3">
+            <dd class="s1-stat-val font-display tabular-nums">40</dd>
+            <dt class="s1-stat-lbl">filières Licence (25) &amp; Master (15)</dt>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ==================== SCÈNE 2 ==================== -->
+      <section class="scene s2" id="scene-2">
+        <div class="s2-bg-accent"></div>
+        <div class="s2-wrap">
+          <div class="s2-head" id="s2-head">
+            <div>
+              <p class="s2-kicker">Répertoire des formations · /formations</p>
+              <h2 class="s2-title font-display">Trouvez la formation qui mène quelque part.</h2>
+            </div>
+            <div class="s2-counters">
+              <div class="s2-counter-card" id="s2-cnt-1">
+                <div class="s2-counter-val font-display tabular-nums">25</div>
+                <div class="s2-counter-lbl">Licences (BAC+3)</div>
+              </div>
+              <div class="s2-counter-card" id="s2-cnt-2">
+                <div class="s2-counter-val font-display tabular-nums">15</div>
+                <div class="s2-counter-lbl">Masters (BAC+5)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s2-search-panel" id="s2-search-panel">
+            <div class="s2-search-left">
+              <svg class="s2-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <div class="s2-search-text" id="s2-typed-wrap">
+                <span class="s2-placeholder" id="s2-placeholder">Rechercher par filière ou domaine métier…</span>
+                <span id="s2-typed"></span>
+                <span class="s2-caret" id="s2-caret"></span>
+              </div>
+            </div>
+            <div class="s2-search-badge" id="s2-match-pill">40 filières</div>
+          </div>
+
+          <article class="s2-result-card" id="s2-result-card">
+            <div class="s2-card-media">
+              <img src="assets/images/licence-ssi.jpg" alt="Sécurité des Systèmes Informatiques" />
+              <span class="s2-card-media-tag">Centre de test ICDL · Ateliers Cyberdéfense</span>
+            </div>
+            <div class="s2-card-body">
+              <div>
+                <div class="s2-card-meta">
+                  <span class="s2-card-code">SSI</span>
+                  <span>Licence (BAC+3) · Sciences &amp; Technologies</span>
+                </div>
+                <h3 class="s2-card-title font-display">Sécurité des Systèmes Informatiques</h3>
+                <p class="s2-card-desc">
+                  Administration Linux/Windows, sécurité des réseaux, cryptographie appliquée, audit technique et stage obligatoire en entreprise.
+                </p>
+              </div>
+              <div class="s2-card-footer">
+                <span class="s2-card-fee">Inscription 35 000 F CFA · L1/L2 dès 395 000 F/an · Jour &amp; soir</span>
+                <span class="s2-card-cta">Voir le programme</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Curseur vectoriel simulé -->
+        <svg class="cursor" id="s2-cursor" viewBox="0 0 28 28">
+          <path
+            d="M4 2 L24 13 L14 16 L10 25 Z"
+            fill="#14181A"
+            stroke="#FFFFFF"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </section>
+
+      <!-- ==================== SCÈNE 3 ==================== -->
+      <section class="scene s3" id="scene-3">
+        <div class="s3-wrap">
+          <div class="s3-map-box" id="s3-map-box">
+            <div>
+              <p class="s2-kicker">Présence nationale · 9 villes</p>
+              <h2 class="s3-map-title font-display">Près de chez vous, partout au Bénin.</h2>
+            </div>
+
+            <div class="s3-svg-wrap">
+              <svg id="benin-svg" viewBox="48 12 304 490" role="img" aria-label="Carte du Bénin et 10 campus HECM">
+                <defs>
+                  <clipPath id="benin-clip">
+                    <path id="benin-clip-path" d=""></path>
+                  </clipPath>
+                </defs>
+                <g stroke="#14181A" stroke-opacity="0.06" stroke-width="1">
+                  <line x1="115" y1="12" x2="115" y2="500"></line>
+                  <line x1="200" y1="12" x2="200" y2="500"></line>
+                  <line x1="285" y1="12" x2="285" y2="500"></line>
+                  <line x1="48" y1="120" x2="352" y2="120"></line>
+                  <line x1="48" y1="245" x2="352" y2="245"></line>
+                  <line x1="48" y1="370" x2="352" y2="370"></line>
+                </g>
+                <path id="benin-fill" d="" fill="#0B2A1C" fill-opacity="0.065"></path>
+                <g id="benin-depts" clip-path="url(#benin-clip)"></g>
+                <g id="benin-lagoons" clip-path="url(#benin-clip)"></g>
+                <path id="benin-outline" d="" fill="none" stroke="#0B2A1C" stroke-width="1.8" stroke-linejoin="round"></path>
+                <g id="benin-pins"></g>
+              </svg>
+            </div>
+
+            <div class="s3-campus-foot">
+              <span id="s3-active-campus">Siège : Jéricho (Cotonou) → Kandi</span>
+              <span class="tabular-nums" style="color: var(--hecm-palmier);" id="s3-campus-count">0 / 10 campus</span>
+            </div>
+          </div>
+
+          <div class="s3-right">
+            <div id="s3-right-head">
+              <p class="s2-kicker">Passeport HECM</p>
+              <h2 class="s3-passport-title font-display">Un parcours, pas seulement un diplôme.</h2>
+            </div>
+
+            <ol class="s3-steps">
+              <li class="s3-step" id="s3-step-1">
+                <div class="s3-step-top">
+                  <span class="s3-step-idx tabular-nums">01</span>
+                  <span class="s3-step-word">LICENCE</span>
+                </div>
+                <div class="s3-step-name">Licence.</div>
+              </li>
+              <li class="s3-step red" id="s3-step-2">
+                <div class="s3-step-top">
+                  <span class="s3-step-idx tabular-nums">02</span>
+                  <span class="s3-step-word">STAGE</span>
+                </div>
+                <div class="s3-step-name">Stage ou alternance.</div>
+              </li>
+              <li class="s3-step active" id="s3-step-3">
+                <div class="s3-step-top">
+                  <span class="s3-step-idx tabular-nums">03</span>
+                  <span class="s3-step-word">1‑2‑1 CHINE</span>
+                </div>
+                <div class="s3-step-name">Master ou mobilité.</div>
+              </li>
+              <li class="s3-step red" id="s3-step-4">
+                <div class="s3-step-top">
+                  <span class="s3-step-idx tabular-nums">04</span>
+                  <span class="s3-step-word">CARRIÈRE</span>
+                </div>
+                <div class="s3-step-name">Premier poste.</div>
+              </li>
+            </ol>
+
+            <figure class="s3-photo-card" id="s3-photo-card">
+              <img src="assets/images/etape-03-mobilite.jpg" alt="Cohorte HECM mobilité 1-2-1 Chine" />
+              <figcaption class="s3-photo-info">
+                <span class="s3-photo-tag">Mobilité internationale 1‑2‑1</span>
+                <div class="s3-photo-headline font-display">Université Polytechnique de Shandong</div>
+                <p class="s3-photo-sub">
+                  1re année au Bénin, 2 ans en Chine (robotique &amp; informatique), puis diplôme et insertion accompagnée.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCÈNE 4 ==================== -->
+      <section class="scene s4" id="scene-4">
+        <div class="s4-halo" id="s4-halo"></div>
+        <div class="s4-center">
+          <div class="s4-seal" id="s4-seal">
+            <img src="assets/images/hecm-logo-officiel.png" alt="Logo HECM" />
+          </div>
+          <p class="s4-kicker" id="s4-kicker">HECM — École Leader</p>
+          <h2 class="s4-title font-display" id="s4-title">
+            Commencez ici.<br /><span class="italic">Continuez partout.</span>
+          </h2>
+          <div class="s4-cta-row" id="s4-cta-row">
+            <span class="s4-btn">S’inscrire maintenant</span>
+            <span class="s4-url">hecm-afrique.net</span>
+          </div>
+          <p class="s4-foot" id="s4-foot">
+            10 campus au Bénin · 25 Licences · 15 Masters · Rentrées 2026–2027
+          </p>
+        </div>
+      </section>
+
+      <div class="curtain" id="curtain"></div>
+    </main>
+
+    <script>
+      // Tracés SVG exacts du Bénin (issus de src/utils/beninMapPaths.ts)
+      const BENIN_OUTLINE_PATH =
+        'M 238.1 22.0 L 247.8 31.0 L 251.5 32.4 L 255.2 38.0 L 259.8 40.7 L 266.5 47.7 L 266.2 49.7 L 270.2 53.8 L 273.2 60.4 L 284.9 62.1 L 288.3 65.5 L 288.3 67.5 L 291.3 68.5 L 290.6 72.1 L 294.6 75.2 L 291.9 77.5 L 287.6 85.5 L 285.6 93.9 L 300.0 114.9 L 303.3 116.3 L 303.3 123.6 L 307.0 130.7 L 304.6 139.3 L 307.3 144.7 L 311.3 147.4 L 312.0 156.4 L 308.7 162.4 L 307.3 169.1 L 305.6 169.8 L 298.6 166.8 L 294.3 169.8 L 291.6 177.8 L 294.9 184.8 L 298.3 186.8 L 296.6 192.5 L 293.3 193.8 L 294.6 201.9 L 291.6 205.2 L 291.3 207.9 L 288.3 210.2 L 282.2 210.2 L 274.6 214.2 L 274.2 217.2 L 276.9 221.6 L 273.6 224.9 L 269.9 224.9 L 264.9 235.3 L 261.5 237.3 L 260.5 240.6 L 262.5 251.0 L 259.8 255.4 L 257.2 265.1 L 247.1 268.1 L 235.8 268.4 L 235.1 269.4 L 233.8 286.4 L 231.4 288.5 L 233.4 293.5 L 232.4 296.8 L 234.1 307.2 L 232.4 313.2 L 229.8 314.5 L 230.4 317.2 L 228.8 319.2 L 233.1 331.9 L 231.1 335.3 L 231.8 337.6 L 229.1 350.0 L 226.7 353.6 L 230.8 358.0 L 231.4 377.4 L 235.8 381.4 L 235.8 386.7 L 232.1 387.7 L 234.1 408.1 L 232.1 410.1 L 233.4 413.8 L 230.8 417.5 L 230.4 420.8 L 232.1 422.8 L 231.4 432.5 L 235.1 434.2 L 235.4 436.9 L 235.1 440.2 L 231.4 444.2 L 232.8 449.3 L 229.8 453.3 L 229.4 463.3 L 221.4 465.0 L 186.6 467.0 L 150.2 474.0 L 151.2 471.3 L 159.9 469.7 L 161.9 467.0 L 158.5 456.9 L 154.5 454.3 L 154.9 451.6 L 148.5 446.6 L 148.2 442.6 L 145.8 440.6 L 148.8 435.2 L 147.5 432.9 L 148.2 425.5 L 146.2 423.9 L 144.8 417.2 L 150.2 416.5 L 149.5 385.7 L 151.2 375.0 L 149.5 357.3 L 150.2 329.9 L 148.5 322.2 L 151.2 310.2 L 149.5 305.8 L 149.2 268.4 L 144.8 260.4 L 142.2 259.0 L 134.5 250.0 L 132.8 238.0 L 130.5 237.6 L 128.8 233.0 L 130.8 224.3 L 129.8 199.9 L 106.4 185.5 L 88.0 171.8 L 88.7 160.7 L 90.3 157.1 L 89.7 147.0 L 95.4 140.0 L 98.0 126.6 L 102.7 121.3 L 102.7 119.3 L 105.7 119.0 L 107.7 121.6 L 111.1 121.3 L 110.7 118.6 L 108.1 116.3 L 108.7 114.6 L 115.4 112.3 L 115.4 109.9 L 113.7 108.6 L 114.7 105.6 L 117.1 104.6 L 123.8 106.9 L 123.4 102.2 L 125.8 101.6 L 128.5 102.9 L 128.1 98.9 L 132.5 95.9 L 133.5 92.2 L 136.8 90.5 L 142.5 91.9 L 145.5 90.5 L 149.2 96.6 L 152.9 96.2 L 156.5 93.5 L 159.2 94.5 L 166.2 92.5 L 169.2 92.5 L 172.3 94.9 L 178.3 94.2 L 190.3 81.8 L 199.0 76.2 L 199.0 71.5 L 203.7 67.1 L 204.3 62.8 L 206.0 61.8 L 205.0 58.1 L 209.7 52.8 L 205.0 44.7 L 204.7 33.7 L 213.4 32.4 L 215.0 30.4 L 216.7 31.4 L 221.7 29.7 L 227.7 30.4 L 229.4 26.0 L 232.4 26.0 L 234.4 23.3 L 238.1 22.0 Z';
+
+      const BENIN_LAGOON_PATHS = [
+        'M 209.4 455.3 L 214.4 457.3 L 215.7 459.6 L 213.7 459.3 L 212.0 460.6 L 207.7 460.6 L 205.7 459.6 L 205.3 458.3 L 208.4 457.6 L 209.4 455.3 Z',
+        'M 223.1 458.0 L 225.4 459.6 L 227.7 459.3 L 227.4 462.0 L 213.7 463.3 L 217.4 461.6 L 218.7 459.0 L 221.7 459.0 L 223.1 458.0 Z',
+      ];
+
+      const BENIN_DEPARTMENT_PATHS = [
+        'M 236.3 24.4 L 240.0 26.2 L 243.6 31.5 L 247.8 32.1 L 250.9 38.1 L 265.4 50.0 L 270.2 60.1 L 276.3 60.1 L 281.7 62.5 L 287.8 68.5 L 290.2 73.8 L 284.1 83.3 L 281.7 92.3 L 298.1 113.7 L 301.1 114.9 L 300.5 120.9 L 304.1 129.2 L 301.7 137.5 L 305.9 143.5 L 309.6 145.3 L 309.6 147.1 L 296.9 150.0 L 293.2 148.8 L 278.1 150.0 L 259.9 155.4 L 252.1 156.0 L 241.2 156.0 L 238.1 153.0 L 230.9 153.6 L 224.2 157.8 L 218.2 157.2 L 213.3 153.6 L 207.3 153.6 L 206.1 155.4 L 197.0 154.8 L 197.0 123.8 L 180.0 94.1 L 190.3 82.7 L 200.6 75.6 L 200.0 72.0 L 204.2 67.3 L 206.7 61.3 L 206.7 55.9 L 212.1 52.4 L 212.1 50.6 L 208.5 48.8 L 206.1 42.8 L 205.4 35.1 L 212.7 33.9 L 214.5 32.1 L 223.0 30.9 L 225.4 32.1 L 228.5 26.8 L 236.3 24.4 Z',
+        'M 136.4 92.3 L 145.5 93.5 L 148.5 97.6 L 164.3 94.1 L 178.2 95.2 L 179.4 97.0 L 195.2 124.4 L 195.2 158.4 L 189.7 163.1 L 188.5 167.3 L 193.9 173.9 L 196.4 182.2 L 195.8 187.0 L 183.0 190.5 L 164.3 189.3 L 152.2 198.3 L 140.7 198.9 L 123.7 191.7 L 90.4 169.1 L 92.2 145.3 L 97.7 139.9 L 97.7 135.1 L 99.5 133.4 L 98.3 130.4 L 100.1 126.8 L 104.3 125.6 L 103.7 120.3 L 113.4 123.8 L 115.2 120.9 L 111.0 115.5 L 117.1 113.1 L 115.9 106.6 L 124.3 107.8 L 126.7 106.0 L 126.1 103.6 L 130.4 104.2 L 129.8 99.4 L 134.6 95.8 L 136.4 92.3 Z',
+        'M 309.0 148.8 L 310.2 148.8 L 310.2 152.4 L 307.2 157.8 L 306.5 163.7 L 301.1 161.4 L 295.7 163.7 L 291.4 173.9 L 291.4 176.2 L 298.1 182.8 L 297.5 187.6 L 294.4 189.3 L 293.8 197.7 L 287.8 205.4 L 283.5 204.8 L 273.9 209.6 L 273.3 214.9 L 275.1 219.1 L 267.8 222.7 L 265.4 229.8 L 259.9 234.6 L 261.7 248.3 L 257.5 260.8 L 235.1 263.8 L 232.7 282.2 L 230.9 284.6 L 193.3 284.6 L 191.5 280.5 L 181.2 276.9 L 182.4 262.6 L 177.0 257.2 L 176.4 248.3 L 178.8 244.1 L 186.1 242.9 L 187.9 240.6 L 190.3 219.7 L 183.7 209.6 L 186.1 195.9 L 184.3 192.3 L 198.2 187.6 L 198.8 182.8 L 195.8 172.1 L 190.9 167.9 L 191.5 163.7 L 197.0 159.0 L 197.0 156.6 L 206.1 157.8 L 207.9 155.4 L 212.7 155.4 L 215.7 158.4 L 225.4 159.6 L 231.5 155.4 L 238.7 155.4 L 240.6 158.4 L 252.1 158.4 L 261.7 157.2 L 272.0 153.0 L 298.7 151.8 L 309.0 148.8 Z',
+        'M 165.5 191.1 L 171.5 192.9 L 182.4 192.3 L 183.7 201.8 L 181.8 204.8 L 181.8 210.2 L 187.9 219.1 L 186.1 238.2 L 184.9 241.2 L 175.8 244.1 L 174.0 253.1 L 175.8 259.0 L 180.0 262.0 L 178.8 269.1 L 180.0 278.7 L 191.5 283.4 L 190.3 287.6 L 192.1 290.0 L 192.7 300.1 L 190.9 305.5 L 181.8 305.5 L 175.2 300.1 L 171.5 300.1 L 164.9 295.9 L 152.2 298.9 L 151.0 263.2 L 147.9 256.6 L 144.3 254.8 L 135.2 244.1 L 135.2 235.8 L 131.0 229.8 L 133.4 225.7 L 132.8 198.9 L 140.7 201.3 L 149.8 201.3 L 154.6 199.5 L 165.5 191.1 Z',
+        'M 192.7 286.4 L 231.5 286.4 L 232.1 290.0 L 232.7 305.5 L 229.1 316.2 L 232.1 328.7 L 227.2 349.5 L 232.1 356.7 L 232.1 365.6 L 215.1 365.6 L 212.1 370.4 L 212.7 374.0 L 208.5 380.5 L 204.8 380.5 L 195.8 372.8 L 190.9 372.8 L 189.1 371.0 L 181.2 372.8 L 178.8 369.2 L 172.8 366.2 L 167.9 368.0 L 153.4 368.0 L 151.6 312.0 L 154.6 306.1 L 152.2 300.7 L 166.1 298.3 L 181.2 307.3 L 192.1 307.3 L 194.6 304.9 L 195.2 294.2 L 192.7 286.4 Z',
+        'M 215.7 368.0 L 232.1 368.0 L 232.1 374.5 L 236.9 380.5 L 236.3 382.9 L 233.9 383.5 L 235.1 404.3 L 232.7 406.7 L 235.7 412.1 L 231.5 416.8 L 233.9 421.6 L 232.7 431.1 L 235.7 433.5 L 236.3 436.5 L 233.9 438.9 L 232.7 449.6 L 229.7 440.7 L 223.0 441.2 L 223.0 425.2 L 217.6 421.6 L 217.0 416.2 L 220.0 416.2 L 221.2 412.7 L 218.8 401.3 L 213.9 396.6 L 210.3 382.3 L 210.3 379.9 L 215.1 374.5 L 215.7 368.0 Z',
+        'M 170.3 368.6 L 176.4 369.8 L 180.0 374.5 L 188.5 373.4 L 195.2 375.1 L 204.2 382.9 L 208.5 382.9 L 212.1 397.8 L 216.3 401.3 L 218.8 414.4 L 210.3 414.4 L 208.5 412.7 L 204.8 416.2 L 201.8 414.4 L 198.8 417.4 L 180.6 419.8 L 170.3 407.9 L 169.1 401.3 L 161.9 393.0 L 157.0 380.5 L 154.0 376.9 L 153.4 369.8 L 169.1 369.8 L 170.3 368.6 Z',
+        'M 154.0 379.3 L 160.0 394.2 L 167.3 401.9 L 169.1 409.7 L 178.8 421.0 L 184.9 422.2 L 180.0 434.1 L 175.2 432.3 L 169.7 426.4 L 164.3 427.0 L 158.8 429.9 L 151.0 430.5 L 151.6 424.0 L 147.3 417.4 L 154.0 416.2 L 154.0 379.3 Z',
+        'M 208.5 415.0 L 205.4 421.0 L 209.7 426.4 L 209.7 450.2 L 213.9 450.8 L 213.3 457.9 L 203.6 461.5 L 201.8 463.9 L 178.8 466.9 L 176.4 460.3 L 180.0 452.0 L 179.4 443.0 L 181.2 440.7 L 182.4 430.5 L 184.9 428.1 L 186.7 421.6 L 197.6 419.8 L 201.8 416.8 L 204.8 418.6 L 208.5 415.0 Z',
+        'M 210.3 416.2 L 215.1 416.2 L 215.7 422.8 L 221.2 425.8 L 221.2 443.0 L 229.1 443.0 L 229.7 448.4 L 232.1 451.4 L 231.5 460.3 L 220.0 462.1 L 215.1 459.1 L 216.3 451.4 L 215.1 449.0 L 212.1 449.0 L 211.5 425.8 L 207.9 421.0 L 210.3 416.2 Z',
+        'M 164.9 428.7 L 170.3 428.7 L 172.8 432.9 L 179.4 436.5 L 177.6 442.4 L 177.6 452.6 L 174.6 458.5 L 177.0 467.4 L 161.9 469.8 L 165.5 468.6 L 163.7 459.1 L 160.0 452.6 L 157.6 451.4 L 156.4 447.2 L 151.6 444.2 L 151.6 440.1 L 149.8 437.7 L 152.2 432.9 L 158.8 432.3 L 164.9 428.7 Z',
+        'M 212.1 460.9 L 217.6 461.5 L 216.3 462.7 L 204.8 463.3 L 212.1 460.9 Z',
+      ];
+
+      const CAMPUSES = [
+        { name: 'Jéricho (Siège)', x: 207.6, y: 463.8 },
+        { name: 'Akpakpa', x: 210.7, y: 463.6 },
+        { name: 'Abomey-Calavi', x: 203.1, y: 457.7 },
+        { name: 'Atrokpocodji', x: 199.1, y: 460.9 },
+        { name: 'Porto-Novo', x: 223.0, y: 454.1 },
+        { name: 'Azovè (Aplahoué)', x: 153.8, y: 422.3 },
+        { name: 'Bohicon', x: 182.1, y: 404.4 },
+        { name: 'Parakou', x: 223.1, y: 246.9 },
+        { name: 'Natitingou', x: 132.1, y: 176.3 },
+        { name: 'Kandi', x: 245.5, y: 115.7 },
+      ];
+
+      // Initialisation du SVG Bénin
+      (function initMap() {
+        const NS = 'http://www.w3.org/2000/svg';
+        document.getElementById('benin-clip-path').setAttribute('d', BENIN_OUTLINE_PATH);
+        document.getElementById('benin-fill').setAttribute('d', BENIN_OUTLINE_PATH);
+        document.getElementById('benin-outline').setAttribute('d', BENIN_OUTLINE_PATH);
+
+        const deptsG = document.getElementById('benin-depts');
+        BENIN_DEPARTMENT_PATHS.forEach((d) => {
+          const p = document.createElementNS(NS, 'path');
+          p.setAttribute('d', d);
+          p.setAttribute('fill', 'none');
+          p.setAttribute('stroke', '#0B2A1C');
+          p.setAttribute('stroke-opacity', '0.18');
+          p.setAttribute('stroke-width', '0.9');
+          p.setAttribute('stroke-linejoin', 'round');
+          deptsG.appendChild(p);
+        });
+
+        const lagG = document.getElementById('benin-lagoons');
+        BENIN_LAGOON_PATHS.forEach((d) => {
+          const p = document.createElementNS(NS, 'path');
+          p.setAttribute('d', d);
+          p.setAttribute('fill', '#00743A');
+          p.setAttribute('fill-opacity', '0.16');
+          p.setAttribute('stroke', '#00743A');
+          p.setAttribute('stroke-opacity', '0.35');
+          p.setAttribute('stroke-width', '0.7');
+          lagG.appendChild(p);
+        });
+
+        const pinsG = document.getElementById('benin-pins');
+        CAMPUSES.forEach((c, idx) => {
+          const g = document.createElementNS(NS, 'g');
+          g.setAttribute('id', `pin-${idx}`);
+          g.style.opacity = '0';
+
+          const ring = document.createElementNS(NS, 'circle');
+          ring.setAttribute('cx', c.x);
+          ring.setAttribute('cy', c.y);
+          ring.setAttribute('r', '10');
+          ring.setAttribute('fill', '#00A54F');
+          ring.setAttribute('fill-opacity', '0.24');
+
+          const dot = document.createElementNS(NS, 'circle');
+          dot.setAttribute('cx', c.x);
+          dot.setAttribute('cy', c.y);
+          dot.setAttribute('r', idx === 0 ? '5.5' : '4.4');
+          dot.setAttribute('fill', idx === 0 ? '#B5121B' : '#00743A');
+          dot.setAttribute('stroke', '#FFFFFF');
+          dot.setAttribute('stroke-width', '1.6');
+
+          g.appendChild(ring);
+          g.appendChild(dot);
+
+          // Libellés propres sans collision pour les pôles majeurs
+          if ([0, 4, 5, 6, 7, 8, 9].includes(idx)) {
+            const label = document.createElementNS(NS, 'text');
+            const dx = idx === 8 || idx === 5 ? -10 : 10;
+            const dy = idx === 4 ? -6 : idx === 0 ? 15 : 4;
+            label.setAttribute('x', c.x + dx);
+            label.setAttribute('y', c.y + dy);
+            label.setAttribute('text-anchor', idx === 8 || idx === 5 ? 'end' : 'start');
+            label.setAttribute('font-size', '10.5');
+            label.setAttribute('font-weight', '600');
+            label.setAttribute('font-family', 'IBM Plex Sans, sans-serif');
+            label.setAttribute('fill', '#0B2A1C');
+            label.setAttribute('stroke', '#FFFFFF');
+            label.setAttribute('stroke-width', '3.5');
+            label.setAttribute('stroke-linejoin', 'round');
+            label.setAttribute('paint-order', 'stroke');
+            label.textContent = c.name.replace(' (Siège)', '').replace(' (Aplahoué)', '');
+            g.appendChild(label);
+          }
+
+          pinsG.appendChild(g);
+        });
+      })();
+
+      // Données RMS audio-réactives (chargées depuis assets/music/rms-30fps.json)
+      let RMS_SAMPLES = new Array(600).fill(0.35);
+
+      function clamp01(v) {
+        return Math.max(0, Math.min(1, v));
+      }
+
+      function progress(t, start, dur) {
+        return clamp01((t - start) / Math.max(0.001, dur));
+      }
+
+      function easeOut(x) {
+        return 1 - Math.pow(1 - x, 3);
+      }
+
+      function easeInOut(x) {
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      }
+
+      function sampleRms(t) {
+        const idx = Math.max(0, Math.min(RMS_SAMPLES.length - 1, Math.round(t * 30)));
+        return RMS_SAMPLES[idx] ?? 0.35;
+      }
+
+      const SEARCH_WORD = 'cybersécurité';
+
+      /**
+       * Fonction pure du temps t (0.00s -> 20.00s) pilotant l’intégralité de la composition.
+       */
+      window.setVideoTime = function setVideoTime(tRaw) {
+        const t = Math.max(0, Math.min(20, tRaw));
+        const rms = sampleRms(t);
+
+        const s1 = document.getElementById('scene-1');
+        const s2 = document.getElementById('scene-2');
+        const s3 = document.getElementById('scene-3');
+        const s4 = document.getElementById('scene-4');
+        const curtain = document.getElementById('curtain');
+
+        // Visibilité exclusive par scène pour zéro double-exposition
+        s1.style.visibility = t < 4.39 ? 'visible' : 'hidden';
+        s1.style.opacity = t < 4.39 ? '1' : '0';
+
+        s2.style.visibility = t >= 4.39 && t < 10.93 ? 'visible' : 'hidden';
+        s2.style.opacity = t >= 4.39 && t < 10.93 ? '1' : '0';
+
+        s3.style.visibility = t >= 10.93 && t < 16.38 ? 'visible' : 'hidden';
+        s3.style.opacity = t >= 10.93 && t < 16.38 ? '1' : '0';
+
+        s4.style.visibility = t >= 16.38 ? 'visible' : 'hidden';
+        s4.style.opacity = t >= 16.38 ? '1' : '0';
+
+        // Rideaux de transition nets (dip rapide aux points de coupe 4.39s, 10.93s, 16.38s)
+        let curtainOpacity = 0;
+        let curtainColor = '#F6F3EC';
+        if (t >= 4.14 && t <= 4.64) {
+          curtainColor = '#F6F3EC';
+          curtainOpacity = t < 4.39 ? easeInOut(progress(t, 4.14, 0.25)) : 1 - easeInOut(progress(t, 4.39, 0.25));
+        } else if (t >= 10.70 && t <= 11.16) {
+          curtainColor = '#F6F3EC';
+          curtainOpacity = t < 10.93 ? easeInOut(progress(t, 10.70, 0.23)) : 1 - easeInOut(progress(t, 10.93, 0.23));
+        } else if (t >= 16.13 && t <= 16.63) {
+          curtainColor = '#0B2A1C';
+          curtainOpacity = t < 16.38 ? easeInOut(progress(t, 16.13, 0.25)) : 1 - easeInOut(progress(t, 16.38, 0.25));
+        }
+        curtain.style.background = curtainColor;
+        curtain.style.opacity = String(curtainOpacity);
+
+        // ==================== SCÈNE 1 (0.00s -> 4.39s) ====================
+        if (t < 4.39) {
+          const pPhoto = progress(t, 0, 4.39);
+          document.getElementById('s1-photo').style.transform = `scale(${(1.04 - 0.04 * pPhoto).toFixed(4)})`;
+          document.getElementById('s1-glow').style.transform = `scale(${(0.95 + rms * 0.14).toFixed(3)})`;
+          document.getElementById('s1-glow').style.opacity = (0.55 + rms * 0.45).toFixed(3);
+
+          const pTop = easeOut(progress(t, 0.05, 0.45));
+          const topEl = document.getElementById('s1-topbar');
+          topEl.style.opacity = pTop;
+          topEl.style.transform = `translateY(${((1 - pTop) * -12).toFixed(2)}px)`;
+
+          const pEyebrow = easeOut(progress(t, 0.2, 0.45));
+          const eyEl = document.getElementById('s1-eyebrow');
+          eyEl.style.opacity = pEyebrow;
+          eyEl.style.transform = `translateY(${((1 - pEyebrow) * 18).toFixed(2)}px)`;
+
+          const pL1 = easeOut(progress(t, 0.42, 0.43));
+          const l1El = document.getElementById('s1-line-1');
+          l1El.style.opacity = pL1;
+          l1El.style.transform = `translateY(${((1 - pL1) * 28).toFixed(2)}px)`;
+
+          const pL2 = easeOut(progress(t, 0.94, 0.44));
+          const l2El = document.getElementById('s1-line-2');
+          l2El.style.opacity = pL2;
+          l2El.style.transform = `translateY(${((1 - pL2) * 28).toFixed(2)}px)`;
+
+          const pSub = easeOut(progress(t, 1.35, 0.5));
+          const subEl = document.getElementById('s1-sub');
+          subEl.style.opacity = pSub;
+          subEl.style.transform = `translateY(${((1 - pSub) * 16).toFixed(2)}px)`;
+
+          [0, 1, 2, 3].forEach((idx) => {
+            const pSt = easeOut(progress(t, 1.62 + idx * 0.14, 0.4));
+            const el = document.getElementById(`s1-stat-${idx}`);
+            el.style.opacity = pSt;
+            el.style.transform = `translateY(${((1 - pSt) * 18).toFixed(2)}px)`;
+          });
+        }
+
+        // ==================== SCÈNE 2 (4.39s -> 10.93s) ====================
+        if (t >= 4.39 && t < 10.93) {
+          const pHead = easeOut(progress(t, 4.42, 0.45));
+          const headEl = document.getElementById('s2-head');
+          headEl.style.opacity = pHead;
+          headEl.style.transform = `translateY(${((1 - pHead) * 18).toFixed(2)}px)`;
+
+          const pSearch = easeOut(progress(t, 4.55, 0.42));
+          const searchPanel = document.getElementById('s2-search-panel');
+          searchPanel.style.opacity = pSearch;
+          searchPanel.style.transform = `translateY(${((1 - pSearch) * 16).toFixed(2)}px)`;
+
+          const focused = t >= 4.91;
+          searchPanel.classList.toggle('focused', focused);
+
+          // Curseur simulé se déplace vers le champ recherche puis disparaît après le clic
+          const cur = document.getElementById('s2-cursor');
+          if (t < 4.91) {
+            const pMove = easeInOut(progress(t, 4.55, 0.36));
+            cur.style.opacity = easeOut(progress(t, 4.55, 0.15));
+            cur.style.left = `${(820 - 260 * pMove).toFixed(1)}px`;
+            cur.style.top = `${(560 - 210 * pMove).toFixed(1)}px`;
+            cur.style.transform = 'scale(1)';
+          } else if (t < 5.35) {
+            const clickPulse = t < 5.05 ? 0.84 : 1;
+            cur.style.opacity = String(1 - progress(t, 5.12, 0.23));
+            cur.style.left = '560px';
+            cur.style.top = '350px';
+            cur.style.transform = `scale(${clickPulse})`;
+          } else {
+            cur.style.opacity = '0';
+          }
+
+          // Frappe caractère par caractère de "cybersécurité" (5.20s -> 6.50s)
+          const typedEl = document.getElementById('s2-typed');
+          const placeholderEl = document.getElementById('s2-placeholder');
+          const caretEl = document.getElementById('s2-caret');
+          const pillEl = document.getElementById('s2-match-pill');
+
+          if (t < 5.20) {
+            typedEl.textContent = '';
+            placeholderEl.style.display = 'inline';
+            caretEl.style.opacity = focused && Math.floor(t * 2) % 2 === 0 ? '1' : '0';
+            pillEl.textContent = '40 filières';
+          } else {
+            placeholderEl.style.display = 'none';
+            const pType = progress(t, 5.20, 1.30);
+            const chars = Math.min(SEARCH_WORD.length, Math.floor(pType * SEARCH_WORD.length + 0.001));
+            typedEl.textContent = SEARCH_WORD.slice(0, chars);
+            caretEl.style.opacity = t < 6.95 || Math.floor(t * 2) % 2 === 0 ? '1' : '0';
+            pillEl.textContent = t >= 6.85 ? '1 filière trouvée · SSI' : 'Filtrage…';
+            pillEl.style.background = t >= 6.85 ? '#00743A' : '#0B2A1C';
+          }
+
+          // Révélation de la carte SSI (6.95s -> ancrage beat-locked à 8.74s)
+          const resEl = document.getElementById('s2-result-card');
+          const pCard = easeOut(progress(t, 6.95, 0.55));
+          // Légère résonance visuelle sur le temps fort 8.74s + modulation RMS discrète
+          const beatLock = t >= 8.64 && t <= 9.04 ? Math.sin(progress(t, 8.64, 0.40) * Math.PI) * 0.012 : 0;
+          const cardScale = 0.96 + 0.04 * pCard + beatLock + rms * 0.004;
+          resEl.style.opacity = pCard;
+          resEl.style.transform = `translateY(${((1 - pCard) * 28).toFixed(2)}px) scale(${cardScale.toFixed(4)})`;
+        }
+
+        // ==================== SCÈNE 3 (10.93s -> 16.38s) ====================
+        if (t >= 10.93 && t < 16.38) {
+          const mapBox = document.getElementById('s3-map-box');
+          const pMap = easeOut(progress(t, 10.93, 0.42));
+          mapBox.style.opacity = pMap;
+          mapBox.style.transform = `translateY(${((1 - pMap) * 20).toFixed(2)}px)`;
+
+          const rHead = document.getElementById('s3-right-head');
+          const pRHead = easeOut(progress(t, 11.05, 0.42));
+          rHead.style.opacity = pRHead;
+          rHead.style.transform = `translateY(${((1 - pRHead) * 18).toFixed(2)}px)`;
+
+          // Illumination séquentielle des 10 campus sur la grille (11.35s -> 14.50s)
+          let activeCampusCount = 0;
+          let latestCampus = CAMPUSES[0].name;
+          CAMPUSES.forEach((c, idx) => {
+            const start = 11.35 + idx * 0.32;
+            const pPin = easeOut(progress(t, start, 0.24));
+            const pinEl = document.getElementById(`pin-${idx}`);
+            pinEl.style.opacity = pPin;
+            if (pPin > 0.1) {
+              activeCampusCount = idx + 1;
+              latestCampus = c.name;
+            }
+          });
+          document.getElementById('s3-campus-count').textContent = `${activeCampusCount} / 10 campus`;
+          document.getElementById('s3-active-campus').textContent =
+            activeCampusCount === 10
+              ? 'Réseau complet : Cotonou (Jéricho) → Kandi'
+              : `Déploiement : ${latestCampus}`;
+
+          // 4 étapes du Passeport HECM
+          [1, 2, 3, 4].forEach((n, idx) => {
+            const el = document.getElementById(`s3-step-${n}`);
+            const pSt = easeOut(progress(t, 11.45 + idx * 0.34, 0.38));
+            el.style.opacity = pSt;
+            el.style.transform = `translateY(${((1 - pSt) * 18).toFixed(2)}px)`;
+          });
+
+          // Visuel mobilité 1-2-1 Chine ancré sur strong_beat 13.11s (// beat-locked: 13.11s)
+          const pPhotoCard = easeOut(progress(t, 12.98, 0.48));
+          const pCardEl = document.getElementById('s3-photo-card');
+          const beatLock3 = t >= 13.05 && t <= 13.45 ? Math.sin(progress(t, 13.05, 0.40) * Math.PI) * 0.014 : 0;
+          pCardEl.style.opacity = pPhotoCard;
+          pCardEl.style.transform = `translateY(${((1 - pPhotoCard) * 24).toFixed(2)}px) scale(${(0.96 + 0.04 * pPhotoCard + beatLock3).toFixed(4)})`;
+        }
+
+        // ==================== SCÈNE 4 (16.38s -> 20.00s) ====================
+        if (t >= 16.38) {
+          const pHalo = easeOut(progress(t, 16.40, 0.8));
+          const haloEl = document.getElementById('s4-halo');
+          haloEl.style.opacity = (pHalo * (0.65 + rms * 0.35)).toFixed(3);
+          haloEl.style.transform = `scale(${(0.92 + rms * 0.14).toFixed(3)})`;
+
+          const pSeal = easeOut(progress(t, 16.45, 0.45));
+          const sealEl = document.getElementById('s4-seal');
+          sealEl.style.opacity = pSeal;
+          sealEl.style.transform = `scale(${(0.9 + 0.1 * pSeal).toFixed(4)})`;
+
+          const pKick = easeOut(progress(t, 16.65, 0.4));
+          const kickEl = document.getElementById('s4-kicker');
+          kickEl.style.opacity = pKick;
+          kickEl.style.transform = `translateY(${((1 - pKick) * 14).toFixed(2)}px)`;
+
+          const pTitle = easeOut(progress(t, 16.85, 0.48));
+          const titleEl = document.getElementById('s4-title');
+          titleEl.style.opacity = pTitle;
+          titleEl.style.transform = `translateY(${((1 - pTitle) * 22).toFixed(2)}px)`;
+
+          // Atterrissage majeur du CTA sur strong_beat 17.47s (// beat-locked: 17.47s)
+          const pCta = easeOut(progress(t, 17.34, 0.44));
+          const ctaEl = document.getElementById('s4-cta-row');
+          ctaEl.style.opacity = pCta;
+          ctaEl.style.transform = `scale(${(0.94 + 0.06 * pCta).toFixed(4)}) translateY(${((1 - pCta) * 14).toFixed(2)}px)`;
+
+          const pFoot = easeOut(progress(t, 17.65, 0.45));
+          const footEl = document.getElementById('s4-foot');
+          footEl.style.opacity = pFoot;
+        }
+      };
+
+      // Préchargement propre des polices, images et enveloppe RMS
+      window.compositionReady = (async () => {
+        try {
+          const resp = await fetch('assets/music/rms-30fps.json');
+          if (resp.ok) {
+            const json = await resp.json();
+            if (Array.isArray(json.rms) && json.rms.length > 0) {
+              RMS_SAMPLES = json.rms;
+            }
+          }
+        } catch (_) {
+          // Fallback silencieux sur l'enveloppe par défaut
+        }
+
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        const imgs = Array.from(document.querySelectorAll('img'));
+        await Promise.all(
+          imgs.map((img) =>
+            img.complete
+              ? Promise.resolve()
+              : new Promise((res) => {
+                  img.addEventListener('load', res, { once: true });
+                  img.addEventListener('error', res, { once: true });
+                })
+          )
+        );
+
+        window.setVideoTime(0);
+        return true;
+      })();
+
+      // Lecture automatique en aperçu navigateur (désactivée dès qu’on pilote manuellement via ?manual=1)
+      if (!new URLSearchParams(window.location.search).has('manual')) {
+        window.compositionReady.then(() => {
+          const start = performance.now();
+          const tick = (now) => {
+            const elapsed = ((now - start) / 1000) % 20;
+            window.setVideoTime(elapsed);
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      }
+    </script>
+  </body>
+</html>
