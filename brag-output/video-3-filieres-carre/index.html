@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, initial-scale=1.0" />
+    <title>HECM — 40 Filières, Du Labo à l’Entreprise (1:1 · 30s)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        --nuit: #0B2A1C;
+        --palmier: #00743A;
+        --vert: #00A54F;
+        --brique: #B5121B;
+        --ivoire: #F6F3EC;
+        --encre: #14181A;
+        --ardoise: #4A524E;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px; height: 1080px; overflow: hidden;
+        background: var(--ivoire);
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+        color: var(--encre);
+      }
+      .stage { position: relative; width: 1080px; height: 1080px; overflow: hidden; background: var(--ivoire); }
+      .scene { position: absolute; inset: 0; width: 1080px; height: 1080px; overflow: hidden; opacity: 0; visibility: hidden; }
+      .font-display { font-family: 'EB Garamond', Georgia, serif; font-weight: 600; }
+      .tabular-nums { font-variant-numeric: tabular-nums; }
+
+      /* SCÈNE 1 : OUVERTURE ÉDITORIALE (0.00 -> 6.34s) */
+      .s1 { background: var(--ivoire); padding: 68px; display: flex; flex-direction: column; justify-content: space-between; }
+      .s1-top { display: flex; justify-content: space-between; align-items: center; }
+      .s1-brand { display: inline-flex; align-items: center; gap: 14px; font-size: 16px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--nuit); }
+      .s1-logo { width: 48px; height: 48px; background: #fff; border: 1px solid rgba(20,24,26,0.12); border-radius: 6px; padding: 5px; }
+      .s1-logo img { width: 100%; height: 100%; object-fit: contain; }
+      .s1-tag { font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--palmier); }
+      .s1-h { font-size: 86px; line-height: 1.02; letter-spacing: -0.02em; color: var(--encre); }
+      .s1-h em { font-style: italic; color: var(--palmier); }
+      .s1-hero-card {
+        position: relative; height: 480px; border-radius: 10px; overflow: hidden;
+        box-shadow: 0 24px 56px rgba(11,42,28,0.14);
+      }
+      .s1-hero-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+      .s1-hero-cap {
+        position: absolute; left: 28px; right: 28px; bottom: 24px;
+        background: rgba(11,42,28,0.92); color: var(--ivoire);
+        padding: 18px 24px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center;
+      }
+      .s1-hero-cap strong { font-size: 20px; font-weight: 600; }
+      .s1-hero-cap span { font-size: 15px; color: #63E69A; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+
+      /* SCÈNE 2 : LES 4 PÔLES MÉTIERS (6.34 -> 15.81s) */
+      .s2 { background: var(--ivoire); padding: 60px; display: flex; flex-direction: column; justify-content: space-between; }
+      .s2-k { font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--palmier); }
+      .s2-h { margin-top: 6px; font-size: 56px; line-height: 1.06; color: var(--encre); }
+      .s2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; height: 730px; }
+      .s2-pole {
+        background: #fff; border: 1px solid rgba(20,24,26,0.12); border-radius: 10px; overflow: hidden;
+        display: flex; flex-direction: column; box-shadow: 0 16px 38px rgba(11,42,28,0.08);
+      }
+      .s2-pole img { width: 100%; height: 220px; object-fit: cover; }
+      .s2-pole-b { padding: 18px 22px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+      .s2-pole-k { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--palmier); }
+      .s2-pole-t { margin-top: 4px; font-size: 28px; line-height: 1.12; color: var(--encre); }
+      .s2-pole-d { margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--ardoise); }
+
+      /* SCÈNE 3 : ENTREPRISE, CHINE & E-LEARNING (15.81 -> 23.70s) */
+      .s3 { background: var(--nuit); color: var(--ivoire); padding: 64px; display: flex; flex-direction: column; justify-content: space-between; }
+      .s3-h { margin-top: 8px; font-size: 62px; line-height: 1.05; color: var(--ivoire); }
+      .s3-list { display: flex; flex-direction: column; gap: 22px; }
+      .s3-row {
+        display: grid; grid-template-columns: 280px 1fr; background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(246,243,236,0.18); border-radius: 10px; overflow: hidden; height: 215px;
+      }
+      .s3-row img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+      .s3-row-b { padding: 24px 30px; display: flex; flex-direction: column; justify-content: center; }
+      .s3-row-k { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #63E69A; }
+      .s3-row-t { margin-top: 6px; font-size: 32px; line-height: 1.12; color: #fff; }
+      .s3-row-d { margin-top: 8px; font-size: 17px; line-height: 1.42; color: rgba(246,243,236,0.84); }
+
+      /* SCÈNE 4 : CLÔTURE CARRÉE (23.70 -> 30.00s) */
+      .s4 { background: var(--nuit); color: var(--ivoire); display: flex; align-items: center; justify-content: center; text-align: center; padding: 72px; }
+      .s4-box { display: flex; flex-direction: column; align-items: center; max-width: 880px; }
+      .s4-seal { width: 128px; height: 128px; border-radius: 14px; background: #fff; padding: 14px; box-shadow: 0 24px 56px rgba(0,0,0,0.34); }
+      .s4-seal img { width: 100%; height: 100%; object-fit: contain; }
+      .s4-k { margin-top: 28px; font-size: 18px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #63E69A; }
+      .s4-t { margin-top: 14px; font-size: 86px; line-height: 1.03; color: var(--ivoire); }
+      .s4-t em { font-style: italic; display: block; color: #fff; }
+      .s4-bar {
+        margin-top: 38px; padding: 18px 34px; border-radius: 6px; background: var(--brique); color: #fff;
+        font-size: 22px; font-weight: 600;
+      }
+      .s4-sub { margin-top: 26px; font-size: 19px; color: rgba(246,243,236,0.82); }
+
+      .curtain { position: absolute; inset: 0; pointer-events: none; z-index: 80; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <!-- SCÈNE 1 -->
+      <section class="scene s1" id="s1">
+        <div class="s1-top" id="s1-top">
+          <div class="s1-brand">
+            <div class="s1-logo"><img src="assets/images/hecm-logo-officiel.png" alt="Logo HECM" /></div>
+            <span>HECM — École Leader</span>
+          </div>
+          <span class="s1-tag">Système LMD · Bénin</span>
+        </div>
+
+        <h1 class="s1-h font-display" id="s1-h">
+          40 filières bâties pour <em>l’emploi.</em>
+        </h1>
+
+        <figure class="s1-hero-card" id="s1-card">
+          <img src="assets/images/recrutement-enseignants-docteurs.jpg" alt="Corps professoral permanent" />
+          <figcaption class="s1-hero-cap">
+            <strong>25 Licences (BAC+3) &amp; 15 Masters (BAC+5)</strong>
+            <span>Encadrement doctoral permanent</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SCÈNE 2 : 4 PÔLES MÉTIERS -->
+      <section class="scene s2" id="s2">
+        <div id="s2-head">
+          <p class="s2-k">Pôles de spécialisation</p>
+          <h2 class="s2-h font-display">Du management aux hautes technologies.</h2>
+        </div>
+
+        <div class="s2-grid">
+          <article class="s2-pole" id="s2-p0">
+            <img src="assets/images/licence-bfa.jpg" alt="Finance et Management" />
+            <div class="s2-pole-b">
+              <span class="s2-pole-k">Tertiaire · 14 filières</span>
+              <h3 class="s2-pole-t font-display">Finance, Audit &amp; Droit</h3>
+              <p class="s2-pole-d">Comptabilité, Banque-Assurance, Fiscalité, GRH, Marchés Publics et Droit des Affaires.</p>
+            </div>
+          </article>
+          <article class="s2-pole" id="s2-p1">
+            <img src="assets/images/licence-ssi.jpg" alt="Cybersécurité et IT" />
+            <div class="s2-pole-b">
+              <span class="s2-pole-k">Numérique &amp; Cyber</span>
+              <h3 class="s2-pole-t font-display">Sécurité SI &amp; Génie IT</h3>
+              <p class="s2-pole-d">Cyberdéfense, réseaux &amp; télécoms, génie logiciel et centre de test accrédité ICDL.</p>
+            </div>
+          </article>
+          <article class="s2-pole" id="s2-p2">
+            <img src="assets/images/licence-genie-civil.jpg" alt="Génie Civil et Énergies" />
+            <div class="s2-pole-b">
+              <span class="s2-pole-k">Ingénierie &amp; BTP</span>
+              <h3 class="s2-pole-t font-display">Génie Civil &amp; Énergies</h3>
+              <p class="s2-pole-d">Construction, Géomètre Topographe, Froid-Climatisation et Énergies Renouvelables.</p>
+            </div>
+          </article>
+          <article class="s2-pole" id="s2-p3">
+            <img src="assets/images/licence-cqga.jpg" alt="Laboratoire et Agroalimentaire" />
+            <div class="s2-pole-b">
+              <span class="s2-pole-k">Labo LACQE &amp; Santé</span>
+              <h3 class="s2-pole-t font-display">Qualité, Eau &amp; Biomédical</h3>
+              <p class="s2-pole-d">Laboratoire d’analyses des eaux, génie agroalimentaire et analyses biomédicales.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SCÈNE 3 : PASSERELLES PRO -->
+      <section class="scene s3" id="s3">
+        <div id="s3-head">
+          <p class="s2-k" style="color:#63E69A">Accélérateurs de carrière</p>
+          <h2 class="s3-h font-display">Des passerelles concrètes vers le terrain.</h2>
+        </div>
+
+        <div class="s3-list">
+          <article class="s3-row" id="s3-r0">
+            <img src="assets/images/24eme-edition-soiree-hecm.jpg" alt="Partenaires CCIB" />
+            <div class="s3-row-b">
+              <span class="s3-row-k">Membre CCIB · Entreprises</span>
+              <h3 class="s3-row-t font-display">Stages &amp; parrainages industriels</h3>
+              <p class="s3-row-d">Un réseau d’entreprises partenaires et 50 000+ anciens élèves à travers l’Afrique de l’Ouest.</p>
+            </div>
+          </article>
+          <article class="s3-row" id="s3-r1">
+            <img src="assets/images/etape-03-mobilite.jpg" alt="Mobilité Chine" />
+            <div class="s3-row-b">
+              <span class="s3-row-k">Formule 1‑2‑1 Chine</span>
+              <h3 class="s3-row-t font-display">Université Polytechnique de Shandong</h3>
+              <p class="s3-row-d">1re année à Cotonou et 2 ans de spécialisation technologique en Chine.</p>
+            </div>
+          </article>
+          <article class="s3-row" id="s3-r2">
+            <img src="assets/images/e-learning-hecm.jpg" alt="Cours à distance HECM" />
+            <div class="s3-row-b">
+              <span class="s3-row-k">Flexibilité d’étude · Depuis 2020</span>
+              <h3 class="s3-row-t font-display">Cours jour, soir &amp; formation à distance</h3>
+              <p class="s3-row-d">Un accompagnement adapté aux bacheliers comme aux professionnels en reprise d’études.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SCÈNE 4 -->
+      <section class="scene s4" id="s4">
+        <div class="s4-box">
+          <div class="s4-seal" id="s4-seal"><img src="assets/images/hecm-logo-officiel.png" alt="Logo HECM" /></div>
+          <p class="s4-k" id="s4-k">HECM — École Leader · Depuis 1999</p>
+          <h2 class="s4-t font-display" id="s4-t">
+            <span>Commencez ici.</span>
+            <em>Continuez partout.</em>
+          </h2>
+          <div class="s4-bar" id="s4-bar">25 Licences · 15 Masters · 10 campus</div>
+          <p class="s4-sub" id="s4-sub">Cotonou · Calavi · Porto-Novo · Bohicon · Azovè · Parakou · Natitingou · Kandi</p>
+        </div>
+      </section>
+
+      <div class="curtain" id="curtain"></div>
+    </main>
+
+    <script>
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const prog = (t, s, d) => clamp01((t - s) / Math.max(0.001, d));
+      const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+      const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+      window.setVideoTime = function (tRaw) {
+        const t = Math.max(0, Math.min(30, tRaw));
+        const s1 = document.getElementById('s1'), s2 = document.getElementById('s2'), s3 = document.getElementById('s3'), s4 = document.getElementById('s4');
+        const cur = document.getElementById('curtain');
+
+        s1.style.visibility = t < 6.34 ? 'visible' : 'hidden'; s1.style.opacity = t < 6.34 ? '1' : '0';
+        s2.style.visibility = t >= 6.34 && t < 15.81 ? 'visible' : 'hidden'; s2.style.opacity = t >= 6.34 && t < 15.81 ? '1' : '0';
+        s3.style.visibility = t >= 15.81 && t < 23.70 ? 'visible' : 'hidden'; s3.style.opacity = t >= 15.81 && t < 23.70 ? '1' : '0';
+        s4.style.visibility = t >= 23.70 ? 'visible' : 'hidden'; s4.style.opacity = t >= 23.70 ? '1' : '0';
+
+        let cOp = 0, cCol = '#F6F3EC';
+        if (t >= 6.12 && t <= 6.56) { cCol = '#F6F3EC'; cOp = t < 6.34 ? easeInOut(prog(t, 6.12, 0.22)) : 1 - easeInOut(prog(t, 6.34, 0.22)); }
+        else if (t >= 15.59 && t <= 16.03) { cCol = '#0B2A1C'; cOp = t < 15.81 ? easeInOut(prog(t, 15.59, 0.22)) : 1 - easeInOut(prog(t, 15.81, 0.22)); }
+        else if (t >= 23.48 && t <= 23.92) { cCol = '#0B2A1C'; cOp = t < 23.70 ? easeInOut(prog(t, 23.48, 0.22)) : 1 - easeInOut(prog(t, 23.70, 0.22)); }
+        cur.style.background = cCol; cur.style.opacity = String(cOp);
+
+        if (t < 6.34) {
+          ['s1-top', 's1-h', 's1-card'].forEach((id, i) => {
+            const p = easeOut(prog(t, 0.1 + i * 0.45, 0.55));
+            const el = document.getElementById(id);
+            el.style.opacity = p; el.style.transform = `translateY(${((1 - p) * 22).toFixed(2)}px)`;
+          });
+        }
+        if (t >= 6.34 && t < 15.81) {
+          document.getElementById('s2-head').style.opacity = easeOut(prog(t, 6.38, 0.45));
+          [0, 1, 2, 3].forEach((i) => {
+            const p = easeOut(prog(t, 6.75 + i * 0.52, 0.5));
+            const el = document.getElementById(`s2-p${i}`);
+            el.style.opacity = p; el.style.transform = `translateY(${((1 - p) * 22).toFixed(2)}px) scale(${(0.96 + 0.04 * p).toFixed(4)})`;
+          });
+        }
+        if (t >= 15.81 && t < 23.70) {
+          document.getElementById('s3-head').style.opacity = easeOut(prog(t, 15.85, 0.45));
+          [0, 1, 2].forEach((i) => {
+            const p = easeOut(prog(t, 16.25 + i * 0.65, 0.55));
+            const el = document.getElementById(`s3-r${i}`);
+            el.style.opacity = p; el.style.transform = `translateX(${((1 - p) * 32).toFixed(2)}px)`;
+          });
+        }
+        if (t >= 23.70) {
+          const pSeal = easeOut(prog(t, 23.75, 0.45));
+          document.getElementById('s4-seal').style.opacity = pSeal;
+          document.getElementById('s4-seal').style.transform = `scale(${(0.9 + 0.1 * pSeal).toFixed(4)})`;
+          ['s4-k', 's4-t', 's4-bar', 's4-sub'].forEach((id, i) => {
+            const p = easeOut(prog(t, 24.05 + i * 0.35, 0.5));
+            const el = document.getElementById(id);
+            el.style.opacity = p; el.style.transform = `translateY(${((1 - p) * 20).toFixed(2)}px)`;
+          });
+        }
+      };
+
+      window.compositionReady = (async () => {
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        await Promise.all(Array.from(document.querySelectorAll('img')).map((img) => img.complete ? Promise.resolve() : new Promise((r) => { img.onload = r; img.onerror = r; })));
+        window.setVideoTime(0);
+        return true;
+      })();
+    </script>
+  </body>
+</html>

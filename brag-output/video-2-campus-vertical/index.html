@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, initial-scale=1.0" />
+    <title>HECM — 10 Campus, Une Énergie (9:16 · 30s)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        --nuit: #0B2A1C;
+        --palmier: #00743A;
+        --vert: #00A54F;
+        --brique: #B5121B;
+        --ivoire: #F6F3EC;
+        --encre: #14181A;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: var(--nuit);
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+        color: var(--ivoire);
+      }
+      .stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--nuit); }
+      .scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; visibility: hidden; }
+      .font-display { font-family: 'EB Garamond', Georgia, serif; font-weight: 600; }
+      .tabular-nums { font-variant-numeric: tabular-nums; }
+
+      /* SCÈNE 1 : HOOK VERTICAL (0.00 -> 4.50s) */
+      .s1-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+      .s1-grad {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(11,42,28,0.42) 0%, rgba(11,42,28,0) 24%, rgba(11,42,28,0.12) 48%, rgba(11,42,28,0.92) 70%, #0B2A1C 84%, #0B2A1C 100%);
+      }
+      .s1-top {
+        position: absolute; top: 88px; left: 72px; right: 72px;
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .s1-seal { width: 76px; height: 76px; border-radius: 10px; background: #fff; padding: 8px; display: flex; align-items: center; justify-content: center; }
+      .s1-seal img { width: 100%; height: 100%; object-fit: contain; }
+      .s1-chip { padding: 12px 24px; border-radius: 6px; background: rgba(11,42,28,0.78); border: 1px solid rgba(246,243,236,0.34); font-size: 20px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+      .s1-bottom { position: absolute; left: 72px; right: 72px; bottom: 130px; }
+      .s1-kicker { font-size: 22px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #63E69A; margin-bottom: 18px; }
+      .s1-title { font-size: 110px; line-height: 1.02; color: var(--ivoire); }
+      .s1-title em { font-style: italic; display: block; color: #fff; }
+      .s1-sub { margin-top: 26px; font-size: 32px; line-height: 1.4; color: rgba(246,243,236,0.9); }
+
+      /* SCÈNE 2 : TOUR DES CAMPUS (4.50 -> 14.50s) */
+      .s2 { background: var(--ivoire); color: var(--encre); }
+      .s2-wrap { height: 100%; padding: 92px 68px 88px; display: flex; flex-direction: column; justify-content: space-between; }
+      .s2-head { display: flex; justify-content: space-between; align-items: flex-end; }
+      .s2-k { font-size: 20px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--palmier); }
+      .s2-h { margin-top: 10px; font-size: 68px; line-height: 1.05; color: var(--encre); }
+      .s2-count {
+        background: var(--nuit); color: var(--ivoire); padding: 18px 28px; border-radius: 8px; text-align: right;
+      }
+      .s2-count-n { font-size: 56px; line-height: 1; }
+      .s2-count-l { font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin-top: 4px; }
+
+      .s2-frame {
+        position: relative; height: 1080px; border-radius: 14px; overflow: hidden;
+        background: var(--nuit); box-shadow: 0 30px 70px rgba(11,42,28,0.16);
+      }
+      .s2-slide { position: absolute; inset: 0; opacity: 0; }
+      .s2-slide img { width: 100%; height: 100%; object-fit: cover; }
+      .s2-slide-grad {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(11,42,28,0) 45%, rgba(11,42,28,0.92) 86%, #0B2A1C 100%);
+      }
+      .s2-slide-cap { position: absolute; left: 48px; right: 48px; bottom: 48px; color: var(--ivoire); }
+      .s2-slide-city { font-size: 22px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #63E69A; }
+      .s2-slide-name { margin-top: 8px; font-size: 64px; line-height: 1.06; }
+      .s2-slide-note { margin-top: 10px; font-size: 26px; color: rgba(246,243,236,0.9); }
+
+      .s2-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+      .s2-dot-city {
+        background: #fff; border: 1px solid rgba(20,24,26,0.12); border-radius: 6px;
+        padding: 16px 10px; text-align: center; font-size: 18px; font-weight: 600; color: var(--encre);
+      }
+      .s2-dot-city.on { background: var(--palmier); color: #fff; border-color: var(--palmier); }
+
+      /* SCÈNE 3 : VIE ÉTUDIANTE EN UNIFORME (14.50 -> 24.00s) */
+      .s3 { background: var(--nuit); }
+      .s3-wrap { height: 100%; padding: 92px 68px 88px; display: flex; flex-direction: column; justify-content: space-between; }
+      .s3-k { font-size: 22px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #63E69A; }
+      .s3-h { margin-top: 12px; font-size: 78px; line-height: 1.04; color: var(--ivoire); }
+      .s3-mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; height: 1120px; }
+      .s3-card {
+        position: relative; border-radius: 12px; overflow: hidden; border: 1px solid rgba(246,243,236,0.18);
+        background: #071e14;
+      }
+      .s3-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+      .s3-card-grad {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(11,42,28,0) 50%, rgba(11,42,28,0.92) 95%);
+      }
+      .s3-card-txt { position: absolute; left: 26px; right: 26px; bottom: 26px; }
+      .s3-card-tag {
+        display: inline-block; background: var(--brique); color: #fff;
+        padding: 6px 14px; border-radius: 4px; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      }
+      .s3-card-title { margin-top: 10px; font-size: 36px; line-height: 1.1; color: #fff; }
+
+      .s3-foot {
+        padding: 28px 34px; border-radius: 10px; background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(246,243,236,0.18); display: flex; justify-content: space-between; align-items: center;
+      }
+      .s3-foot-l { font-size: 26px; font-weight: 500; }
+      .s3-foot-r { font-size: 42px; color: #63E69A; }
+
+      /* SCÈNE 4 : OUTRO VERTICAL (24.00 -> 30.00s) */
+      .s4 { background: var(--nuit); display: flex; align-items: center; justify-content: center; text-align: center; }
+      .s4-halo {
+        position: absolute; width: 1080px; height: 1080px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(0,165,79,0.24) 0%, rgba(11,42,28,0) 70%);
+      }
+      .s4-box { position: relative; padding: 0 72px; display: flex; flex-direction: column; align-items: center; }
+      .s4-seal { width: 156px; height: 156px; border-radius: 18px; background: #fff; padding: 18px; display: flex; align-items: center; justify-content: center; box-shadow: 0 26px 64px rgba(0,0,0,0.35); }
+      .s4-seal img { width: 100%; height: 100%; object-fit: contain; }
+      .s4-k { margin-top: 38px; font-size: 24px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #63E69A; }
+      .s4-t { margin-top: 20px; font-size: 112px; line-height: 1.04; color: var(--ivoire); }
+      .s4-t em { font-style: italic; display: block; color: #fff; }
+      .s4-pill {
+        margin-top: 48px; padding: 24px 44px; border-radius: 8px;
+        background: var(--brique); color: #fff; font-size: 28px; font-weight: 600;
+      }
+      .s4-sub { margin-top: 34px; font-size: 24px; color: rgba(246,243,236,0.84); line-height: 1.5; }
+
+      .curtain { position: absolute; inset: 0; pointer-events: none; z-index: 80; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <!-- SCÈNE 1 -->
+      <section class="scene" id="s1">
+        <img src="assets/images/hero-mobile-hecm.jpg" alt="Façade HECM" class="s1-photo" id="s1-photo" />
+        <div class="s1-grad"></div>
+        <div class="s1-top" id="s1-top">
+          <div class="s1-seal"><img src="assets/images/hecm-logo-officiel.png" alt="Logo HECM" /></div>
+          <span class="s1-chip">Depuis 1999</span>
+        </div>
+        <div class="s1-bottom">
+          <p class="s1-kicker" id="s1-k">HECM — École Leader</p>
+          <h1 class="s1-title font-display" id="s1-t">
+            <span>10 campus.</span>
+            <em>Une énergie.</em>
+          </h1>
+          <p class="s1-sub" id="s1-s">Du Sud au Nord du Bénin, la même exigence académique et la même fierté étudiante.</p>
+        </div>
+      </section>
+
+      <!-- SCÈNE 2 : TOUR DES CAMPUS -->
+      <section class="scene s2" id="s2">
+        <div class="s2-wrap">
+          <div class="s2-head" id="s2-head">
+            <div>
+              <p class="s2-k">Réseau national HECM</p>
+              <h2 class="s2-h font-display">Partout au Bénin.</h2>
+            </div>
+            <div class="s2-count">
+              <div class="s2-count-n font-display tabular-nums" id="s2-num">01 / 10</div>
+              <div class="s2-count-l">Campus officiels</div>
+            </div>
+          </div>
+
+          <div class="s2-frame" id="s2-frame">
+            <div class="s2-slide" id="sl-0">
+              <img src="assets/images/jericho.jpg" alt="Campus Jéricho" />
+              <div class="s2-slide-grad"></div>
+              <div class="s2-slide-cap"><div class="s2-slide-city">Cotonou · Siège social</div><div class="s2-slide-name font-display">Campus Jéricho</div><div class="s2-slide-note">Le campus mère de l’École Leader depuis 1999</div></div>
+            </div>
+            <div class="s2-slide" id="sl-1">
+              <img src="assets/images/abomey-calavi.jpg" alt="Campus Abomey-Calavi" />
+              <div class="s2-slide-grad"></div>
+              <div class="s2-slide-cap"><div class="s2-slide-city">Atlantique</div><div class="s2-slide-name font-display">Abomey-Calavi &amp; Atrokpocodji</div><div class="s2-slide-note">Deux implantations majeures aux portes de Cotonou</div></div>
+            </div>
+            <div class="s2-slide" id="sl-2">
+              <img src="assets/images/porto-novo.jpg" alt="Campus Porto-Novo" />
+              <div class="s2-slide-grad"></div>
+              <div class="s2-slide-cap"><div class="s2-slide-city">Ouémé · Avakpa</div><div class="s2-slide-name font-display">Campus Porto-Novo</div><div class="s2-slide-note">Infrastructures LMD dans la capitale</div></div>
+            </div>
+            <div class="s2-slide" id="sl-3">
+              <img src="assets/images/aplahoue.jpg" alt="Campus Azovè" />
+              <div class="s2-slide-grad"></div>
+              <div class="s2-slide-cap"><div class="s2-slide-city">Couffo &amp; Mono · Inauguré 2024</div><div class="s2-slide-name font-display">Azovè (Aplahoué) &amp; Bohicon</div><div class="s2-slide-note">10e campus officiel ouvert au service du Centre</div></div>
+            </div>
+            <div class="s2-slide" id="sl-4">
+              <img src="assets/images/parakou.jpg" alt="Campus Parakou" />
+              <div class="s2-slide-grad"></div>
+              <div class="s2-slide-cap"><div class="s2-slide-city">Borgou · Wansirou</div><div class="s2-slide-name font-display">Campus Parakou</div><div class="s2-slide-note">Pôle universitaire majeur du Septentrion</div></div>
+            </div>
+            <div class="s2-slide" id="sl-5">
+              <img src="assets/images/kandi.jpg" alt="Campus Kandi" />
+              <div class="s2-slide-grad"></div>
+              <div class="s2-slide-cap"><div class="s2-slide-city">Atacora &amp; Alibori</div><div class="s2-slide-name font-display">Natitingou &amp; Kandi</div><div class="s2-slide-note">Même encadrement doctoral jusqu’à l’extrême Nord</div></div>
+            </div>
+          </div>
+
+          <div class="s2-strip" id="s2-strip">
+            <div class="s2-dot-city" id="dc-0">Cotonou</div>
+            <div class="s2-dot-city" id="dc-1">Calavi</div>
+            <div class="s2-dot-city" id="dc-2">Porto-Novo</div>
+            <div class="s2-dot-city" id="dc-3">Azovè &amp; Bohicon</div>
+            <div class="s2-dot-city" id="dc-4">Nord Bénin</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCÈNE 3 : VIE ÉTUDIANTE -->
+      <section class="scene s3" id="s3">
+        <div class="s3-wrap">
+          <div id="s3-head">
+            <p class="s3-k">Vie de campus &amp; cohésion</p>
+            <h2 class="s3-h font-display">L’esprit École Leader au quotidien.</h2>
+          </div>
+
+          <div class="s3-mosaic">
+            <article class="s3-card" id="s3-c0">
+              <img src="assets/images/tiktok-uniforme.jpg" alt="Uniforme HECM" />
+              <div class="s3-card-grad"></div>
+              <div class="s3-card-txt"><span class="s3-card-tag">Identité</span><h3 class="s3-card-title font-display">Fierté &amp; uniforme officiel</h3></div>
+            </article>
+            <article class="s3-card" id="s3-c1">
+              <img src="assets/images/tiktok-rentree-l1.jpg" alt="Rentrée L1" />
+              <div class="s3-card-grad"></div>
+              <div class="s3-card-txt"><span class="s3-card-tag">Rentrée</span><h3 class="s3-card-title font-display">Accueil des Licences 1</h3></div>
+            </article>
+            <article class="s3-card" id="s3-c2">
+              <img src="assets/images/tiktok-integration-abomey.jpg" alt="Intégration Abomey-Bohicon" />
+              <div class="s3-card-grad"></div>
+              <div class="s3-card-txt"><span class="s3-card-tag">Cohésion</span><h3 class="s3-card-title font-display">Journées d’intégration</h3></div>
+            </article>
+            <article class="s3-card" id="s3-c3">
+              <img src="assets/images/tiktok-integration-parakou.jpg" alt="Campus Parakou" />
+              <div class="s3-card-grad"></div>
+              <div class="s3-card-txt"><span class="s3-card-tag">Excellence</span><h3 class="s3-card-title font-display">26e Soirée de l’Excellence</h3></div>
+            </article>
+          </div>
+
+          <div class="s3-foot" id="s3-foot">
+            <span class="s3-foot-l">Communauté des anciens &amp; promotions</span>
+            <span class="s3-foot-r font-display tabular-nums">50 000+ formés</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCÈNE 4 -->
+      <section class="scene s4" id="s4">
+        <div class="s4-halo" id="s4-halo"></div>
+        <div class="s4-box">
+          <div class="s4-seal" id="s4-seal"><img src="assets/images/hecm-logo-officiel.png" alt="Logo HECM" /></div>
+          <p class="s4-k" id="s4-k">HECM — École Leader</p>
+          <h2 class="s4-t font-display" id="s4-t">
+            <span>Commencez ici.</span>
+            <em>Continuez partout.</em>
+          </h2>
+          <div class="s4-pill" id="s4-pill">Cours jour · soir · e-learning</div>
+          <p class="s4-sub" id="s4-sub">25 Licences · 15 Masters · 10 campus au Bénin<br />Rentrées académiques 2026–2027</p>
+        </div>
+      </section>
+
+      <div class="curtain" id="curtain"></div>
+    </main>
+
+    <script>
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const prog = (t, s, d) => clamp01((t - s) / Math.max(0.001, d));
+      const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+      const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+      const SLIDE_RANGES = [
+        [4.50, 6.20, '01 / 10', 0],
+        [6.20, 7.90, '03 / 10', 1],
+        [7.90, 9.55, '05 / 10', 2],
+        [9.55, 11.20, '07 / 10', 3],
+        [11.20, 12.85, '08 / 10', 4],
+        [12.85, 14.50, '10 / 10', 4],
+      ];
+
+      window.setVideoTime = function (tRaw) {
+        const t = Math.max(0, Math.min(30, tRaw));
+        const s1 = document.getElementById('s1'), s2 = document.getElementById('s2'), s3 = document.getElementById('s3'), s4 = document.getElementById('s4');
+        const cur = document.getElementById('curtain');
+
+        s1.style.visibility = t < 4.50 ? 'visible' : 'hidden'; s1.style.opacity = t < 4.50 ? '1' : '0';
+        s2.style.visibility = t >= 4.50 && t < 14.50 ? 'visible' : 'hidden'; s2.style.opacity = t >= 4.50 && t < 14.50 ? '1' : '0';
+        s3.style.visibility = t >= 14.50 && t < 24.00 ? 'visible' : 'hidden'; s3.style.opacity = t >= 14.50 && t < 24.00 ? '1' : '0';
+        s4.style.visibility = t >= 24.00 ? 'visible' : 'hidden'; s4.style.opacity = t >= 24.00 ? '1' : '0';
+
+        let cOp = 0, cCol = '#F6F3EC';
+        if (t >= 4.28 && t <= 4.72) { cCol = '#F6F3EC'; cOp = t < 4.50 ? easeInOut(prog(t, 4.28, 0.22)) : 1 - easeInOut(prog(t, 4.50, 0.22)); }
+        else if (t >= 14.28 && t <= 14.72) { cCol = '#0B2A1C'; cOp = t < 14.50 ? easeInOut(prog(t, 14.28, 0.22)) : 1 - easeInOut(prog(t, 14.50, 0.22)); }
+        else if (t >= 23.78 && t <= 24.22) { cCol = '#0B2A1C'; cOp = t < 24.00 ? easeInOut(prog(t, 23.78, 0.22)) : 1 - easeInOut(prog(t, 24.00, 0.22)); }
+        cur.style.background = cCol; cur.style.opacity = String(cOp);
+
+        if (t < 4.50) {
+          document.getElementById('s1-photo').style.transform = `scale(${(1.06 - 0.06 * prog(t, 0, 4.50)).toFixed(4)})`;
+          const setY = (id, s, d) => {
+            const p = easeOut(prog(t, s, d)), el = document.getElementById(id);
+            el.style.opacity = p; el.style.transform = `translateY(${((1 - p) * 26).toFixed(2)}px)`;
+          };
+          setY('s1-top', 0.1, 0.45); setY('s1-k', 0.3, 0.45); setY('s1-t', 0.55, 0.55); setY('s1-s', 1.15, 0.55);
+        }
+        if (t >= 4.50 && t < 14.50) {
+          const pH = easeOut(prog(t, 4.52, 0.4));
+          document.getElementById('s2-head').style.opacity = pH;
+          let activeIdx = 0;
+          SLIDE_RANGES.forEach(([a, b], idx) => { if (t >= a && t < b) activeIdx = idx; });
+          const [, , countStr, cityIdx] = SLIDE_RANGES[activeIdx];
+          document.getElementById('s2-num').textContent = countStr;
+          [0, 1, 2, 3, 4].forEach((i) => document.getElementById(`dc-${i}`).classList.toggle('on', i <= cityIdx));
+          SLIDE_RANGES.forEach(([a, b], idx) => {
+            const sl = document.getElementById(`sl-${idx}`);
+            const active = idx === activeIdx;
+            sl.style.opacity = active ? '1' : '0';
+            if (active) {
+              const pSl = prog(t, a, b - a);
+              sl.querySelector('img').style.transform = `scale(${(1.05 - 0.05 * pSl).toFixed(4)})`;
+            }
+          });
+        }
+        if (t >= 14.50 && t < 24.00) {
+          const pH = easeOut(prog(t, 14.55, 0.45));
+          document.getElementById('s3-head').style.opacity = pH;
+          [0, 1, 2, 3].forEach((i) => {
+            const p = easeOut(prog(t, 14.95 + i * 0.48, 0.45));
+            const el = document.getElementById(`s3-c${i}`);
+            el.style.opacity = p; el.style.transform = `scale(${(0.94 + 0.06 * p).toFixed(4)})`;
+          });
+          const pF = easeOut(prog(t, 17.2, 0.5));
+          document.getElementById('s3-foot').style.opacity = pF;
+          document.getElementById('s3-foot').style.transform = `translateY(${((1 - pF) * 20).toFixed(2)}px)`;
+        }
+        if (t >= 24.00) {
+          const pSeal = easeOut(prog(t, 24.05, 0.45));
+          document.getElementById('s4-seal').style.opacity = pSeal;
+          document.getElementById('s4-seal').style.transform = `scale(${(0.88 + 0.12 * pSeal).toFixed(4)})`;
+          ['s4-k', 's4-t', 's4-pill', 's4-sub'].forEach((id, i) => {
+            const p = easeOut(prog(t, 24.35 + i * 0.35, 0.5));
+            const el = document.getElementById(id);
+            el.style.opacity = p; el.style.transform = `translateY(${((1 - p) * 24).toFixed(2)}px)`;
+          });
+        }
+      };
+
+      window.compositionReady = (async () => {
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        await Promise.all(Array.from(document.querySelectorAll('img')).map((img) => img.complete ? Promise.resolve() : new Promise((r) => { img.onload = r; img.onerror = r; })));
+        window.setVideoTime(0);
+        return true;
+      })();
+    </script>
+  </body>
+</html>

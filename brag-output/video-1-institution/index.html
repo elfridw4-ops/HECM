@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, initial-scale=1.0" />
+    <title>HECM — École Leader · Film Institutionnel (30s · Voix Off)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        --nuit: #0B2A1C;
+        --foret: #00552B;
+        --palmier: #00743A;
+        --vert: #00A54F;
+        --brique: #B5121B;
+        --ivoire: #F6F3EC;
+        --encre: #14181A;
+        --ardoise: #4A524E;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--nuit);
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+        color: var(--ivoire);
+        -webkit-font-smoothing: antialiased;
+      }
+      .stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--nuit); }
+      .scene { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; opacity: 0; visibility: hidden; }
+      .font-display { font-family: 'EB Garamond', Georgia, serif; font-weight: 600; }
+      .tabular-nums { font-variant-numeric: tabular-nums; }
+
+      /* SCÈNE 1 : HÉRITAGE & FAÇADE (0.00 -> 7.50s) */
+      .s1-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 52%; }
+      .s1-scrim {
+        position: absolute; inset: 0;
+        background: linear-gradient(90deg, #0B2A1C 0%, rgba(11,42,28,0.96) 31%, rgba(11,42,28,0.80) 45%, rgba(11,42,28,0.18) 65%, rgba(11,42,28,0.12) 100%);
+      }
+      .s1-scrim-b {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(11,42,28,0.45) 0%, rgba(11,42,28,0) 24%, rgba(11,42,28,0.35) 76%, #0B2A1C 100%);
+      }
+      .s1-top {
+        position: absolute; top: 56px; left: 96px; right: 96px;
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .brand-lockup { display: inline-flex; align-items: center; gap: 18px; }
+      .brand-seal {
+        width: 60px; height: 60px; border-radius: 8px; background: #fff; padding: 7px;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+      }
+      .brand-seal img { width: 100%; height: 100%; object-fit: contain; }
+      .brand-name { font-size: 18px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ivoire); }
+      .pill-year {
+        font-size: 16px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+        padding: 10px 22px; border: 1px solid rgba(246,243,236,0.32); border-radius: 4px;
+        background: rgba(11,42,28,0.68); color: var(--ivoire);
+      }
+      .s1-copy { position: absolute; left: 96px; top: 270px; max-width: 820px; }
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 12px;
+        font-size: 18px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+        color: #63E69A; margin-bottom: 20px;
+      }
+      .eyebrow-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--vert); }
+      .s1-h1 { font-size: 104px; line-height: 1.03; letter-spacing: -0.02em; color: var(--ivoire); }
+      .s1-h1 em { font-style: italic; color: #FFFFFF; display: block; }
+      .s1-desc { margin-top: 26px; font-size: 27px; line-height: 1.5; color: rgba(246,243,236,0.92); max-width: 600px; }
+      .s1-bar {
+        position: absolute; left: 0; right: 0; bottom: 0; height: 176px;
+        background: rgba(11,42,28,0.96); border-top: 1px solid rgba(246,243,236,0.18);
+        display: grid; grid-template-columns: repeat(3, 1fr);
+      }
+      .s1-metric { padding: 30px 72px; border-right: 1px solid rgba(246,243,236,0.14); display: flex; flex-direction: column; justify-content: center; }
+      .s1-metric:last-child { border-right: none; }
+      .s1-metric-v { font-size: 56px; line-height: 1; color: var(--ivoire); }
+      .s1-metric-l { margin-top: 8px; font-size: 18px; color: rgba(246,243,236,0.84); }
+
+      /* SCÈNE 2 : EXCELLENCE ACADÉMIQUE & PRATIQUE (7.50 -> 15.25s) */
+      .s2 { background: var(--ivoire); color: var(--encre); }
+      .s2-wrap {
+        width: 1728px; height: 100%; margin: 0 auto; padding: 72px 0;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .s2-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
+      .s2-kicker { font-size: 16px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--palmier); }
+      .s2-title { margin-top: 10px; font-size: 68px; line-height: 1.06; color: var(--encre); max-width: 1060px; }
+      .s2-pills { display: flex; gap: 18px; }
+      .s2-badge-box {
+        background: #fff; border: 1px solid rgba(20,24,26,0.12); border-radius: 6px;
+        padding: 18px 28px; box-shadow: 0 12px 30px rgba(11,42,28,0.06);
+      }
+      .s2-badge-v { font-size: 44px; line-height: 1; color: var(--nuit); }
+      .s2-badge-l { margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--ardoise); }
+
+      .s2-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; height: 610px; }
+      .s2-card {
+        background: #FFFFFF; border: 1px solid rgba(20,24,26,0.12); border-radius: 8px;
+        overflow: hidden; display: flex; flex-direction: column;
+        box-shadow: 0 22px 54px rgba(11,42,28,0.09);
+      }
+      .s2-img-box { height: 390px; position: relative; overflow: hidden; background: var(--nuit); }
+      .s2-img-box img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+      .s2-tag {
+        position: absolute; left: 20px; bottom: 18px;
+        background: rgba(11,42,28,0.92); color: var(--ivoire);
+        padding: 8px 16px; border-radius: 4px; font-size: 14px; font-weight: 600;
+        letter-spacing: 0.08em; text-transform: uppercase;
+      }
+      .s2-card-txt { padding: 28px 32px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+      .s2-card-h { font-size: 36px; line-height: 1.12; color: var(--encre); }
+      .s2-card-p { margin-top: 10px; font-size: 19px; line-height: 1.45; color: var(--ardoise); }
+
+      /* SCÈNE 3 : DU STAGE EN ENTREPRISE À L’INTERNATIONAL (15.25 -> 23.40s) */
+      .s3 { background: var(--nuit); color: var(--ivoire); }
+      .s3-wrap {
+        width: 1728px; height: 100%; margin: 0 auto; padding: 72px 0;
+        display: grid; grid-template-columns: 700px 1fr; gap: 68px; align-items: center;
+      }
+      .s3-map-panel {
+        background: var(--ivoire); color: var(--encre); border-radius: 8px; padding: 36px 40px; height: 936px;
+        display: flex; flex-direction: column; justify-content: space-between;
+        box-shadow: 0 28px 70px rgba(0,0,0,0.32);
+      }
+      .s3-map-h { font-size: 40px; line-height: 1.1; margin-top: 8px; }
+      .s3-svg-wrap { flex: 1; display: flex; align-items: center; justify-content: center; }
+      .s3-svg-wrap svg { height: 640px; width: auto; }
+      .s3-map-foot {
+        padding-top: 16px; border-top: 1px solid rgba(20,24,26,0.12);
+        display: flex; justify-content: space-between; font-size: 18px; font-weight: 600;
+      }
+      .s3-right { display: flex; flex-direction: column; gap: 28px; }
+      .s3-h2 { font-size: 62px; line-height: 1.07; color: var(--ivoire); }
+      .s3-duet { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+      .s3-photo-tile {
+        background: rgba(255,255,255,0.06); border: 1px solid rgba(246,243,236,0.16);
+        border-radius: 8px; overflow: hidden; display: flex; flex-direction: column;
+      }
+      .s3-photo-tile img { width: 100%; height: 290px; object-fit: cover; object-position: center 22%; }
+      .s3-tile-body { padding: 24px 28px; }
+      .s3-tile-k { font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #63E69A; }
+      .s3-tile-t { margin-top: 8px; font-size: 30px; line-height: 1.15; color: var(--ivoire); }
+      .s3-tile-d { margin-top: 8px; font-size: 17px; line-height: 1.45; color: rgba(246,243,236,0.82); }
+      .s3-quote {
+        padding: 24px 30px; border-left: 4px solid var(--vert);
+        background: rgba(255,255,255,0.05); border-radius: 0 6px 6px 0;
+        font-size: 22px; line-height: 1.45; color: rgba(246,243,236,0.92);
+      }
+
+      /* SCÈNE 4 : SIGNATURE FINALE (23.40 -> 30.00s) */
+      .s4 { background: var(--nuit); display: flex; align-items: center; justify-content: center; }
+      .s4-halo {
+        position: absolute; width: 1180px; height: 1180px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(0,165,79,0.22) 0%, rgba(11,42,28,0) 68%);
+      }
+      .s4-center { position: relative; text-align: center; max-width: 1260px; padding: 0 64px; display: flex; flex-direction: column; align-items: center; }
+      .s4-seal {
+        width: 132px; height: 132px; border-radius: 14px; background: #fff; padding: 16px;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+      }
+      .s4-seal img { width: 100%; height: 100%; object-fit: contain; }
+      .s4-motto {
+        margin-top: 30px; font-size: 22px; font-style: italic; color: rgba(246,243,236,0.86);
+      }
+      .s4-title { margin-top: 18px; font-size: 106px; line-height: 1.04; letter-spacing: -0.02em; color: var(--ivoire); }
+      .s4-title em { font-style: italic; color: #fff; display: block; }
+      .s4-meta {
+        margin-top: 40px; display: inline-flex; align-items: center; gap: 22px;
+        padding: 18px 36px; border-radius: 6px;
+        border: 1px solid rgba(246,243,236,0.28); background: rgba(255,255,255,0.06);
+        font-size: 22px; font-weight: 500; color: var(--ivoire);
+      }
+      .s4-red-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brique); }
+
+      .curtain { position: absolute; inset: 0; pointer-events: none; z-index: 80; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <!-- SCÈNE 1 -->
+      <section class="scene" id="s1">
+        <img src="assets/images/hero-desktop-hecm.jpg" alt="Façade HECM" class="s1-bg" id="s1-bg" />
+        <div class="s1-scrim"></div>
+        <div class="s1-scrim-b"></div>
+
+        <header class="s1-top" id="s1-top">
+          <div class="brand-lockup">
+            <div class="brand-seal"><img src="assets/images/hecm-logo-officiel.png" alt="Logo HECM" /></div>
+            <span class="brand-name">HECM — École Leader</span>
+          </div>
+          <span class="pill-year">République du Bénin · Depuis 1999</span>
+        </header>
+
+        <div class="s1-copy">
+          <p class="eyebrow" id="s1-eyebrow"><span class="eyebrow-dot"></span><span>Haute École de Commerce et de Management</span></p>
+          <h1 class="s1-h1 font-display">
+            <span id="s1-l1" style="display:block">Former des talents</span>
+            <em id="s1-l2">prêts pour l’entreprise.</em>
+          </h1>
+          <p class="s1-desc" id="s1-desc">
+            Plus d’un quart de siècle d’enseignement supérieur privé au service de l’insertion professionnelle au Bénin et à l’international.
+          </p>
+        </div>
+
+        <dl class="s1-bar">
+          <div class="s1-metric" id="s1-m0"><dd class="s1-metric-v font-display tabular-nums">1999</dd><dt class="s1-metric-l">Année de fondation par Aké Natondé</dt></div>
+          <div class="s1-metric" id="s1-m1"><dd class="s1-metric-v font-display tabular-nums">50 000+</dd><dt class="s1-metric-l">Apprenants formés en 25+ ans</dt></div>
+          <div class="s1-metric" id="s1-m2"><dd class="s1-metric-v font-display tabular-nums">10 campus</dd><dt class="s1-metric-l">De Cotonou jusqu’à Kandi</dt></div>
+        </dl>
+      </section>
+
+      <!-- SCÈNE 2 -->
+      <section class="scene s2" id="s2">
+        <div class="s2-wrap">
+          <div class="s2-top" id="s2-top">
+            <div>
+              <p class="s2-kicker">Exigence académique &amp; pratique · Système LMD</p>
+              <h2 class="s2-title font-display">De la salle de cours au laboratoire scientifique.</h2>
+            </div>
+            <div class="s2-pills">
+              <div class="s2-badge-box"><div class="s2-badge-v font-display tabular-nums">25</div><div class="s2-badge-l">Licences pro</div></div>
+              <div class="s2-badge-box"><div class="s2-badge-v font-display tabular-nums">15</div><div class="s2-badge-l">Masters pro</div></div>
+            </div>
+          </div>
+
+          <div class="s2-grid">
+            <article class="s2-card" id="s2-c0">
+              <div class="s2-img-box">
+                <img src="assets/images/etape-01-licence.jpg" alt="Étudiants en uniforme HECM" />
+                <span class="s2-tag">Filières tertiaires &amp; industrielles</span>
+              </div>
+              <div class="s2-card-txt">
+                <h3 class="s2-card-h font-display">Cadre discipliné</h3>
+                <p class="s2-card-p">Cours du jour, du soir et à distance encadrés par des enseignants-chercheurs permanents.</p>
+              </div>
+            </article>
+            <article class="s2-card" id="s2-c1">
+              <div class="s2-img-box">
+                <img src="assets/images/licence-ssi.jpg" alt="Plateaux informatiques et cybersécurité" />
+                <span class="s2-tag">Centre de test ICDL</span>
+              </div>
+              <div class="s2-card-txt">
+                <h3 class="s2-card-h font-display">Maîtrise numérique</h3>
+                <p class="s2-card-p">Certifications numériques accréditées, cybersécurité, génie informatique et réseaux.</p>
+              </div>
+            </article>
+            <article class="s2-card" id="s2-c2">
+              <div class="s2-img-box">
+                <img src="assets/images/etape-02-pratique.jpg" alt="Travaux pratiques et laboratoire LACQE" />
+                <span class="s2-tag">Laboratoire LACQE</span>
+              </div>
+              <div class="s2-card-txt">
+                <h3 class="s2-card-h font-display">Pratique appliquée</h3>
+                <p class="s2-card-p">Analyses des eaux, agroalimentaire, génie civil et travaux dirigés orientés terrain.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCÈNE 3 -->
+      <section class="scene s3" id="s3">
+        <div class="s3-wrap">
+          <div class="s3-map-panel" id="s3-map-panel">
+            <div>
+              <p class="s2-kicker">Maillage territorial · 9 villes</p>
+              <h2 class="s3-map-h font-display">10 campus officiels au plus près des étudiants.</h2>
+            </div>
+            <div class="s3-svg-wrap">
+              <svg viewBox="48 12 304 490">
+                <defs><clipPath id="bclip"><path id="bclip-p" d=""></path></clipPath></defs>
+                <path id="bfill" d="" fill="#0B2A1C" fill-opacity="0.065"></path>
+                <g id="bdepts" clip-path="url(#bclip)"></g>
+                <g id="blags" clip-path="url(#bclip)"></g>
+                <path id="bout" d="" fill="none" stroke="#0B2A1C" stroke-width="1.8" stroke-linejoin="round"></path>
+                <g id="bpins"></g>
+              </svg>
+            </div>
+            <div class="s3-map-foot">
+              <span>Cotonou (Jéricho) · Azovè · Parakou · Kandi</span>
+              <span style="color:var(--palmier)" class="tabular-nums" id="s3-cc">10 / 10</span>
+            </div>
+          </div>
+
+          <div class="s3-right">
+            <div id="s3-rh">
+              <p class="eyebrow" style="margin-bottom:10px"><span class="eyebrow-dot"></span><span>Du Bénin à l’international</span></p>
+              <h2 class="s3-h2 font-display">Du premier stage à la carrière.</h2>
+            </div>
+            <div class="s3-duet">
+              <article class="s3-photo-tile" id="s3-t0">
+                <img src="assets/images/24eme-edition-soiree-hecm.jpg" alt="Partenaires industriels HECM" />
+                <div class="s3-tile-body">
+                  <span class="s3-tile-k">Membre CCIB · Entreprises</span>
+                  <h3 class="s3-tile-t font-display">Stages &amp; partenaires</h3>
+                  <p class="s3-tile-d">Immersion professionnelle dès le premier cycle avec le tissu industriel béninois.</p>
+                </div>
+              </article>
+              <article class="s3-photo-tile" id="s3-t1">
+                <img src="assets/images/etape-03-mobilite.jpg" alt="Cohorte Chine Shandong" />
+                <div class="s3-tile-body">
+                  <span class="s3-tile-k">Formule 1‑2‑1 Chine</span>
+                  <h3 class="s3-tile-t font-display">Université de Shandong</h3>
+                  <p class="s3-tile-d">1 an au Bénin et 2 ans de spécialisation en robotique et informatique en Chine.</p>
+                </div>
+              </article>
+            </div>
+            <blockquote class="s3-quote font-display" id="s3-q">
+              « Le travail transforme l’excellence en habitude. » — Devise fondatrice de HECM, École Leader
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCÈNE 4 -->
+      <section class="scene s4" id="s4">
+        <div class="s4-halo" id="s4-halo"></div>
+        <div class="s4-center">
+          <div class="s4-seal" id="s4-seal"><img src="assets/images/hecm-logo-officiel.png" alt="Sceau HECM" /></div>
+          <p class="s4-motto font-display" id="s4-motto">Haute École de Commerce et de Management · Bénin</p>
+          <h2 class="s4-title font-display" id="s4-title">
+            <span>Commencez ici.</span>
+            <em>Continuez partout.</em>
+          </h2>
+          <div class="s4-meta" id="s4-meta">
+            <span>Siège : Jéricho, Cotonou</span>
+            <span class="s4-red-dot"></span>
+            <span>10 campus officiels</span>
+            <span class="s4-red-dot"></span>
+            <span>Depuis 1999</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="curtain" id="curtain"></div>
+    </main>
+
+    <script>
+      const BENIN_OUTLINE_PATH = 'M 238.1 22.0 L 247.8 31.0 L 251.5 32.4 L 255.2 38.0 L 259.8 40.7 L 266.5 47.7 L 266.2 49.7 L 270.2 53.8 L 273.2 60.4 L 284.9 62.1 L 288.3 65.5 L 288.3 67.5 L 291.3 68.5 L 290.6 72.1 L 294.6 75.2 L 291.9 77.5 L 287.6 85.5 L 285.6 93.9 L 300.0 114.9 L 303.3 116.3 L 303.3 123.6 L 307.0 130.7 L 304.6 139.3 L 307.3 144.7 L 311.3 147.4 L 312.0 156.4 L 308.7 162.4 L 307.3 169.1 L 305.6 169.8 L 298.6 166.8 L 294.3 169.8 L 291.6 177.8 L 294.9 184.8 L 298.3 186.8 L 296.6 192.5 L 293.3 193.8 L 294.6 201.9 L 291.6 205.2 L 291.3 207.9 L 288.3 210.2 L 282.2 210.2 L 274.6 214.2 L 274.2 217.2 L 276.9 221.6 L 273.6 224.9 L 269.9 224.9 L 264.9 235.3 L 261.5 237.3 L 260.5 240.6 L 262.5 251.0 L 259.8 255.4 L 257.2 265.1 L 247.1 268.1 L 235.8 268.4 L 235.1 269.4 L 233.8 286.4 L 231.4 288.5 L 233.4 293.5 L 232.4 296.8 L 234.1 307.2 L 232.4 313.2 L 229.8 314.5 L 230.4 317.2 L 228.8 319.2 L 233.1 331.9 L 231.1 335.3 L 231.8 337.6 L 229.1 350.0 L 226.7 353.6 L 230.8 358.0 L 231.4 377.4 L 235.8 381.4 L 235.8 386.7 L 232.1 387.7 L 234.1 408.1 L 232.1 410.1 L 233.4 413.8 L 230.8 417.5 L 230.4 420.8 L 232.1 422.8 L 231.4 432.5 L 235.1 434.2 L 235.4 436.9 L 235.1 440.2 L 231.4 444.2 L 232.8 449.3 L 229.8 453.3 L 229.4 463.3 L 221.4 465.0 L 186.6 467.0 L 150.2 474.0 L 151.2 471.3 L 159.9 469.7 L 161.9 467.0 L 158.5 456.9 L 154.5 454.3 L 154.9 451.6 L 148.5 446.6 L 148.2 442.6 L 145.8 440.6 L 148.8 435.2 L 147.5 432.9 L 148.2 425.5 L 146.2 423.9 L 144.8 417.2 L 150.2 416.5 L 149.5 385.7 L 151.2 375.0 L 149.5 357.3 L 150.2 329.9 L 148.5 322.2 L 151.2 310.2 L 149.5 305.8 L 149.2 268.4 L 144.8 260.4 L 142.2 259.0 L 134.5 250.0 L 132.8 238.0 L 130.5 237.6 L 128.8 233.0 L 130.8 224.3 L 129.8 199.9 L 106.4 185.5 L 88.0 171.8 L 88.7 160.7 L 90.3 157.1 L 89.7 147.0 L 95.4 140.0 L 98.0 126.6 L 102.7 121.3 L 102.7 119.3 L 105.7 119.0 L 107.7 121.6 L 111.1 121.3 L 110.7 118.6 L 108.1 116.3 L 108.7 114.6 L 115.4 112.3 L 115.4 109.9 L 113.7 108.6 L 114.7 105.6 L 117.1 104.6 L 123.8 106.9 L 123.4 102.2 L 125.8 101.6 L 128.5 102.9 L 128.1 98.9 L 132.5 95.9 L 133.5 92.2 L 136.8 90.5 L 142.5 91.9 L 145.5 90.5 L 149.2 96.6 L 152.9 96.2 L 156.5 93.5 L 159.2 94.5 L 166.2 92.5 L 169.2 92.5 L 172.3 94.9 L 178.3 94.2 L 190.3 81.8 L 199.0 76.2 L 199.0 71.5 L 203.7 67.1 L 204.3 62.8 L 206.0 61.8 L 205.0 58.1 L 209.7 52.8 L 205.0 44.7 L 204.7 33.7 L 213.4 32.4 L 215.0 30.4 L 216.7 31.4 L 221.7 29.7 L 227.7 30.4 L 229.4 26.0 L 232.4 26.0 L 234.4 23.3 L 238.1 22.0 Z';
+      const BENIN_LAGOON_PATHS = [
+        'M 209.4 455.3 L 214.4 457.3 L 215.7 459.6 L 213.7 459.3 L 212.0 460.6 L 207.7 460.6 L 205.7 459.6 L 205.3 458.3 L 208.4 457.6 L 209.4 455.3 Z',
+        'M 223.1 458.0 L 225.4 459.6 L 227.7 459.3 L 227.4 462.0 L 213.7 463.3 L 217.4 461.6 L 218.7 459.0 L 221.7 459.0 L 223.1 458.0 Z',
+      ];
+      const BENIN_DEPARTMENT_PATHS = [
+        'M 236.3 24.4 L 240.0 26.2 L 243.6 31.5 L 247.8 32.1 L 250.9 38.1 L 265.4 50.0 L 270.2 60.1 L 276.3 60.1 L 281.7 62.5 L 287.8 68.5 L 290.2 73.8 L 284.1 83.3 L 281.7 92.3 L 298.1 113.7 L 301.1 114.9 L 300.5 120.9 L 304.1 129.2 L 301.7 137.5 L 305.9 143.5 L 309.6 145.3 L 309.6 147.1 L 296.9 150.0 L 293.2 148.8 L 278.1 150.0 L 259.9 155.4 L 252.1 156.0 L 241.2 156.0 L 238.1 153.0 L 230.9 153.6 L 224.2 157.8 L 218.2 157.2 L 213.3 153.6 L 207.3 153.6 L 206.1 155.4 L 197.0 154.8 L 197.0 123.8 L 180.0 94.1 L 190.3 82.7 L 200.6 75.6 L 200.0 72.0 L 204.2 67.3 L 206.7 61.3 L 206.7 55.9 L 212.1 52.4 L 212.1 50.6 L 208.5 48.8 L 206.1 42.8 L 205.4 35.1 L 212.7 33.9 L 214.5 32.1 L 223.0 30.9 L 225.4 32.1 L 228.5 26.8 L 236.3 24.4 Z',
+        'M 136.4 92.3 L 145.5 93.5 L 148.5 97.6 L 164.3 94.1 L 178.2 95.2 L 179.4 97.0 L 195.2 124.4 L 195.2 158.4 L 189.7 163.1 L 188.5 167.3 L 193.9 173.9 L 196.4 182.2 L 195.8 187.0 L 183.0 190.5 L 164.3 189.3 L 152.2 198.3 L 140.7 198.9 L 123.7 191.7 L 90.4 169.1 L 92.2 145.3 L 97.7 139.9 L 97.7 135.1 L 99.5 133.4 L 98.3 130.4 L 100.1 126.8 L 104.3 125.6 L 103.7 120.3 L 113.4 123.8 L 115.2 120.9 L 111.0 115.5 L 117.1 113.1 L 115.9 106.6 L 124.3 107.8 L 126.7 106.0 L 126.1 103.6 L 130.4 104.2 L 129.8 99.4 L 134.6 95.8 L 136.4 92.3 Z',
+        'M 309.0 148.8 L 310.2 148.8 L 310.2 152.4 L 307.2 157.8 L 306.5 163.7 L 301.1 161.4 L 295.7 163.7 L 291.4 173.9 L 291.4 176.2 L 298.1 182.8 L 297.5 187.6 L 294.4 189.3 L 293.8 197.7 L 287.8 205.4 L 283.5 204.8 L 273.9 209.6 L 273.3 214.9 L 275.1 219.1 L 267.8 222.7 L 265.4 229.8 L 259.9 234.6 L 261.7 248.3 L 257.5 260.8 L 235.1 263.8 L 232.7 282.2 L 230.9 284.6 L 193.3 284.6 L 191.5 280.5 L 181.2 276.9 L 182.4 262.6 L 177.0 257.2 L 176.4 248.3 L 178.8 244.1 L 186.1 242.9 L 187.9 240.6 L 190.3 219.7 L 183.7 209.6 L 186.1 195.9 L 184.3 192.3 L 198.2 187.6 L 198.8 182.8 L 195.8 172.1 L 190.9 167.9 L 191.5 163.7 L 197.0 159.0 L 197.0 156.6 L 206.1 157.8 L 207.9 155.4 L 212.7 155.4 L 215.7 158.4 L 225.4 159.6 L 231.5 155.4 L 238.7 155.4 L 240.6 158.4 L 252.1 158.4 L 261.7 157.2 L 272.0 153.0 L 298.7 151.8 L 309.0 148.8 Z',
+        'M 165.5 191.1 L 171.5 192.9 L 182.4 192.3 L 183.7 201.8 L 181.8 204.8 L 181.8 210.2 L 187.9 219.1 L 186.1 238.2 L 184.9 241.2 L 175.8 244.1 L 174.0 253.1 L 175.8 259.0 L 180.0 262.0 L 178.8 269.1 L 180.0 278.7 L 191.5 283.4 L 190.3 287.6 L 192.1 290.0 L 192.7 300.1 L 190.9 305.5 L 181.8 305.5 L 175.2 300.1 L 171.5 300.1 L 164.9 295.9 L 152.2 298.9 L 151.0 263.2 L 147.9 256.6 L 144.3 254.8 L 135.2 244.1 L 135.2 235.8 L 131.0 229.8 L 133.4 225.7 L 132.8 198.9 L 140.7 201.3 L 149.8 201.3 L 154.6 199.5 L 165.5 191.1 Z',
+        'M 192.7 286.4 L 231.5 286.4 L 232.1 290.0 L 232.7 305.5 L 229.1 316.2 L 232.1 328.7 L 227.2 349.5 L 232.1 356.7 L 232.1 365.6 L 215.1 365.6 L 212.1 370.4 L 212.7 374.0 L 208.5 380.5 L 204.8 380.5 L 195.8 372.8 L 190.9 372.8 L 189.1 371.0 L 181.2 372.8 L 178.8 369.2 L 172.8 366.2 L 167.9 368.0 L 153.4 368.0 L 151.6 312.0 L 154.6 306.1 L 152.2 300.7 L 166.1 298.3 L 181.2 307.3 L 192.1 307.3 L 194.6 304.9 L 195.2 294.2 L 192.7 286.4 Z',
+        'M 215.7 368.0 L 232.1 368.0 L 232.1 374.5 L 236.9 380.5 L 236.3 382.9 L 233.9 383.5 L 235.1 404.3 L 232.7 406.7 L 235.7 412.1 L 231.5 416.8 L 233.9 421.6 L 232.7 431.1 L 235.7 433.5 L 236.3 436.5 L 233.9 438.9 L 232.7 449.6 L 229.7 440.7 L 223.0 441.2 L 223.0 425.2 L 217.6 421.6 L 217.0 416.2 L 220.0 416.2 L 221.2 412.7 L 218.8 401.3 L 213.9 396.6 L 210.3 382.3 L 210.3 379.9 L 215.1 374.5 L 215.7 368.0 Z',
+        'M 170.3 368.6 L 176.4 369.8 L 180.0 374.5 L 188.5 373.4 L 195.2 375.1 L 204.2 382.9 L 208.5 382.9 L 212.1 397.8 L 216.3 401.3 L 218.8 414.4 L 210.3 414.4 L 208.5 412.7 L 204.8 416.2 L 201.8 414.4 L 198.8 417.4 L 180.6 419.8 L 170.3 407.9 L 169.1 401.3 L 161.9 393.0 L 157.0 380.5 L 154.0 376.9 L 153.4 369.8 L 169.1 369.8 L 170.3 368.6 Z',
+        'M 154.0 379.3 L 160.0 394.2 L 167.3 401.9 L 169.1 409.7 L 178.8 421.0 L 184.9 422.2 L 180.0 434.1 L 175.2 432.3 L 169.7 426.4 L 164.3 427.0 L 158.8 429.9 L 151.0 430.5 L 151.6 424.0 L 147.3 417.4 L 154.0 416.2 L 154.0 379.3 Z',
+        'M 208.5 415.0 L 205.4 421.0 L 209.7 426.4 L 209.7 450.2 L 213.9 450.8 L 213.3 457.9 L 203.6 461.5 L 201.8 463.9 L 178.8 466.9 L 176.4 460.3 L 180.0 452.0 L 179.4 443.0 L 181.2 440.7 L 182.4 430.5 L 184.9 428.1 L 186.7 421.6 L 197.6 419.8 L 201.8 416.8 L 204.8 418.6 L 208.5 415.0 Z',
+        'M 210.3 416.2 L 215.1 416.2 L 215.7 422.8 L 221.2 425.8 L 221.2 443.0 L 229.1 443.0 L 229.7 448.4 L 232.1 451.4 L 231.5 460.3 L 220.0 462.1 L 215.1 459.1 L 216.3 451.4 L 215.1 449.0 L 212.1 449.0 L 211.5 425.8 L 207.9 421.0 L 210.3 416.2 Z',
+        'M 164.9 428.7 L 170.3 428.7 L 172.8 432.9 L 179.4 436.5 L 177.6 442.4 L 177.6 452.6 L 174.6 458.5 L 177.0 467.4 L 161.9 469.8 L 165.5 468.6 L 163.7 459.1 L 160.0 452.6 L 157.6 451.4 L 156.4 447.2 L 151.6 444.2 L 151.6 440.1 L 149.8 437.7 L 152.2 432.9 L 158.8 432.3 L 164.9 428.7 Z',
+        'M 212.1 460.9 L 217.6 461.5 L 216.3 462.7 L 204.8 463.3 L 212.1 460.9 Z',
+      ];
+      const CAMPUSES = [
+        { name: 'Jéricho', x: 207.6, y: 463.8 },
+        { name: 'Akpakpa', x: 210.7, y: 463.6 },
+        { name: 'Abomey-Calavi', x: 203.1, y: 457.7 },
+        { name: 'Atrokpocodji', x: 199.1, y: 460.9 },
+        { name: 'Porto-Novo', x: 223.0, y: 454.1 },
+        { name: 'Azovè', x: 153.8, y: 422.3 },
+        { name: 'Bohicon', x: 182.1, y: 404.4 },
+        { name: 'Parakou', x: 223.1, y: 246.9 },
+        { name: 'Natitingou', x: 132.1, y: 176.3 },
+        { name: 'Kandi', x: 245.5, y: 115.7 },
+      ];
+
+      (function initMap() {
+        const NS = 'http://www.w3.org/2000/svg';
+        document.getElementById('bclip-p').setAttribute('d', BENIN_OUTLINE_PATH);
+        document.getElementById('bfill').setAttribute('d', BENIN_OUTLINE_PATH);
+        document.getElementById('bout').setAttribute('d', BENIN_OUTLINE_PATH);
+        BENIN_DEPARTMENT_PATHS.forEach((d) => {
+          const p = document.createElementNS(NS, 'path');
+          p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#0B2A1C');
+          p.setAttribute('stroke-opacity', '0.18'); p.setAttribute('stroke-width', '0.9');
+          document.getElementById('bdepts').appendChild(p);
+        });
+        BENIN_LAGOON_PATHS.forEach((d) => {
+          const p = document.createElementNS(NS, 'path');
+          p.setAttribute('d', d); p.setAttribute('fill', '#00743A'); p.setAttribute('fill-opacity', '0.16');
+          document.getElementById('blags').appendChild(p);
+        });
+        const pinsG = document.getElementById('bpins');
+        CAMPUSES.forEach((c, idx) => {
+          const g = document.createElementNS(NS, 'g');
+          g.setAttribute('id', `pin-${idx}`);
+          const ring = document.createElementNS(NS, 'circle');
+          ring.setAttribute('cx', c.x); ring.setAttribute('cy', c.y); ring.setAttribute('r', '10');
+          ring.setAttribute('fill', '#00A54F'); ring.setAttribute('fill-opacity', '0.24');
+          const dot = document.createElementNS(NS, 'circle');
+          dot.setAttribute('cx', c.x); dot.setAttribute('cy', c.y); dot.setAttribute('r', idx === 0 ? '5.5' : '4.4');
+          dot.setAttribute('fill', idx === 0 ? '#B5121B' : '#00743A'); dot.setAttribute('stroke', '#fff'); dot.setAttribute('stroke-width', '1.6');
+          g.appendChild(ring); g.appendChild(dot);
+          if ([0, 4, 5, 6, 7, 8, 9].includes(idx)) {
+            const lbl = document.createElementNS(NS, 'text');
+            const dx = idx === 8 || idx === 5 ? -10 : 10;
+            const dy = idx === 4 ? -6 : idx === 0 ? 15 : 4;
+            lbl.setAttribute('x', c.x + dx); lbl.setAttribute('y', c.y + dy);
+            lbl.setAttribute('text-anchor', idx === 8 || idx === 5 ? 'end' : 'start');
+            lbl.setAttribute('font-size', '10.5'); lbl.setAttribute('font-weight', '600');
+            lbl.setAttribute('font-family', 'IBM Plex Sans, sans-serif');
+            lbl.setAttribute('fill', '#0B2A1C'); lbl.setAttribute('stroke', '#FFFFFF');
+            lbl.setAttribute('stroke-width', '3.5'); lbl.setAttribute('stroke-linejoin', 'round');
+            lbl.setAttribute('paint-order', 'stroke'); lbl.textContent = c.name;
+            g.appendChild(lbl);
+          }
+          pinsG.appendChild(g);
+        });
+      })();
+
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const prog = (t, s, d) => clamp01((t - s) / Math.max(0.001, d));
+      const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+      const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+      window.setVideoTime = function (tRaw) {
+        const t = Math.max(0, Math.min(30, tRaw));
+        const s1 = document.getElementById('s1'), s2 = document.getElementById('s2'), s3 = document.getElementById('s3'), s4 = document.getElementById('s4');
+        const cur = document.getElementById('curtain');
+
+        s1.style.visibility = t < 7.50 ? 'visible' : 'hidden'; s1.style.opacity = t < 7.50 ? '1' : '0';
+        s2.style.visibility = t >= 7.50 && t < 15.25 ? 'visible' : 'hidden'; s2.style.opacity = t >= 7.50 && t < 15.25 ? '1' : '0';
+        s3.style.visibility = t >= 15.25 && t < 23.40 ? 'visible' : 'hidden'; s3.style.opacity = t >= 15.25 && t < 23.40 ? '1' : '0';
+        s4.style.visibility = t >= 23.40 ? 'visible' : 'hidden'; s4.style.opacity = t >= 23.40 ? '1' : '0';
+
+        let cOp = 0, cCol = '#F6F3EC';
+        if (t >= 7.25 && t <= 7.75) { cCol = '#F6F3EC'; cOp = t < 7.50 ? easeInOut(prog(t, 7.25, 0.25)) : 1 - easeInOut(prog(t, 7.50, 0.25)); }
+        else if (t >= 15.00 && t <= 15.50) { cCol = '#0B2A1C'; cOp = t < 15.25 ? easeInOut(prog(t, 15.00, 0.25)) : 1 - easeInOut(prog(t, 15.25, 0.25)); }
+        else if (t >= 23.15 && t <= 23.65) { cCol = '#0B2A1C'; cOp = t < 23.40 ? easeInOut(prog(t, 23.15, 0.25)) : 1 - easeInOut(prog(t, 23.40, 0.25)); }
+        cur.style.background = cCol; cur.style.opacity = String(cOp);
+
+        if (t < 7.50) {
+          document.getElementById('s1-bg').style.transform = `scale(${(1.05 - 0.05 * prog(t, 0, 7.50)).toFixed(4)})`;
+          const setY = (id, s, d, y = 22) => {
+            const p = easeOut(prog(t, s, d)), el = document.getElementById(id);
+            el.style.opacity = p; el.style.transform = `translateY(${((1 - p) * y).toFixed(2)}px)`;
+          };
+          setY('s1-top', 0.1, 0.5, -12); setY('s1-eyebrow', 0.35, 0.5); setY('s1-l1', 0.65, 0.55, 28);
+          setY('s1-l2', 1.15, 0.55, 28); setY('s1-desc', 1.80, 0.6);
+          setY('s1-m0', 2.40, 0.5, 16); setY('s1-m1', 2.75, 0.5, 16); setY('s1-m2', 3.10, 0.5, 16);
+        }
+        if (t >= 7.50 && t < 15.25) {
+          const pTop = easeOut(prog(t, 7.55, 0.5));
+          document.getElementById('s2-top').style.opacity = pTop;
+          document.getElementById('s2-top').style.transform = `translateY(${((1 - pTop) * 18).toFixed(2)}px)`;
+          [0, 1, 2].forEach((i) => {
+            const p = easeOut(prog(t, 8.10 + i * 0.55, 0.55));
+            const el = document.getElementById(`s2-c${i}`);
+            el.style.opacity = p; el.style.transform = `translateY(${((1 - p) * 26).toFixed(2)}px)`;
+          });
+        }
+        if (t >= 15.25 && t < 23.40) {
+          const pM = easeOut(prog(t, 15.30, 0.5));
+          document.getElementById('s3-map-panel').style.opacity = pM;
+          document.getElementById('s3-map-panel').style.transform = `translateY(${((1 - pM) * 20).toFixed(2)}px)`;
+          let count = 0;
+          CAMPUSES.forEach((_, idx) => {
+            const pP = easeOut(prog(t, 15.65 + idx * 0.28, 0.25));
+            document.getElementById(`pin-${idx}`).style.opacity = pP;
+            if (pP > 0.2) count = idx + 1;
+          });
+          document.getElementById('s3-cc').textContent = `${count} / 10`;
+          const setY3 = (id, s, d) => {
+            const p = easeOut(prog(t, s, d)), el = document.getElementById(id);
+            el.style.opacity = p; el.style.transform = `translateY(${((1 - p) * 20).toFixed(2)}px)`;
+          };
+          setY3('s3-rh', 15.40, 0.5); setY3('s3-t0', 16.00, 0.6); setY3('s3-t1', 16.85, 0.6); setY3('s3-q', 17.80, 0.6);
+        }
+        if (t >= 23.40) {
+          const pH = easeOut(prog(t, 23.45, 0.9));
+          document.getElementById('s4-halo').style.opacity = String(pH * 0.9);
+          const setS = (id, s, d) => {
+            const p = easeOut(prog(t, s, d)), el = document.getElementById(id);
+            el.style.opacity = p; el.style.transform = `translateY(${((1 - p) * 20).toFixed(2)}px)`;
+          };
+          const pSeal = easeOut(prog(t, 23.50, 0.5));
+          document.getElementById('s4-seal').style.opacity = pSeal;
+          document.getElementById('s4-seal').style.transform = `scale(${(0.9 + 0.1 * pSeal).toFixed(4)})`;
+          setS('s4-motto', 23.85, 0.5); setS('s4-title', 24.30, 0.6); setS('s4-meta', 25.10, 0.5);
+        }
+      };
+
+      window.compositionReady = (async () => {
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        await Promise.all(Array.from(document.querySelectorAll('img')).map((img) => img.complete ? Promise.resolve() : new Promise((r) => { img.onload = r; img.onerror = r; })));
+        window.setVideoTime(0);
+        return true;
+      })();
+    </script>
+  </body>
+</html>
