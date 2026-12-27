@@ -1,0 +1,1580 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HECM — École Leader | Présentation Institutionnelle 2026–2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+      :root {
+        --hecm-green: #00A54F;
+        --hecm-palmier: #00743A;
+        --hecm-foret: #00552B;
+        --hecm-nuit: #0B2A1C;
+        --hecm-brique: #B5121B;
+        --hecm-ivoire: #F6F3EC;
+        --hecm-encre: #14181A;
+        --hecm-ardoise: #4A524E;
+        --font-display: 'EB Garamond', Georgia, serif;
+        --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        background: #061810;
+        color: var(--hecm-ivoire);
+        font-family: var(--font-body);
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Barre de progression supérieure */
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 4px;
+        width: 10%;
+        background: linear-gradient(90deg, var(--hecm-green), var(--hecm-brique));
+        transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 1200;
+      }
+
+      /* Conteneur 16:9 centré sur ordinateur */
+      .deck-viewport {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #061810;
+      }
+
+      .slide-deck {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--hecm-nuit);
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      }
+
+      @media (min-width: 769px) {
+        .slide-deck {
+          max-width: calc(100vh * 16 / 9);
+          max-height: calc(100vw * 9 / 16);
+        }
+      }
+
+      /* Diapositives individuelles */
+      .slide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding: clamp(28px, 4.2vw, 56px) clamp(32px, 5vw, 72px) clamp(64px, 6.5vh, 76px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+        overflow: hidden;
+      }
+
+      .slide.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .theme-dark {
+        background: var(--hecm-nuit);
+        color: var(--hecm-ivoire);
+      }
+
+      .theme-light {
+        background: var(--hecm-ivoire);
+        color: var(--hecm-encre);
+      }
+
+      /* En-tête de diapositive cohérent */
+      .slide-header {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 14px;
+        border-bottom: 1px solid currentColor;
+        border-color: rgba(246, 243, 236, 0.14);
+        flex-shrink: 0;
+      }
+
+      .theme-light .slide-header {
+        border-color: rgba(11, 42, 28, 0.14);
+      }
+
+      .header-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo-badge {
+        background: #ffffff;
+        padding: 4px 8px;
+        border-radius: 4px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .logo-badge img {
+        height: 100%;
+        width: auto;
+        object-fit: contain;
+      }
+
+      .header-kicker {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: #79E9A8;
+      }
+
+      .theme-light .header-kicker {
+        color: var(--hecm-palmier);
+      }
+
+      .header-section {
+        font-size: 13px;
+        font-weight: 500;
+        color: rgba(246, 243, 236, 0.72);
+      }
+
+      .theme-light .header-section {
+        color: var(--hecm-ardoise);
+      }
+
+      /* Corps principal contraint */
+      .slide-body {
+        position: relative;
+        z-index: 3;
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 18px 0 8px;
+      }
+
+      .display-title {
+        font-family: var(--font-display);
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        line-height: 1.05;
+        text-wrap: balance;
+      }
+
+      .h2-slide {
+        font-size: clamp(26px, 2.85vw, 38px);
+        margin-bottom: 8px;
+      }
+
+      .h2-slide em {
+        font-style: italic;
+        color: #79E9A8;
+      }
+
+      .theme-light .h2-slide em {
+        color: var(--hecm-palmier);
+      }
+
+      .lead-copy {
+        font-size: clamp(14px, 1.25vw, 17px);
+        line-height: 1.46;
+        max-width: 68ch;
+        color: rgba(246, 243, 236, 0.86);
+        margin-bottom: 16px;
+      }
+
+      .theme-light .lead-copy {
+        color: var(--hecm-ardoise);
+      }
+
+      /* Slide 1 : Couverture pleine page */
+      .s1-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 78% 50%;
+      }
+
+      .s1-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          #0B2A1C 0%,
+          rgba(11, 42, 28, 0.96) 36%,
+          rgba(11, 42, 28, 0.80) 52%,
+          rgba(11, 42, 28, 0.22) 74%,
+          rgba(11, 42, 28, 0.14) 100%
+        );
+      }
+
+      .s1-scrim-b {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(11, 42, 28, 0.42) 0%, transparent 25%, rgba(11, 42, 28, 0.86) 100%);
+      }
+
+      .s1-hero-title {
+        font-size: clamp(40px, 4.9vw, 68px);
+        line-height: 1.03;
+        color: var(--hecm-ivoire);
+        max-width: 18ch;
+      }
+
+      .s1-hero-title em {
+        font-style: italic;
+        display: block;
+        color: #ffffff;
+        white-space: nowrap;
+      }
+
+      .s1-motto {
+        margin-top: 18px;
+        font-size: clamp(16px, 1.45vw, 21px);
+        color: rgba(246, 243, 236, 0.92);
+        max-width: 48ch;
+      }
+
+      .s1-footer-strip {
+        margin-top: 26px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(246, 243, 236, 0.2);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        font-size: 14px;
+        color: rgba(246, 243, 236, 0.85);
+      }
+
+      .s1-footer-strip span.sep {
+        color: var(--hecm-green);
+        font-weight: 700;
+      }
+
+      /* Slide 2 : Contraste 2 colonnes */
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .panel-light {
+        background: #ffffff;
+        border: 1px solid rgba(11, 42, 28, 0.12);
+        border-radius: 8px;
+        padding: 24px 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .panel-emerald {
+        background: var(--hecm-nuit);
+        color: var(--hecm-ivoire);
+        border: 1px solid rgba(11, 42, 28, 0.18);
+        border-radius: 8px;
+        padding: 24px 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .panel-kicker {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+
+      .panel-title {
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 14px;
+      }
+
+      .clean-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-size: 15px;
+        line-height: 1.45;
+      }
+
+      .clean-list li {
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(11, 42, 28, 0.08);
+      }
+
+      .panel-emerald .clean-list li {
+        border-bottom-color: rgba(246, 243, 236, 0.14);
+      }
+
+      .clean-list li:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      /* Slide 3 : Grille 4 KPI */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+
+      .kpi-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(246, 243, 236, 0.16);
+        border-radius: 8px;
+        padding: 24px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 210px;
+      }
+
+      .kpi-val {
+        font-family: var(--font-display);
+        font-size: clamp(38px, 4.2vw, 56px);
+        line-height: 1;
+        color: #ffffff;
+        margin-bottom: 10px;
+      }
+
+      .kpi-label {
+        font-size: 16px;
+        font-weight: 600;
+        color: #79E9A8;
+        margin-bottom: 8px;
+      }
+
+      .kpi-note {
+        font-size: 14px;
+        line-height: 1.45;
+        color: rgba(246, 243, 236, 0.8);
+      }
+
+      .proof-bar {
+        margin-top: 22px;
+        padding: 16px 22px;
+        background: rgba(0, 165, 79, 0.12);
+        border: 1px solid rgba(121, 233, 168, 0.28);
+        border-radius: 6px;
+        font-size: 15px;
+        color: var(--hecm-ivoire);
+      }
+
+      /* Slides Chart.js (Slides 4 et 8) */
+      .chart-split {
+        display: grid;
+        grid-template-columns: 1.18fr 0.82fr;
+        gap: 24px;
+        align-items: stretch;
+        min-height: 0;
+        flex: 1;
+      }
+
+      .chart-box {
+        background: #ffffff;
+        border: 1px solid rgba(11, 42, 28, 0.12);
+        border-radius: 8px;
+        padding: 18px 20px;
+        height: 100%;
+        min-height: 310px;
+        max-height: 390px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .chart-box-title {
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--hecm-palmier);
+        margin-bottom: 10px;
+      }
+
+      .chart-wrap {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .insight-stack {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 0;
+      }
+
+      .insight-card {
+        background: #ffffff;
+        border: 1px solid rgba(11, 42, 28, 0.12);
+        border-radius: 8px;
+        padding: 12px 15px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .insight-card h3 {
+        font-family: var(--font-display);
+        font-size: 19px;
+        line-height: 1.12;
+        color: var(--hecm-nuit);
+        margin-bottom: 3px;
+      }
+
+      .insight-card p {
+        font-size: 12.8px;
+        line-height: 1.38;
+        color: var(--hecm-ardoise);
+      }
+
+      /* Slide 5 : Passeport HECM 4 étapes */
+      .passport-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        align-items: stretch;
+      }
+
+      .step-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(246, 243, 236, 0.16);
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .step-card img {
+        width: 100%;
+        height: 156px;
+        object-fit: cover;
+        object-position: center 20%;
+      }
+
+      .step-body {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+      }
+
+      .step-num {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #79E9A8;
+      }
+
+      .step-title {
+        font-family: var(--font-display);
+        font-size: 24px;
+        color: #ffffff;
+      }
+
+      .step-desc {
+        font-size: 13.5px;
+        line-height: 1.45;
+        color: rgba(246, 243, 236, 0.84);
+      }
+
+      /* Slide 6 : 10 Campus */
+      .campus-split {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 26px;
+        align-items: stretch;
+      }
+
+      .campus-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 16px;
+      }
+
+      .campus-item {
+        background: #ffffff;
+        border: 1px solid rgba(11, 42, 28, 0.11);
+        border-radius: 6px;
+        padding: 10px 12px;
+      }
+
+      .campus-item strong {
+        display: block;
+        font-size: 14px;
+        color: var(--hecm-nuit);
+      }
+
+      .campus-item span {
+        display: block;
+        font-size: 12px;
+        color: var(--hecm-ardoise);
+      }
+
+      .campus-photos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .campus-photo-tile {
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid rgba(11, 42, 28, 0.14);
+        min-height: 150px;
+      }
+
+      .campus-photo-tile img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .campus-photo-tile span {
+        position: absolute;
+        left: 10px;
+        bottom: 8px;
+        background: rgba(11, 42, 28, 0.86);
+        color: var(--hecm-ivoire);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 4px;
+      }
+
+      /* Slide 7 : Mobilité & E-learning */
+      .intl-grid {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .intl-media {
+        display: grid;
+        gap: 14px;
+      }
+
+      .intl-photo-box {
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid rgba(246, 243, 236, 0.18);
+        height: 182px;
+      }
+
+      .intl-photo-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 25%;
+      }
+
+      .intl-caption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 10px 14px;
+        background: linear-gradient(180deg, transparent, rgba(11, 42, 28, 0.92));
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--hecm-ivoire);
+      }
+
+      .pillar-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .pillar-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(246, 243, 236, 0.16);
+        border-radius: 8px;
+        padding: 16px 20px;
+      }
+
+      .pillar-card h3 {
+        font-family: var(--font-display);
+        font-size: 24px;
+        color: #ffffff;
+        margin-bottom: 4px;
+      }
+
+      .pillar-card p {
+        font-size: 14px;
+        line-height: 1.48;
+        color: rgba(246, 243, 236, 0.86);
+      }
+
+      /* Slide 9 : Tableau Calendrier Rentrées */
+      .cal-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(246, 243, 236, 0.18);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .cal-table th,
+      .cal-table td {
+        padding: 12px 18px;
+        text-align: left;
+        border-bottom: 1px solid rgba(246, 243, 236, 0.12);
+        font-size: 15px;
+      }
+
+      .cal-table th {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: #79E9A8;
+        background: rgba(0, 0, 0, 0.18);
+      }
+
+      .cal-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .cal-date-cell {
+        font-weight: 600;
+        color: #ffffff;
+        white-space: nowrap;
+      }
+
+      .cal-highlight {
+        background: rgba(0, 165, 79, 0.12);
+      }
+
+      /* Slide 10 : Clôture & CTA */
+      .s10-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 75% 18%;
+        opacity: 0.42;
+      }
+
+      .s10-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, #0B2A1C 0%, rgba(11, 42, 28, 0.94) 52%, rgba(11, 42, 28, 0.72) 100%);
+      }
+
+      .closing-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 32px;
+        align-items: center;
+      }
+
+      .cta-box {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(246, 243, 236, 0.22);
+        border-radius: 10px;
+        padding: 26px 28px;
+      }
+
+      .cta-box h3 {
+        font-family: var(--font-display);
+        font-size: 30px;
+        color: #ffffff;
+        margin-bottom: 12px;
+      }
+
+      .cta-details {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 15px;
+        color: rgba(246, 243, 236, 0.9);
+        margin-bottom: 20px;
+      }
+
+      .cta-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 48px;
+        padding: 0 26px;
+        background: var(--hecm-brique);
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 6px;
+      }
+
+      /* Contrôles de navigation fixes en bas */
+      .nav-controls {
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: rgba(11, 42, 28, 0.90);
+        border: 1px solid rgba(246, 243, 236, 0.22);
+        padding: 6px 14px;
+        border-radius: 999px;
+        z-index: 1200;
+        backdrop-filter: blur(8px);
+      }
+
+      .nav-btn {
+        background: rgba(246, 243, 236, 0.12);
+        border: none;
+        color: #ffffff;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-btn:hover {
+        background: var(--hecm-green);
+      }
+
+      .slide-counter {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--hecm-ivoire);
+        min-width: 54px;
+        text-align: center;
+      }
+
+      @media (max-width: 768px) {
+        .slide {
+          padding: 20px 18px 68px;
+          overflow-y: auto;
+        }
+        .two-col,
+        .kpi-grid,
+        .chart-split,
+        .passport-grid,
+        .campus-split,
+        .intl-grid,
+        .closing-grid {
+          grid-template-columns: 1fr;
+        }
+        .chart-box {
+          height: 260px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="deck-viewport">
+      <div class="slide-deck" id="slideDeck">
+        <!-- SLIDE 1 : COUVERTURE -->
+        <section class="slide theme-dark active" data-slide="1">
+          <img class="s1-bg" src="./assets/hero-desktop-hecm.jpg" alt="Façade du campus HECM" />
+          <div class="s1-scrim"></div>
+          <div class="s1-scrim-b"></div>
+
+          <header class="slide-header">
+            <div class="header-brand">
+              <div class="logo-badge">
+                <img src="./assets/hecm-logo-officiel.png" alt="Logo HECM" />
+              </div>
+              <span class="header-kicker">Dossier Institutionnel · Bénin</span>
+            </div>
+            <span class="header-section">Fondée en 1999 · École Leader</span>
+          </header>
+
+          <div class="slide-body">
+            <h1 class="display-title s1-hero-title">
+              Commencez ici.
+              <em>Continuez partout.</em>
+            </h1>
+            <p class="s1-motto">
+              « Le travail transforme l’excellence en habitude » — Haute École de Commerce et de Management, fondée en 1999 par Aké Natondé.
+            </p>
+            <div class="s1-footer-strip tabular-nums">
+              <div>25+ ans d’existence</div>
+              <span class="sep">·</span>
+              <div>50 000+ apprenants formés</div>
+              <span class="sep">·</span>
+              <div>10 campus officiels</div>
+              <span class="sep">·</span>
+              <div>25 Licences &amp; 15 Masters</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 2 : PROBLÉMATIQUE & POSITIONNEMENT -->
+        <section class="slide theme-light" data-slide="2">
+          <header class="slide-header">
+            <div class="header-brand">
+              <div class="logo-badge">
+                <img src="./assets/hecm-logo-officiel.png" alt="Logo HECM" />
+              </div>
+              <span class="header-kicker">01 · Positionnement</span>
+            </div>
+            <span class="header-section">Du diplôme à l’insertion</span>
+          </header>
+
+          <div class="slide-body">
+            <h2 class="display-title h2-slide">
+              Un diplôme théorique ne suffit plus. <em>Place à la compétence prouvée.</em>
+            </h2>
+            <p class="lead-copy">
+              Face aux attentes des employeurs ouest-africains et internationaux, HECM structure chaque cycle LMD autour de la pratique encadrée et de l’insertion.
+            </p>
+
+            <div class="two-col">
+              <div class="panel-light">
+                <div>
+                  <div class="panel-kicker" style="color: var(--hecm-brique);">Constat classique</div>
+                  <h3 class="panel-title">Parcours isolé de l’entreprise</h3>
+                  <ul class="clean-list">
+                    <li>Enseignements théoriques déconnectés des standards métiers.</li>
+                    <li>Absence de certification numérique reconnue à la sortie.</li>
+                    <li>Coûts de scolarité opaques et accompagnement doctoral limité.</li>
+                    <li>Accès restreint hors des grandes métropoles.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="panel-emerald">
+                <div>
+                  <div class="panel-kicker" style="color: #79E9A8;">Réponse HECM — École Leader</div>
+                  <h3 class="panel-title">Architecture Passeport HECM</h3>
+                  <ul class="clean-list">
+                    <li><strong>40 filières orientées emploi</strong> (25 Licences &amp; 15 Masters).</li>
+                    <li><strong>Centre de test ICDL</strong> accrédité &amp; réseau CCIB intégré.</li>
+                    <li><strong>Encadrement doctoral permanent</strong> (docteurs recrutés dès 2017).</li>
+                    <li><strong>10 campus dans 9 villes du Bénin</strong> + plateforme e-learning.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 3 : PREUVE CHIFFRÉE -->
+        <section class="slide theme-dark" data-slide="3">
+          <header class="slide-header">
+            <div class="header-brand">
+              <div class="logo-badge">
+                <img src="./assets/hecm-logo-officiel.png" alt="Logo HECM" />
+              </div>
+              <span class="header-kicker">02 · Impact &amp; Ancienneté</span>
+            </div>
+            <span class="header-section">Chiffres vérifiés depuis 1999</span>
+          </header>
+
+          <div class="slide-body">
+            <h2 class="display-title h2-slide">
+              Plus d’un quart de siècle <em>au service de l’éducation.</em>
+            </h2>
+            <p class="lead-copy">
+              Depuis l’ouverture du siège à Cotonou en 1999, l’institution s’est imposée comme un pilier national de la formation tertiaire et industrielle.
+            </p>
+
+            <div class="kpi-grid tabular-nums">
+              <div class="kpi-card">
+                <div>
+                  <div class="kpi-val">25+ ans</div>
+                  <div class="kpi-label">Fondée en 1999</div>
+                </div>
+                <p class="kpi-note">Un quart de siècle d’expérience académique continue au Bénin.</p>
+              </div>
+              <div class="kpi-card">
+                <div>
+                  <div class="kpi-val">50 000+</div>
+                  <div class="kpi-label">Apprenants formés</div>
+                </div>
+                <p class="kpi-note">Un réseau actif de diplômés en poste dans les secteurs public et privé.</p>
+              </div>
+              <div class="kpi-card">
+                <div>
+                  <div class="kpi-val">10</div>
+                  <div class="kpi-label">Campus officiels</div>
+                </div>
+                <p class="kpi-note">Implantés dans 9 villes du Nord au Sud, dont Azovè inauguré en 2024.</p>
+              </div>
+              <div class="kpi-card">
+                <div>
+                  <div class="kpi-val">40</div>
+                  <div class="kpi-label">Filières LMD</div>
+                </div>
+                <p class="kpi-note">25 Licences professionnelles &amp; 15 spécialités Master jour, soir et en ligne.</p>
+              </div>
+            </div>
+
+            <div class="proof-bar">
+              Accréditations et ancrage institutionnel : Centre de test ICDL · Membre de la Chambre de Commerce et d’Industrie du Bénin (CCIB) · Laboratoire d’analyses des eaux LACQE (fin 2025).
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 4 : OFFRE DE FORMATION + CHART.JS (1/3 BREAK) -->
+        <section class="slide theme-light" data-slide="4">
+          <header class="slide-header">
+            <div class="header-brand">
+              <div class="logo-badge">
+                <img src="./assets/hecm-logo-officiel.png" alt="Logo HECM" />
+              </div>
+              <span class="header-kicker">03 · Offre Académique LMD</span>
+            </div>
+            <span class="header-section">40 filières accréditées</span>
+          </header>
+
+          <div class="slide-body">
+            <h2 class="display-title h2-slide">
+              40 parcours structurés entre <em>gestion, ingénierie et sciences.</em>
+            </h2>
+
+            <div class="chart-split">
+              <div class="chart-box">
+                <div class="chart-box-title">Répartition officielle des 40 filières HECM (2026–2027)</div>
+                <div class="chart-wrap">
+                  <canvas id="filieresChart"></canvas>
+                </div>
+              </div>
+
+              <div class="insight-stack">
+                <div class="insight-card">
+                  <h3>14 Licences Tertiaires (BAC+3)</h3>
+                  <p>Finance &amp; Comptabilité (FCA), Banque (BFA), Marketing (MCC), GRH, Transport &amp; Logistique, Droit, Économie, Collectivités Locales, Relations Internationales.</p>
+                </div>
+                <div class="insight-card">
+                  <h3>11 Licences Industrielles (BAC+3)</h3>
+                  <p>Génie Informatique, RIT, Sécurité SI, Génie Civil, Géomètre Topographe, Énergies Renouvelables, Eau &amp; Assainissement, Analyses Biomédicales, Agroalimentaire.</p>
+                </div>
+                <div class="insight-card">
+                  <h3>15 Spécialités Master (BAC+5)</h3>
+                  <p>Audit &amp; Contrôle, Fiscalité, Droit des Affaires, Management des Projets, Journalisme, Passation des Marchés, Génie Informatique, Analyses Biomédicales.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 5 : PASSEPORT HECM 4 ÉTAPES -->
+        <section class="slide theme-dark" data-slide="5">
+          <header class="slide-header">
+            <div class="header-brand">
+              <div class="logo-badge">
+                <img src="./assets/hecm-logo-officiel.png" alt="Logo HECM" />
+              </div>
+              <span class="header-kicker">04 · Méthode Pédagogique</span>
+            </div>
+            <span class="header-section">Passeport HECM</span>
+          </header>
+
+          <div class="slide-body">
+            <h2 class="display-title h2-slide">
+              Un parcours balisé, <em>pas seulement un diplôme.</em>
+            </h2>
+            <p class="lead-copy">
+              Quatre jalons progressifs accompagnent chaque étudiant depuis la première année jusqu’à son premier poste à responsabilité.
+            </p>
+
+            <div class="passport-grid">
+              <article class="step-card">
+                <img src="./assets/etape-01-licence.jpg" alt="Étudiants en uniforme officiel HECM" />
+                <div class="step-body">
+                  <div class="step-num">Étape 01 · Bénin</div>
+                  <h3 class="step-title">Licence</h3>
+                  <p class="step-desc">Socle métier en 3 ans sur nos 10 campus, appuyé par le centre de test numérique ICDL.</p>
+                </div>
+              </article>
+
+              <article class="step-card">
+                <img src="./assets/etape-02-pratique.jpg" alt="Travaux pratiques encadrés HECM" />
+                <div class="step-body">
+                  <div class="step-num">Étape 02 · Réseau</div>
+                  <h3 class="step-title">Stage &amp; Pratique</h3>
+                  <p class="step-desc">Immersion en entreprise et projets appliqués avec les partenaires économiques (CCIB).</p>
+                </div>
+              </article>
+
+              <article class="step-card">
+                <img src="./assets/etape-03-mobilite.jpg" alt="Cohorte HECM mobilité 1-2-1 Chine" />
+                <div class="step-body">
+                  <div class="step-num">Étape 03 · Horizon</div>
+                  <h3 class="step-title">Master ou 1‑2‑1</h3>
+                  <p class="step-desc">Spécialisation en 15 Masters ou poursuite à l’Université Polytechnique de Shandong (Chine).</p>
+                </div>
+              </article>
+
+              <article class="step-card">
+                <img src="./assets/etape-04-carriere.jpg" alt="Remise de distinctions académiques HECM" />
+                <div class="step-body">
+                  <div class="step-num">Étape 04 · Carrière</div>
+                  <h3 class="step-title">Premier poste</h3>
+                  <p class="step-desc">Insertion appuyée par l’encadrement doctoral et le réseau des 50 000+ anciens.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 6 : 10 CAMPUS AU BÉNIN -->
+        <section class="slide theme-light" data-slide="6">
+          <header class="slide-header">
+            <div class="header-brand">
+              <div class="logo-badge">
+                <img src="./assets/hecm-logo-officiel.png" alt="Logo HECM" />
+              </div>
+              <span class="header-kicker">05 · Ancrage Territorial</span>
+            </div>
+            <span class="header-section">10 campus dans 9 villes</span>
+          </header>
+
+          <div class="slide-body">
+            <h2 class="display-title h2-slide">
+              Près de chez vous, <em>partout au Bénin.</em>
+            </h2>
+
+            <div class="campus-split">
+              <div class="campus-list">
+                <div class="campus-item">
+                  <strong>1. Jéricho (Siège · Cotonou)</strong>
+                  <span>Vons ORCA Deco · +229 01 95 42 41 71</span>
+                </div>
+                <div class="campus-item">
+                  <strong>2. Akpakpa (Cotonou)</strong>
+                  <span>Près église Ste-Thérèse · 01 63 63 05 60</span>
+                </div>
+                <div class="campus-item">
+                  <strong>3. Abomey-Calavi</strong>
+                  <span>Gbodjè, face 50 villas · 01 63 63 05 49</span>
+                </div>
+                <div class="campus-item">
+                  <strong>4. Atrokpocodji</strong>
+                  <span>Carrefour Séminaire · 01 63 63 05 68</span>
+                </div>
+                <div class="campus-item">
+                  <strong>5. Porto-Novo</strong>
+                  <span>Quartier Avakpa · 01 63 63 05 51</span>
+                </div>
+                <div class="campus-item">
+                  <strong>6. Bohicon</strong>
+                  <span>Face Lycée Technique · 01 63 63 05 64</span>
+                </div>
+                <div class="campus-item">
+                  <strong>7. Azovè / Aplahoué (2024)</strong>
+                  <span>10e campus · Couffo &amp; Mono · 01 63 63 05 42</span>
+                </div>
+                <div class="campus-item">
+                  <strong>8. Parakou</strong>
+                  <span>Quartier Wansirou · 01 95 96 44 97</span>
+                </div>
+                <div class="campus-item">
+                  <strong>9. Natitingou</strong>
+                  <span>Dépt. Atacora · 01 63 63 05 36</span>
+                </div>
+                <div class="campus-item">
+                  <strong>10. Kandi</strong>
+                  <span>Dépt. Alibori · 01 63 63 05 55</span>
+                </div>
+              </div>
+
+              <div class="campus-photos">
+                <div class="campus-photo-tile">
+                  <img src="./assets/jericho.jpg" alt="Campus Jéricho Cotonou" />
+                  <span>Jéricho · Siège</span>
+                </div>
+                <div class="campus-photo-tile">
+                  <img src="./assets/abomey-calavi.jpg" alt="Campus Abomey-Calavi" />
+                  <span>Abomey-Calavi</span>
+                </div>
+                <div class="campus-photo-tile">
+                  <img src="./assets/parakou.jpg" alt="Campus Parakou" />
+                  <span>Parakou</span>
+                </div>
+                <div class="campus-photo-tile">
+                  <img src="./assets/aplahoue.jpg" alt="Campus Azovè Aplahoué" />
+                  <span>Azovè · 2024</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 7 : INTERNATIONAL & INNOVATION PÉDAGOGIQUE (2/3 BREAK) -->
+        <section class="slide theme-dark" data-slide="7">
+          <header class="slide-header">
+            <div class="header-brand">
+              <div class="logo-badge">
+                <img src="./assets/hecm-logo-officiel.png" alt="Logo HECM" />
+              </div>
+              <span class="header-kicker">06 · International &amp; Innovation</span>
+            </div>
+            <span class="header-section">Mobilité 1‑2‑1 · E‑learning · LACQE</span>
+          </header>
+
+          <div class="slide-body">
+            <h2 class="display-title h2-slide">
+              Ouverture internationale <em>et continuité numérique.</em>
+            </h2>
+
+            <div class="intl-grid">
+              <div class="intl-media">
+                <div class="intl-photo-box">
+                  <img src="./assets/etape-03-mobilite.jpg" alt="Première cohorte HECM 1-2-1 vers la Chine" />
+                  <div class="intl-caption">Cohorte HECM · Université Polytechnique de Shandong (août 2026)</div>
+                </div>
+                <div class="intl-photo-box">
+                  <img src="./assets/e-learning-hecm.jpg" alt="Étudiante sur la plateforme e-learning HECM" />
+                  <div class="intl-caption">Plateforme officielle hecm-elearning.net active depuis avril 2020</div>
+                </div>
+              </div>
+
+              <div class="pillar-stack">
+                <div class="pillar-card">
+                  <h3>Programme international 1‑2‑1 Chine</h3>
+                  <p>1re année à HECM (fondamentaux, chinois, anglais), suivie de 2 années à l’Université Polytechnique de Shandong en robotique et informatique — première cohorte de 6 étudiants partie fin août 2026.</p>
+                </div>
+                <div class="pillar-card">
+                  <h3>E‑learning &amp; suivi AfricaWebStudent</h3>
+                  <p>Cours à distance sur <strong>hecm-elearning.net</strong> depuis le 25 avril 2020 et inscription dématérialisée sur le portail officiel pour les actifs et la diaspora.</p>
+                </div>
+                <div class="pillar-card">
+                  <h3>Laboratoire LACQE &amp; Docteurs permanents</h3>
+                  <p>Laboratoire d’analyses des eaux LACQE inauguré fin 2025 pour les filières scientifiques, adossé à un corps de docteurs permanents recrutés dès 2017.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 8 : TRANSPARENCE TARIFAIRE + CHART.JS -->
+        <section class="slide theme-light" data-slide="8">
+          <header class="slide-header">
+            <div class="header-brand">
+              <div class="logo-badge">
+                <img src="./assets/hecm-logo-officiel.png" alt="Logo HECM" />
+              </div>
+              <span class="header-kicker">07 · Scolarité 2026–2027</span>
+            </div>
+            <span class="header-section">Grille officielle en 3 tranches</span>
+          </header>
+
+          <div class="slide-body">
+            <h2 class="display-title h2-slide">
+              Des frais lisibles et <em>échelonnés en 3 tranches.</em>
+            </h2>
+
+            <div class="chart-split">
+              <div class="chart-box">
+                <div class="chart-box-title">Scolarité annuelle 2026–2027 par cycle (en milliers de F CFA)</div>
+                <div class="chart-wrap">
+                  <canvas id="tuitionChart"></canvas>
+                </div>
+              </div>
+
+              <div class="insight-stack tabular-nums">
+                <div class="insight-card">
+                  <h3>Droits d’inscription transparents</h3>
+                  <p><strong>35 000 F CFA</strong> pour la majorité des filières ; 65 000 F en Hôtellerie, Eau et Analyses Biomédicales ; 85 000 F en Génie Civil &amp; Géomètre Topographe.</p>
+                </div>
+                <div class="insight-card">
+                  <h3>Échéancier uniforme en 3 tranches</h3>
+                  <p><strong>1re tranche</strong> à l’inscription · <strong>2e tranche</strong> le 02 décembre · <strong>3e tranche</strong> le 02 février pour maîtriser le budget familial.</p>
+                </div>
+                <div class="insight-card">
+                  <h3>Licence 1 &amp; 2 dès 365 000 F/an</h3>
+                  <p>365 000 F (tertiaire soir) à 440 000 F (industriel jour) ; L3 dès 640 000 F ; Master 1 &amp; 2 de 914 000 F à 1 164 000 F CFA.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 9 : CALENDRIER DE RENTRÉE 2026–2027 -->
+        <section class="slide theme-dark" data-slide="9">
+          <header class="slide-header">
+            <div class="header-brand">
+              <div class="logo-badge">
+                <img src="./assets/hecm-logo-officiel.png" alt="Logo HECM" />
+              </div>
+              <span class="header-kicker">08 · Calendrier Officiel</span>
+            </div>
+            <span class="header-section">Rentrées académiques 2026–2027</span>
+          </header>
+
+          <div class="slide-body">
+            <h2 class="display-title h2-slide">
+              Des rentrées échelonnées <em>d’août à octobre 2026.</em>
+            </h2>
+            <p class="lead-copy">
+              Toutes les dates clés sont publiées en amont pour les cours du jour, du soir et du e‑learning sur l’ensemble des 10 campus.
+            </p>
+
+            <table class="cal-table tabular-nums">
+              <thead>
+                <tr>
+                  <th>Date officielle</th>
+                  <th>Étape / Public concerné</th>
+                  <th>Modalités</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cal-date-cell">26 &amp; 27 août 2026</td>
+                  <td>Journées pédagogiques (à partir de 08h)</td>
+                  <td>HECM Jéricho · Équipes enseignantes</td>
+                </tr>
+                <tr class="cal-highlight">
+                  <td class="cal-date-cell">Lundi 31 août 2026</td>
+                  <td>Rentrée des 3es années de Licence (L3)</td>
+                  <td>Cours du jour, cours du soir et e‑learning</td>
+                </tr>
+                <tr>
+                  <td class="cal-date-cell">Lundi 14 septembre 2026</td>
+                  <td>Rentrée des 2es années de Licence (L2)</td>
+                  <td>Cours du jour, cours du soir et e‑learning</td>
+                </tr>
+                <tr class="cal-highlight">
+                  <td class="cal-date-cell">Lundi 12 octobre 2026</td>
+                  <td>Rentrée des 1res années de Licence (L1)</td>
+                  <td>Cours du jour, cours du soir et e‑learning</td>
+                </tr>
+                <tr>
+                  <td class="cal-date-cell">Lundi 19 octobre 2026</td>
+                  <td>Rentrée des Masters 2 (M2)</td>
+                  <td>Cours du soir et e‑learning</td>
+                </tr>
+                <tr>
+                  <td class="cal-date-cell">Samedi 24 octobre 2026</td>
+                  <td>Soirée de l’Excellence HECM</td>
+                  <td>Cérémonie officielle et remise des distinctions</td>
+                </tr>
+                <tr class="cal-highlight">
+                  <td class="cal-date-cell">Lundi 26 octobre 2026</td>
+                  <td>Rentrée des Masters 1 (M1)</td>
+                  <td>Cours du soir et e‑learning</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SLIDE 10 : CLÔTURE & ACTION -->
+        <section class="slide theme-dark" data-slide="10">
+          <img class="s10-bg" src="./assets/etape-04-carriere.jpg" alt="Lauréats HECM" />
+          <div class="s10-scrim"></div>
+
+          <header class="slide-header">
+            <div class="header-brand">
+              <div class="logo-badge">
+                <img src="./assets/hecm-logo-officiel.png" alt="Logo HECM" />
+              </div>
+              <span class="header-kicker">09 · Admissions &amp; Contact</span>
+            </div>
+            <span class="header-section">Rejoindre HECM — École Leader</span>
+          </header>
+
+          <div class="slide-body">
+            <div class="closing-grid">
+              <div>
+                <h2 class="display-title s1-hero-title">
+                  Votre parcours
+                  <em>commence ici.</em>
+                </h2>
+                <p class="s1-motto">
+                  Préparez votre dossier (2 photos d’identité, extrait d’acte de naissance légalisé, diplômes et relevés légalisés) et déposez votre candidature en ligne ou sur le campus le plus proche.
+                </p>
+              </div>
+
+              <div class="cta-box">
+                <h3>Siège &amp; Inscriptions 2026–2027</h3>
+                <div class="cta-details">
+                  <div><strong>Siège :</strong> Vons ORCA Deco Jéricho, 01 BP 3842 Cotonou</div>
+                  <div><strong>Téléphone :</strong> +229 01 95 42 41 71 / +229 01 21 32 48 89</div>
+                  <div><strong>Courriel :</strong> contact@hecm-afrique.net</div>
+                  <div><strong>Portail :</strong> hecm.inscription.africawebstudent.net</div>
+                  <div><strong>E‑learning :</strong> www.hecm-elearning.net</div>
+                </div>
+                <a
+                  class="cta-primary"
+                  href="https://hecm.inscription.africawebstudent.net/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ouvrir le portail d’inscription
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Contrôles de navigation -->
+    <nav class="nav-controls" aria-label="Navigation des diapositives">
+      <button class="nav-btn" type="button" id="prevBtn" aria-label="Diapositive précédente">←</button>
+      <span class="slide-counter tabular-nums">
+        <span id="current">1</span> / <span id="total">10</span>
+      </span>
+      <button class="nav-btn" type="button" id="nextBtn" aria-label="Diapositive suivante">→</button>
+    </nav>
+
+    <script>
+      // Gestion de la navigation clavier, clic et ancre URL (#slide-N)
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const currentEl = document.getElementById('current');
+      const totalEl = document.getElementById('total');
+      const progressBar = document.getElementById('progressBar');
+      totalEl.textContent = String(total);
+
+      let current = 1;
+
+      function parseInitialSlide() {
+        const match = window.location.hash.match(/slide-(\d+)/i);
+        if (match) {
+          const num = parseInt(match[1], 10);
+          if (num >= 1 && num <= total) return num;
+        }
+        return 1;
+      }
+
+      function showSlide(n) {
+        if (n < 1) n = 1;
+        if (n > total) n = total;
+        current = n;
+        slides.forEach((slide, idx) => {
+          slide.classList.toggle('active', idx === n - 1);
+        });
+        currentEl.textContent = String(n);
+        progressBar.style.width = ((n / total) * 100).toFixed(2) + '%';
+        if (window.location.hash !== '#slide-' + n) {
+          history.replaceState(null, '', '#slide-' + n);
+        }
+      }
+
+      function nextSlide() { showSlide(current + 1); }
+      function prevSlide() { showSlide(current - 1); }
+
+      document.getElementById('prevBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        prevSlide();
+      });
+      document.getElementById('nextBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        nextSlide();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          prevSlide();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          showSlide(1);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          showSlide(total);
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-controls') && !e.target.closest('a') && !e.target.closest('canvas')) {
+          nextSlide();
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        showSlide(parseInitialSlide());
+      });
+
+      // Initialisation des graphiques Chart.js avec les données officielles HECM
+      function initCharts() {
+        if (typeof Chart === 'undefined') return;
+
+        Chart.defaults.font.family = "'IBM Plex Sans', system-ui, sans-serif";
+        Chart.defaults.color = '#14181A';
+
+        // Graphique 1 : Répartition des 40 filières officielles
+        const filieresCtx = document.getElementById('filieresChart');
+        if (filieresCtx) {
+          new Chart(filieresCtx, {
+            type: 'bar',
+            data: {
+              labels: ['Licences Tertiaires', 'Licences Industrielles', 'Spécialités Master'],
+              datasets: [
+                {
+                  label: 'Nombre de filières',
+                  data: [14, 11, 15],
+                  backgroundColor: ['#00743A', '#00A54F', '#0B2A1C'],
+                  borderRadius: 6,
+                  barThickness: 42,
+                },
+              ],
+            },
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: {
+                    label: (ctx) => ctx.parsed.x + ' filières accréditées',
+                  },
+                },
+              },
+              scales: {
+                x: {
+                  beginAtZero: true,
+                  max: 18,
+                  grid: { color: 'rgba(11, 42, 28, 0.08)' },
+                  ticks: { stepSize: 3, color: '#4A524E', font: { size: 13 } },
+                },
+                y: {
+                  grid: { display: false },
+                  ticks: { color: '#0B2A1C', font: { size: 14, weight: '600' } },
+                },
+              },
+            },
+          });
+        }
+
+        // Graphique 2 : Décomposition en 3 tranches de la scolarité 2026–2027 (milliers F CFA)
+        const tuitionCtx = document.getElementById('tuitionChart');
+        if (tuitionCtx) {
+          new Chart(tuitionCtx, {
+            type: 'bar',
+            data: {
+              labels: [
+                'L1/L2 Tert. Soir',
+                'L1/L2 Ind. Jour',
+                'L3 Tert. Nouveau',
+                'Master 1 Nouveau',
+                'Master 2 Nouveau',
+              ],
+              datasets: [
+                {
+                  label: 'Tranche 1 (Inscription)',
+                  data: [164, 200, 320, 404, 484],
+                  backgroundColor: '#0B2A1C',
+                  borderRadius: 3,
+                },
+                {
+                  label: 'Tranche 2 (02 déc.)',
+                  data: [140, 160, 250, 300, 400],
+                  backgroundColor: '#00743A',
+                  borderRadius: 3,
+                },
+                {
+                  label: 'Tranche 3 (02 fév.)',
+                  data: [61, 80, 170, 260, 280],
+                  backgroundColor: '#00A54F',
+                  borderRadius: 3,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  position: 'bottom',
+                  labels: { boxWidth: 14, padding: 14, font: { size: 12 } },
+                },
+                tooltip: {
+                  callbacks: {
+                    label: (ctx) => ctx.dataset.label + ' : ' + ctx.parsed.y + ' 000 F CFA',
+                  },
+                },
+              },
+              scales: {
+                x: {
+                  stacked: true,
+                  grid: { display: false },
+                  ticks: { color: '#0B2A1C', font: { size: 12, weight: '600' } },
+                },
+                y: {
+                  stacked: true,
+                  beginAtZero: true,
+                  grid: { color: 'rgba(11, 42, 28, 0.08)' },
+                  ticks: {
+                    color: '#4A524E',
+                    font: { size: 12 },
+                    callback: (v) => v + ' k',
+                  },
+                },
+              },
+            },
+          });
+        }
+      }
+
+      initCharts();
+      showSlide(parseInitialSlide());
+    </script>
+  </body>
+</html>
