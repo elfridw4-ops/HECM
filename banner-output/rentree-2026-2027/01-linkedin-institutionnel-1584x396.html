@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1584, initial-scale=1.0" />
+    <title>HECM — Bannière LinkedIn (1584×396)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        --nuit: #0B2A1C;
+        --foret: #00552B;
+        --palmier: #00743A;
+        --vert: #00A54F;
+        --brique: #B5121B;
+        --ivoire: #F6F3EC;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1584px;
+        height: 396px;
+        overflow: hidden;
+        background: var(--nuit);
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+        color: var(--ivoire);
+        -webkit-font-smoothing: antialiased;
+      }
+      .canvas {
+        position: relative;
+        width: 1584px;
+        height: 396px;
+        overflow: hidden;
+        background: var(--nuit);
+      }
+      /* Photographie panoramique du campus positionnée à droite */
+      .bg-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 82% 48%;
+      }
+      /* Voile directionnel garantissant la lisibilité éditoriale à gauche */
+      .scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          #0B2A1C 0%,
+          rgba(11, 42, 28, 0.98) 40%,
+          rgba(11, 42, 28, 0.90) 54%,
+          rgba(11, 42, 28, 0.34) 72%,
+          rgba(11, 42, 28, 0.14) 100%
+        );
+      }
+      .scrim-vertical {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(11, 42, 28, 0.35) 0%,
+          rgba(11, 42, 28, 0) 24%,
+          rgba(11, 42, 28, 0) 72%,
+          rgba(11, 42, 28, 0.72) 100%
+        );
+      }
+      /* Filet géométrique discret supérieur */
+      .top-rule {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--vert) 0%, var(--palmier) 60%, var(--brique) 100%);
+      }
+      /* Zone centrale protégée décalée à gauche-haut (hors zone avatar LinkedIn bas-gauche) */
+      .safe-content {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        padding: 44px 72px 44px 236px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 48px;
+      }
+      .copy-block {
+        max-width: 790px;
+      }
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .logo-box {
+        background: #ffffff;
+        padding: 5px 9px;
+        border-radius: 5px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      }
+      .logo-box img {
+        height: 100%;
+        width: auto;
+        object-fit: contain;
+      }
+      .kicker {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #79E9A8;
+      }
+      .headline {
+        font-family: 'EB Garamond', Georgia, serif;
+        font-weight: 600;
+        font-size: 52px;
+        line-height: 1.04;
+        letter-spacing: -0.015em;
+        color: var(--ivoire);
+      }
+      .headline em {
+        font-style: italic;
+        color: #ffffff;
+      }
+      .meta-line {
+        margin-top: 16px;
+        font-size: 17px;
+        font-weight: 500;
+        color: rgba(246, 243, 236, 0.88);
+        letter-spacing: 0.01em;
+      }
+      .meta-line span.sep {
+        margin: 0 10px;
+        color: var(--vert);
+        font-weight: 700;
+      }
+      /* Action unique positionnée en bas à droite */
+      .cta-zone {
+        align-self: flex-end;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+      }
+      .cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 48px;
+        padding: 0 26px;
+        background: var(--brique);
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 5px;
+        letter-spacing: 0.01em;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+        white-space: nowrap;
+      }
+      .cta-url {
+        font-size: 14px;
+        font-weight: 500;
+        color: rgba(246, 243, 236, 0.86);
+        background: rgba(11, 42, 28, 0.72);
+        padding: 4px 10px;
+        border-radius: 4px;
+        border: 1px solid rgba(246, 243, 236, 0.22);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <img
+        class="bg-photo"
+        src="./assets/hero-desktop-hecm.jpg"
+        alt="Façade moderne du campus HECM"
+      />
+      <div class="scrim"></div>
+      <div class="scrim-vertical"></div>
+      <div class="top-rule"></div>
+
+      <div class="safe-content">
+        <div class="copy-block">
+          <div class="brand-row">
+            <div class="logo-box">
+              <img src="./assets/hecm-logo-officiel.png" alt="Logo officiel HECM" />
+            </div>
+            <div class="kicker">École Leader · Fondée en 1999</div>
+          </div>
+
+          <h1 class="headline">
+            Commencez ici. <em>Continuez partout.</em>
+          </h1>
+
+          <p class="meta-line">
+            25 Licences &amp; 15 Masters<span class="sep">·</span>10 campus au Bénin<span class="sep">·</span>50 000+ anciens formés
+          </p>
+        </div>
+
+        <div class="cta-zone">
+          <div class="cta-url">hecm-afrique.net</div>
+          <div class="cta-btn">Admissions 2026–2027</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1200, initial-scale=1.0" />
+    <title>HECM — Bannière Display & OpenGraph (1200×628)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        --nuit: #0B2A1C;
+        --foret: #00552B;
+        --palmier: #00743A;
+        --vert: #00A54F;
+        --brique: #B5121B;
+        --ivoire: #F6F3EC;
+        --encre: #14181A;
+        --ardoise: #4A524E;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1200px;
+        height: 628px;
+        overflow: hidden;
+        background: var(--ivoire);
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+        color: var(--encre);
+        -webkit-font-smoothing: antialiased;
+      }
+      .canvas {
+        position: relative;
+        width: 1200px;
+        height: 628px;
+        display: grid;
+        grid-template-columns: 680px 520px;
+        background: var(--ivoire);
+        overflow: hidden;
+      }
+      /* Panneau éditorial clair (texte < 20% selon bonnes pratiques Meta Ads) */
+      .left-col {
+        position: relative;
+        padding: 58px 56px 58px 72px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .left-col::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: var(--palmier);
+      }
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .brand-row img {
+        height: 46px;
+        width: auto;
+        object-fit: contain;
+      }
+      .kicker {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--palmier);
+      }
+      .headline {
+        font-family: 'EB Garamond', Georgia, serif;
+        font-weight: 600;
+        font-size: 64px;
+        line-height: 1.04;
+        letter-spacing: -0.02em;
+        color: var(--nuit);
+      }
+      .headline em {
+        font-style: italic;
+        color: var(--palmier);
+        display: block;
+      }
+      .desc {
+        margin-top: 18px;
+        font-size: 20px;
+        line-height: 1.48;
+        color: var(--ardoise);
+        max-width: 510px;
+      }
+      .bottom-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: 22px;
+        border-top: 1px solid rgba(11, 42, 28, 0.14);
+      }
+      .meta-text {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--nuit);
+      }
+      .cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 52px;
+        padding: 0 28px;
+        background: var(--brique);
+        color: #ffffff;
+        font-size: 17px;
+        font-weight: 600;
+        border-radius: 5px;
+        white-space: nowrap;
+      }
+      /* Panneau visuel droit avec géométrie diagonale émeraude */
+      .right-col {
+        position: relative;
+        height: 628px;
+        background: var(--nuit);
+        overflow: hidden;
+      }
+      .right-col img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 62% 52%;
+      }
+      .diag-edge {
+        position: absolute;
+        top: 0;
+        left: -1px;
+        bottom: 0;
+        width: 64px;
+        background: var(--ivoire);
+        clip-path: polygon(0 0, 100% 0, 0 100%);
+        z-index: 2;
+      }
+      .photo-tint {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(11, 42, 28, 0.10) 0%,
+          rgba(11, 42, 28, 0.14) 55%,
+          rgba(11, 42, 28, 0.92) 100%
+        );
+      }
+      .badge-corner {
+        position: absolute;
+        right: 36px;
+        bottom: 36px;
+        z-index: 3;
+        text-align: right;
+      }
+      .badge-corner .num {
+        font-family: 'EB Garamond', Georgia, serif;
+        font-size: 56px;
+        line-height: 0.95;
+        color: #ffffff;
+      }
+      .badge-corner .sub {
+        margin-top: 4px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #79E9A8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="left-col">
+        <div class="brand-row">
+          <img src="./assets/hecm-logo-officiel.png" alt="Logo HECM" />
+          <div class="kicker">École Leader · Depuis 1999</div>
+        </div>
+
+        <div>
+          <h1 class="headline">
+            40 filières <em>orientées emploi.</em>
+          </h1>
+          <p class="desc">
+            25 Licences professionnelles, 15 Masters, centre de test ICDL et mobilité 1‑2‑1 Chine sur 10 campus au Bénin.
+          </p>
+        </div>
+
+        <div class="bottom-bar">
+          <div class="meta-text">hecm-afrique.net · Jour, soir &amp; e‑learning</div>
+          <div class="cta-btn">Découvrir les filières</div>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="diag-edge"></div>
+        <img src="./assets/hero-desktop-hecm.jpg" alt="Façade architecturale HECM" />
+        <div class="photo-tint"></div>
+        <div class="badge-corner">
+          <div class="num">50 000+</div>
+          <div class="sub">Apprenants formés</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

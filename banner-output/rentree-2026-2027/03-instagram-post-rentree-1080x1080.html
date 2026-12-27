@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, initial-scale=1.0" />
+    <title>HECM — Post Carré Rentrée (1080×1080)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        --nuit: #0B2A1C;
+        --foret: #00552B;
+        --palmier: #00743A;
+        --vert: #00A54F;
+        --brique: #B5121B;
+        --ivoire: #F6F3EC;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--nuit);
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+        color: var(--ivoire);
+        -webkit-font-smoothing: antialiased;
+      }
+      .canvas {
+        position: relative;
+        width: 1080px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--nuit);
+      }
+      /* Photographie pleine largeur avec cadrage éditorial sur les lauréats */
+      .photo-wrap {
+        position: absolute;
+        inset: 0;
+      }
+      .photo-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 62% 10%;
+      }
+      .scrim-main {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(11, 42, 28, 0.76) 0%,
+          rgba(11, 42, 28, 0.14) 24%,
+          rgba(11, 42, 28, 0.42) 44%,
+          rgba(11, 42, 28, 0.94) 64%,
+          #0B2A1C 80%
+        );
+      }
+      /* Cadre de marge intérieure respectant la zone de sécurité de 80% */
+      .safe-frame {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        padding: 72px 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo-card {
+        background: #ffffff;
+        padding: 8px 14px;
+        border-radius: 6px;
+        height: 58px;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      }
+      .logo-card img {
+        height: 100%;
+        width: auto;
+        object-fit: contain;
+      }
+      .year-label {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ivoire);
+        background: rgba(11, 42, 28, 0.78);
+        padding: 10px 18px;
+        border: 1px solid rgba(246, 243, 236, 0.28);
+        border-radius: 4px;
+      }
+      .bottom-block {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .kicker {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #79E9A8;
+      }
+      .headline {
+        font-family: 'EB Garamond', Georgia, serif;
+        font-weight: 600;
+        font-size: 76px;
+        line-height: 1.02;
+        letter-spacing: -0.015em;
+        color: var(--ivoire);
+        max-width: 880px;
+      }
+      .headline em {
+        font-style: italic;
+        color: #ffffff;
+        display: block;
+      }
+      /* Ligne de chiffres vérifiés sans encadrés pilules */
+      .facts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid rgba(246, 243, 236, 0.22);
+        border-bottom: 1px solid rgba(246, 243, 236, 0.22);
+        padding: 18px 0;
+        gap: 20px;
+      }
+      .fact-item .val {
+        font-family: 'EB Garamond', Georgia, serif;
+        font-size: 40px;
+        line-height: 1;
+        color: #ffffff;
+        font-variant-numeric: tabular-nums;
+      }
+      .fact-item .lbl {
+        margin-top: 6px;
+        font-size: 16px;
+        color: rgba(246, 243, 236, 0.84);
+      }
+      .footer-cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .tagline-text {
+        font-size: 17px;
+        font-weight: 500;
+        color: rgba(246, 243, 236, 0.88);
+      }
+      .cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 58px;
+        padding: 0 34px;
+        background: var(--brique);
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: 600;
+        border-radius: 6px;
+        white-space: nowrap;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="photo-wrap">
+        <img src="./assets/etape-04-carriere.jpg" alt="Remise officielle de distinctions académiques HECM" />
+        <div class="scrim-main"></div>
+      </div>
+
+      <div class="safe-frame">
+        <div class="top-bar">
+          <div class="logo-card">
+            <img src="./assets/hecm-logo-officiel.png" alt="Logo officiel HECM" />
+          </div>
+          <div class="year-label">Rentrée 2026–2027</div>
+        </div>
+
+        <div class="bottom-block">
+          <div class="kicker">Bénin · Depuis 1999</div>
+
+          <h1 class="headline">
+            Commencez ici.<em>Continuez partout.</em>
+          </h1>
+
+          <div class="facts-grid">
+            <div class="fact-item">
+              <div class="val">40</div>
+              <div class="lbl">25 Licences &amp; 15 Masters</div>
+            </div>
+            <div class="fact-item">
+              <div class="val">10</div>
+              <div class="lbl">Campus officiels au Bénin</div>
+            </div>
+            <div class="fact-item">
+              <div class="val">35 000 F</div>
+              <div class="lbl">Droit d’inscription dès</div>
+            </div>
+          </div>
+
+          <div class="footer-cta">
+            <div class="tagline-text">Inscription en ligne · hecm-afrique.net</div>
+            <div class="cta-btn">S’inscrire maintenant</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

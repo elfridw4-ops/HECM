@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=2560, initial-scale=1.0" />
+    <title>HECM — Bannière Chaîne YouTube (2560×1440)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        --nuit: #0B2A1C;
+        --foret: #00552B;
+        --palmier: #00743A;
+        --vert: #00A54F;
+        --brique: #B5121B;
+        --ivoire: #F6F3EC;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 2560px;
+        height: 1440px;
+        overflow: hidden;
+        background: var(--nuit);
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+        color: var(--ivoire);
+        -webkit-font-smoothing: antialiased;
+      }
+      .canvas {
+        position: relative;
+        width: 2560px;
+        height: 1440px;
+        overflow: hidden;
+        background: var(--nuit);
+      }
+      /* Toile atmosphérique étendue pour affichage TV (2560×1440) */
+      .tv-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 68% 52%;
+        opacity: 0.52;
+        filter: saturate(0.98) contrast(1.06);
+      }
+      .tv-gradient {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 72% 54% at 50% 50%,
+          rgba(11, 42, 28, 0.84) 0%,
+          rgba(11, 42, 28, 0.90) 55%,
+          #071C12 100%
+        );
+      }
+      /* Grille architecturale discrète sur toute la largeur TV */
+      .grid-overlay {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(246, 243, 236, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(246, 243, 236, 0.04) 1px, transparent 1px);
+        background-size: 96px 96px;
+      }
+      /* Zone stricte de sécurité YouTube 1546 × 423px centrée (visible mobile + desktop) */
+      .safe-area {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 1546px;
+        height: 423px;
+        padding: 36px 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 48px;
+        border-top: 1px solid rgba(246, 243, 236, 0.16);
+        border-bottom: 1px solid rgba(246, 243, 236, 0.16);
+        background: rgba(11, 42, 28, 0.56);
+      }
+      .safe-left {
+        display: flex;
+        align-items: center;
+        gap: 44px;
+      }
+      .logo-seal {
+        background: #ffffff;
+        padding: 16px 24px;
+        border-radius: 10px;
+        height: 124px;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+        flex-shrink: 0;
+      }
+      .logo-seal img {
+        height: 100%;
+        width: auto;
+        object-fit: contain;
+      }
+      .kicker {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #79E9A8;
+        margin-bottom: 10px;
+      }
+      .headline {
+        font-family: 'EB Garamond', Georgia, serif;
+        font-weight: 600;
+        font-size: 58px;
+        line-height: 1.05;
+        letter-spacing: -0.015em;
+        color: var(--ivoire);
+      }
+      .headline em {
+        font-style: italic;
+        color: #ffffff;
+        display: block;
+        white-space: nowrap;
+      }
+      .motto {
+        margin-top: 14px;
+        font-size: 20px;
+        font-weight: 400;
+        color: rgba(246, 243, 236, 0.88);
+      }
+      .safe-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 16px;
+        flex-shrink: 0;
+      }
+      .stats-stack {
+        text-align: right;
+        font-size: 19px;
+        font-weight: 500;
+        line-height: 1.55;
+        color: rgba(246, 243, 236, 0.9);
+      }
+      .cta-tag {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 54px;
+        padding: 0 28px;
+        background: var(--brique);
+        color: #ffffff;
+        font-size: 19px;
+        font-weight: 600;
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <img class="tv-bg" src="./assets/hero-desktop-hecm.jpg" alt="Façade HECM" />
+      <div class="tv-gradient"></div>
+      <div class="grid-overlay"></div>
+
+      <div class="safe-area">
+        <div class="safe-left">
+          <div class="logo-seal">
+            <img src="./assets/hecm-logo-officiel.png" alt="Logo officiel HECM" />
+          </div>
+          <div>
+            <div class="kicker">Chaîne officielle · Fondée en 1999</div>
+            <h1 class="headline">
+              HECM — École Leader
+              <em>Commencez ici. Continuez partout.</em>
+            </h1>
+            <p class="motto">
+              « Le travail transforme l’excellence en habitude »
+            </p>
+          </div>
+        </div>
+
+        <div class="safe-right">
+          <div class="stats-stack">
+            10 campus au Bénin<br />
+            25 Licences &amp; 15 Masters<br />
+            E‑learning · Mobilité 1‑2‑1
+          </div>
+          <div class="cta-tag">hecm-afrique.net</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

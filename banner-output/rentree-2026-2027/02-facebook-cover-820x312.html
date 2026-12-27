@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=820, initial-scale=1.0" />
+    <title>HECM — Couverture Facebook (820×312)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        --nuit: #0B2A1C;
+        --foret: #00552B;
+        --palmier: #00743A;
+        --vert: #00A54F;
+        --brique: #B5121B;
+        --ivoire: #F6F3EC;
+        --encre: #14181A;
+        --ardoise: #4A524E;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 820px;
+        height: 312px;
+        overflow: hidden;
+        background: var(--ivoire);
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+        color: var(--encre);
+        -webkit-font-smoothing: antialiased;
+      }
+      .canvas {
+        position: relative;
+        width: 820px;
+        height: 312px;
+        display: grid;
+        grid-template-columns: 492px 328px;
+        overflow: hidden;
+        background: var(--ivoire);
+      }
+      /* Filet supérieur continu */
+      .canvas::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--foret);
+        z-index: 5;
+      }
+      /* Panneau éditorial gauche sur fond ivoire institutionnel */
+      .left-panel {
+        position: relative;
+        padding: 28px 34px 28px 46px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-right: 1px solid rgba(11, 42, 28, 0.12);
+      }
+      .top-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo-img {
+        height: 32px;
+        width: auto;
+        object-fit: contain;
+      }
+      .brand-meta {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--palmier);
+      }
+      .headline {
+        font-family: 'EB Garamond', Georgia, serif;
+        font-weight: 600;
+        font-size: 38px;
+        line-height: 1.04;
+        letter-spacing: -0.015em;
+        color: var(--nuit);
+      }
+      .headline em {
+        font-style: italic;
+        color: var(--palmier);
+        display: block;
+      }
+      .subline {
+        margin-top: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ardoise);
+      }
+      .subline span.sep {
+        margin: 0 7px;
+        color: var(--palmier);
+        font-weight: 700;
+      }
+      .bottom-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .contact-note {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--nuit);
+      }
+      .cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 44px;
+        padding: 0 18px;
+        background: var(--brique);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 4px;
+        white-space: nowrap;
+      }
+      /* Panneau photographique droit */
+      .right-panel {
+        position: relative;
+        height: 312px;
+        overflow: hidden;
+        background: var(--nuit);
+      }
+      .right-panel img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 42%;
+      }
+      .photo-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(11, 42, 28, 0.08) 0%,
+          rgba(11, 42, 28, 0.12) 60%,
+          rgba(11, 42, 28, 0.78) 100%
+        );
+      }
+      .photo-caption {
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        bottom: 16px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ivoire);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="left-panel">
+        <div class="top-brand">
+          <img class="logo-img" src="./assets/hecm-logo-officiel.png" alt="HECM — École Leader" />
+          <div class="brand-meta">Rentrée 2026–2027</div>
+        </div>
+
+        <div>
+          <h1 class="headline">
+            40 filières.
+            <em>10 campus au Bénin.</em>
+          </h1>
+          <p class="subline">
+            Licence<span class="sep">·</span>Master<span class="sep">·</span>E‑learning<span class="sep">·</span>Mobilité 1‑2‑1
+          </p>
+        </div>
+
+        <div class="bottom-row">
+          <div class="contact-note">+229 01 95 42 41 71 · hecm-afrique.net</div>
+          <div class="cta-btn">S’inscrire en ligne</div>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <img src="./assets/abomey-calavi.jpg" alt="Campus HECM Abomey-Calavi" />
+        <div class="photo-overlay"></div>
+        <div class="photo-caption">De Cotonou à Kandi · Depuis 1999</div>
+      </div>
+    </div>
+  </body>
+</html>

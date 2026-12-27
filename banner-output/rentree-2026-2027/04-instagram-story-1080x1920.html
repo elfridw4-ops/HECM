@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, initial-scale=1.0" />
+    <title>HECM — Story & Statut Vertical (1080×1920)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        --nuit: #0B2A1C;
+        --foret: #00552B;
+        --palmier: #00743A;
+        --vert: #00A54F;
+        --brique: #B5121B;
+        --ivoire: #F6F3EC;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--nuit);
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+        color: var(--ivoire);
+        -webkit-font-smoothing: antialiased;
+      }
+      .canvas {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--nuit);
+      }
+      .top-photo {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 980px;
+        overflow: hidden;
+      }
+      .top-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+      }
+      .top-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(11, 42, 28, 0.56) 0%,
+          rgba(11, 42, 28, 0.08) 28%,
+          rgba(11, 42, 28, 0.45) 68%,
+          #0B2A1C 96%
+        );
+      }
+      /* Zone centrale utile respectant les marges UI Stories (220px haut, 240px bas) */
+      .safe-zone {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        padding: 210px 88px 230px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .brand-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo-seal {
+        background: #ffffff;
+        padding: 10px 18px;
+        border-radius: 8px;
+        height: 70px;
+        display: inline-flex;
+        align-items: center;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.34);
+      }
+      .logo-seal img {
+        height: 100%;
+        width: auto;
+        object-fit: contain;
+      }
+      .campus-tag {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ivoire);
+        background: rgba(11, 42, 28, 0.78);
+        padding: 12px 20px;
+        border: 1px solid rgba(246, 243, 236, 0.28);
+        border-radius: 6px;
+      }
+      .lower-stage {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      .kicker {
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #79E9A8;
+      }
+      .headline {
+        font-family: 'EB Garamond', Georgia, serif;
+        font-weight: 600;
+        font-size: 92px;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        color: var(--ivoire);
+      }
+      .headline em {
+        font-style: italic;
+        color: #ffffff;
+        display: block;
+      }
+      .subtitle {
+        font-size: 28px;
+        line-height: 1.45;
+        color: rgba(246, 243, 236, 0.9);
+      }
+      /* Carte calendrier verre dépoli pour les dates officielles 2026-2027 */
+      .calendar-card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(246, 243, 236, 0.20);
+        border-radius: 12px;
+        padding: 30px 32px;
+        backdrop-filter: blur(12px);
+      }
+      .cal-title {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #79E9A8;
+        margin-bottom: 18px;
+      }
+      .cal-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 28px;
+      }
+      .cal-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(246, 243, 236, 0.14);
+        padding-bottom: 10px;
+      }
+      .cal-cycle {
+        font-family: 'EB Garamond', Georgia, serif;
+        font-size: 34px;
+        font-weight: 600;
+        color: #ffffff;
+      }
+      .cal-date {
+        font-size: 22px;
+        font-weight: 500;
+        color: rgba(246, 243, 236, 0.9);
+        font-variant-numeric: tabular-nums;
+      }
+      .cta-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: 8px;
+      }
+      .phone-info {
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--ivoire);
+      }
+      .cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 68px;
+        padding: 0 38px;
+        background: var(--brique);
+        color: #ffffff;
+        font-size: 24px;
+        font-weight: 600;
+        border-radius: 8px;
+        white-space: nowrap;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="top-photo">
+        <img src="./assets/hero-mobile-hecm.jpg" alt="Façade officielle du campus HECM" />
+        <div class="top-scrim"></div>
+      </div>
+
+      <div class="safe-zone">
+        <div class="brand-header">
+          <div class="logo-seal">
+            <img src="./assets/hecm-logo-officiel.png" alt="HECM — École Leader" />
+          </div>
+          <div class="campus-tag">10 Campus · Bénin</div>
+        </div>
+
+        <div class="lower-stage">
+          <div>
+            <div class="kicker">Admissions 2026–2027</div>
+            <h1 class="headline">
+              Votre parcours <em>commence ici.</em>
+            </h1>
+            <p class="subtitle" style="margin-top: 18px;">
+              25 Licences · 15 Masters · E‑learning · Mobilité 1‑2‑1 Chine
+            </p>
+          </div>
+
+          <div class="calendar-card">
+            <div class="cal-title">Calendrier des rentrées 2026</div>
+            <div class="cal-grid">
+              <div class="cal-row">
+                <span class="cal-cycle">Licence 3</span>
+                <span class="cal-date">31 août</span>
+              </div>
+              <div class="cal-row">
+                <span class="cal-cycle">Licence 2</span>
+                <span class="cal-date">14 sept.</span>
+              </div>
+              <div class="cal-row">
+                <span class="cal-cycle">Licence 1</span>
+                <span class="cal-date">12 oct.</span>
+              </div>
+              <div class="cal-row">
+                <span class="cal-cycle">Master 1 &amp; 2</span>
+                <span class="cal-date">19–26 oct.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cta-footer">
+            <div class="phone-info">+229 01 95 42 41 71</div>
+            <div class="cta-btn">hecm-afrique.net</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
