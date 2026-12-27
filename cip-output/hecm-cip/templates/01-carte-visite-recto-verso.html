@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1200, initial-scale=1.0" />
+    <title>HECM CIP — Carte de visite Recto / Verso (85×55 mm)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        --nuit: #0B2A1C;
+        --foret: #00552B;
+        --palmier: #00743A;
+        --vert: #00A54F;
+        --brique: #B5121B;
+        --ivoire: #F6F3EC;
+        --encre: #14181A;
+        --ardoise: #4A524E;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1200px;
+        height: 760px;
+        overflow: hidden;
+        background: #EAE5DA;
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+        color: var(--encre);
+        -webkit-font-smoothing: antialiased;
+      }
+      .stage {
+        width: 1200px;
+        height: 760px;
+        padding: 56px 64px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .stage-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(11, 42, 28, 0.14);
+        padding-bottom: 14px;
+      }
+      .stage-header h1 {
+        font-family: 'EB Garamond', Georgia, serif;
+        font-size: 34px;
+        font-weight: 600;
+        color: var(--nuit);
+      }
+      .stage-header span {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--palmier);
+      }
+      .cards-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 44px;
+        align-items: center;
+      }
+      .card-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .card-label {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ardoise);
+      }
+      /* Format exact 85×55 mm mis à l’échelle 510×330 px */
+      .biz-card {
+        width: 510px;
+        height: 330px;
+        border-radius: 8px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 22px 46px rgba(11, 42, 28, 0.16);
+      }
+      /* RECTO : Fond Ivoire institutionnel */
+      .card-front {
+        background: var(--ivoire);
+        padding: 32px 34px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border: 1px solid rgba(11, 42, 28, 0.12);
+      }
+      .card-front::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(90deg, var(--palmier) 0%, var(--vert) 72%, var(--brique) 100%);
+      }
+      .front-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+      .front-top img {
+        height: 44px;
+        width: auto;
+      }
+      .front-dept {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--palmier);
+        text-align: right;
+      }
+      .person-name {
+        font-family: 'EB Garamond', Georgia, serif;
+        font-size: 30px;
+        font-weight: 600;
+        color: var(--nuit);
+        line-height: 1.08;
+      }
+      .person-role {
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--brique);
+        margin-top: 3px;
+      }
+      .front-contacts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 14px;
+        font-size: 12px;
+        color: var(--ardoise);
+        padding-top: 14px;
+        border-top: 1px solid rgba(11, 42, 28, 0.14);
+      }
+      .front-contacts strong {
+        color: var(--nuit);
+        font-weight: 600;
+      }
+      /* VERSO : Fond Nuit émeraude */
+      .card-back {
+        background: var(--nuit);
+        color: var(--ivoire);
+        padding: 36px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .back-pattern {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(246, 243, 236, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(246, 243, 236, 0.04) 1px, transparent 1px);
+        background-size: 42px 42px;
+      }
+      .back-top {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo-pill {
+        background: #ffffff;
+        padding: 6px 12px;
+        border-radius: 5px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+      }
+      .logo-pill img {
+        height: 100%;
+        width: auto;
+      }
+      .back-year {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #79E9A8;
+      }
+      .back-motto {
+        position: relative;
+        z-index: 2;
+        font-family: 'EB Garamond', Georgia, serif;
+        font-size: 28px;
+        font-style: italic;
+        line-height: 1.15;
+        color: #ffffff;
+      }
+      .back-footer {
+        position: relative;
+        z-index: 2;
+        padding-top: 14px;
+        border-top: 1px solid rgba(246, 243, 236, 0.18);
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: rgba(246, 243, 236, 0.85);
+      }
+      .specs-bar {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        color: var(--ardoise);
+        border-top: 1px solid rgba(11, 42, 28, 0.14);
+        padding-top: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="stage-header">
+        <h1>Carte de visite institutionnelle — Recto &amp; Verso</h1>
+        <span>Format 85 × 55 mm · Papier coton mat 350 g/m²</span>
+      </div>
+
+      <div class="cards-row">
+        <div class="card-wrap">
+          <div class="card-label">Recto · Coordonnées &amp; Fonction</div>
+          <div class="biz-card card-front">
+            <div class="front-top">
+              <img src="../assets/hecm-logo-officiel.png" alt="Logo HECM" />
+              <div class="front-dept">Direction des Admissions<br />&amp; Partenariats</div>
+            </div>
+
+            <div>
+              <div class="person-name">Direction Générale</div>
+              <div class="person-role">Haute École de Commerce et de Management</div>
+            </div>
+
+            <div class="front-contacts">
+              <div><strong>Tél :</strong> +229 01 95 42 41 71</div>
+              <div><strong>Web :</strong> hecm-afrique.net</div>
+              <div><strong>Email :</strong> contact@hecm-afrique.net</div>
+              <div><strong>Siège :</strong> Jéricho · 01 BP 3842 Cotonou</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-wrap">
+          <div class="card-label">Verso · Sceau &amp; Devise officielle</div>
+          <div class="biz-card card-back">
+            <div class="back-pattern"></div>
+            <div class="back-top">
+              <div class="logo-pill">
+                <img src="../assets/hecm-logo-officiel.png" alt="Logo HECM" />
+              </div>
+              <div class="back-year">École Leader · 1999</div>
+            </div>
+
+            <div class="back-motto">
+              « Commencez ici. Continuez partout. »
+            </div>
+
+            <div class="back-footer">
+              <span>10 campus au Bénin · 40 filières LMD</span>
+              <span>hecm-elearning.net</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specs-bar">
+        <span>Finition : Pelliculage mat soft-touch + vernis sélectif sur sceau HECM</span>
+        <span>Fonds perdus : 3 mm · CMJN / Pantone Vert Palmier #00743A</span>
+      </div>
+    </div>
+  </body>
+</html>

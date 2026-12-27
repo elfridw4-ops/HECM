@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1120, initial-scale=1.0" />
+    <title>HECM CIP — Badge d’accès &amp; Carte Étudiant CR80</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        --nuit: #0B2A1C;
+        --palmier: #00743A;
+        --vert: #00A54F;
+        --brique: #B5121B;
+        --ivoire: #F6F3EC;
+        --encre: #14181A;
+        --ardoise: #4A524E;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1120px;
+        height: 760px;
+        overflow: hidden;
+        background: #EAE5DA;
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+        color: var(--encre);
+        -webkit-font-smoothing: antialiased;
+      }
+      .stage {
+        width: 1120px;
+        height: 760px;
+        padding: 46px 64px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .stage-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(11, 42, 28, 0.14);
+        padding-bottom: 12px;
+      }
+      .stage-header h1 {
+        font-family: 'EB Garamond', Georgia, serif;
+        font-size: 32px;
+        color: var(--nuit);
+      }
+      .stage-header span {
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--palmier);
+      }
+      .badge-showcase {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 64px;
+      }
+      /* Format vertical CR80 (54×85.6 mm) mis à l’échelle 324×514 px */
+      .id-card {
+        width: 324px;
+        height: 514px;
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 24px 52px rgba(11, 42, 28, 0.22);
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+      }
+      /* Fente d’accroche cordon */
+      .lanyard-slot {
+        width: 56px;
+        height: 10px;
+        border-radius: 99px;
+        background: #D8D2C5;
+        margin: 14px auto 0;
+        border: 1px solid rgba(11, 42, 28, 0.15);
+      }
+      .card-top-band {
+        background: var(--nuit);
+        padding: 18px 22px 20px;
+        color: var(--ivoire);
+        text-align: center;
+      }
+      .logo-pill {
+        display: inline-flex;
+        background: #ffffff;
+        padding: 5px 10px;
+        border-radius: 4px;
+        height: 38px;
+        margin: 10px auto 8px;
+      }
+      .logo-pill img {
+        height: 100%;
+        width: auto;
+      }
+      .card-role-band {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #79E9A8;
+      }
+      .card-body {
+        padding: 20px 24px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        text-align: center;
+      }
+      .photo-frame {
+        width: 118px;
+        height: 132px;
+        border-radius: 8px;
+        background: var(--ivoire);
+        border: 2px solid var(--palmier);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .photo-silhouette {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: var(--palmier);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        gap: 6px;
+      }
+      .holder-name {
+        font-family: 'EB Garamond', Georgia, serif;
+        font-size: 25px;
+        font-weight: 600;
+        color: var(--nuit);
+        line-height: 1.1;
+      }
+      .holder-track {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--brique);
+        margin-top: 3px;
+      }
+      .meta-grid {
+        width: 100%;
+        border-top: 1px solid rgba(11, 42, 28, 0.12);
+        padding-top: 10px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        font-size: 11.5px;
+        text-align: left;
+      }
+      .meta-grid div span {
+        display: block;
+        font-size: 10px;
+        color: var(--ardoise);
+        text-transform: uppercase;
+      }
+      .meta-grid div strong {
+        color: var(--nuit);
+      }
+      .card-footer-strip {
+        background: var(--palmier);
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-align: center;
+        padding: 10px 16px;
+      }
+      /* VERSO BADGE */
+      .id-back {
+        background: var(--ivoire);
+        padding: 0 24px 22px;
+        justify-content: space-between;
+      }
+      .back-inner {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding-top: 18px;
+      }
+      .mag-stripe {
+        margin: 14px -24px 0;
+        height: 36px;
+        background: var(--nuit);
+      }
+      .qr-box {
+        width: 132px;
+        height: 132px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid rgba(11, 42, 28, 0.16);
+        border-radius: 8px;
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .back-rules {
+        font-size: 11.5px;
+        line-height: 1.5;
+        color: var(--ardoise);
+        text-align: center;
+      }
+      .back-rules strong {
+        color: var(--nuit);
+      }
+      .specs-bar {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12.5px;
+        color: var(--ardoise);
+        border-top: 1px solid rgba(11, 42, 28, 0.14);
+        padding-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="stage-header">
+        <h1>Badge d’accès &amp; Carte d’identité étudiante — CR80</h1>
+        <span>Format PVC 54 × 85,6 mm · Puce NFC &amp; QR</span>
+      </div>
+
+      <div class="badge-showcase">
+        <!-- RECTO -->
+        <div class="id-card">
+          <div class="card-top-band">
+            <div class="lanyard-slot" style="background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.2);"></div>
+            <div class="logo-pill">
+              <img src="../assets/hecm-logo-officiel.png" alt="HECM" />
+            </div>
+            <div class="card-role-band">Carte Étudiante Officielle</div>
+          </div>
+
+          <div class="card-body">
+            <div class="photo-frame">
+              <div class="photo-silhouette">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+                </svg>
+                Photo Identité
+              </div>
+            </div>
+
+            <div>
+              <div class="holder-name">Koffi A. Mensah</div>
+              <div class="holder-track">Licence 3 · Génie Informatique</div>
+            </div>
+
+            <div class="meta-grid tabular-nums">
+              <div><span>Matricule</span><strong>HECM-26-0418</strong></div>
+              <div><span>Campus</span><strong>Jéricho · Cotonou</strong></div>
+              <div><span>Validité</span><strong>2026–2027</strong></div>
+              <div><span>Parcours</span><strong>Présentiel Jour</strong></div>
+            </div>
+          </div>
+
+          <div class="card-footer-strip">Passeport HECM · École Leader</div>
+        </div>
+
+        <!-- VERSO -->
+        <div class="id-card id-back">
+          <div class="lanyard-slot"></div>
+          <div class="mag-stripe"></div>
+
+          <div class="back-inner">
+            <div class="qr-box">
+              <!-- QR vectoriel géométrique de vérification AfricaWebStudent -->
+              <svg viewBox="0 0 64 64" width="104" height="104" fill="#0B2A1C" aria-label="QR Code de vérification">
+                <rect x="2" y="2" width="18" height="18" rx="2" fill="none" stroke="#0B2A1C" stroke-width="4"/>
+                <rect x="8" y="8" width="6" height="6"/>
+                <rect x="44" y="2" width="18" height="18" rx="2" fill="none" stroke="#0B2A1C" stroke-width="4"/>
+                <rect x="50" y="8" width="6" height="6"/>
+                <rect x="2" y="44" width="18" height="18" rx="2" fill="none" stroke="#0B2A1C" stroke-width="4"/>
+                <rect x="8" y="50" width="6" height="6"/>
+                <rect x="26" y="4" width="4" height="10"/>
+                <rect x="34" y="6" width="4" height="12"/>
+                <rect x="26" y="26" width="12" height="12" fill="#00743A"/>
+                <rect x="6" y="26" width="10" height="4"/>
+                <rect x="12" y="34" width="8" height="4"/>
+                <rect x="44" y="26" width="8" height="4"/>
+                <rect x="52" y="34" width="10" height="6"/>
+                <rect x="26" y="44" width="6" height="16"/>
+                <rect x="38" y="44" width="8" height="8"/>
+                <rect x="46" y="52" width="14" height="8"/>
+              </svg>
+            </div>
+
+            <div class="back-rules">
+              <strong>Carte strictement personnelle et incessible.</strong><br />
+              Donne accès aux salles de cours, laboratoires informatiques, centre de test ICDL et bibliothèque.<br /><br />
+              En cas de perte, contacter le siège :<br />
+              <strong>Vons ORCA Deco Jéricho · Cotonou</strong><br />
+              +229 01 95 42 41 71 · contact@hecm-afrique.net
+            </div>
+
+            <div style="text-align: center; font-size: 11px; font-weight: 600; color: var(--palmier);">
+              hecm.inscription.africawebstudent.net
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specs-bar">
+        <span>Déclinaisons couleur bandeau : Vert Palmier (Étudiants) · Nuit Émeraude (Enseignants) · Brique (Direction)</span>
+        <span>Impression thermique PVC + cordon tissé vert émeraude</span>
+      </div>
+    </div>
+  </body>
+</html>
