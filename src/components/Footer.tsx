@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { SiteContent } from '../i18n/content';
 import { HecmLogo } from './HecmLogo';
+import { HolidaySparkles } from './HolidaySparkles';
 
 interface FooterProps {
   content: SiteContent['footer'];
@@ -9,6 +10,11 @@ interface FooterProps {
   onOpenEnrol: () => void;
   onOpenAdviser: () => void;
   onOpenLegal: (kind: 'privacy' | 'legal') => void;
+  holidayActive?: boolean;
+  holidayAnimationsEnabled?: boolean;
+  reducedMotion?: boolean;
+  onToggleHolidayAnimations?: () => void;
+  onOpenHolidayCard?: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
@@ -17,6 +23,11 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenEnrol,
   onOpenAdviser,
   onOpenLegal,
+  holidayActive = false,
+  holidayAnimationsEnabled = true,
+  reducedMotion = false,
+  onToggleHolidayAnimations,
+  onOpenHolidayCard,
 }) => {
   const [openColId, setOpenColId] = useState<string | null>(null);
 
@@ -67,8 +78,16 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="bg-[#0B2A1C] text-[#F6F3EC] py-16 px-[4.4%]">
-      <div className="max-w-[1320px] mx-auto">
+    <footer className="relative overflow-hidden bg-[#0B2A1C] text-[#F6F3EC] py-16 px-[4.4%]">
+      <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none">
+        <HolidaySparkles
+          active={holidayActive && holidayAnimationsEnabled}
+          reducedMotion={reducedMotion}
+          density="footer"
+          testId="footer-holiday-sparkles"
+        />
+      </div>
+      <div className="max-w-[1320px] mx-auto relative z-10">
         {/* Grille 5 colonnes sur ordinateur / logo + accordéons sur mobile */}
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10 pb-12 border-b border-[#F6F3EC]/16">
           {/* Colonne 1 : logo officiel et slogan */}
@@ -145,6 +164,29 @@ export const Footer: React.FC<FooterProps> = ({
           <p>{content.copyright}</p>
 
           <div className="flex flex-wrap items-center gap-5">
+            {holidayActive && onOpenHolidayCard && (
+              <button
+                type="button"
+                onClick={onOpenHolidayCard}
+                data-testid="footer-holiday-card-btn"
+                className="py-1 min-h-[44px] sm:min-h-0 text-[#FFF2B8] hover:text-[#F6F3EC] underline-offset-4 hover:underline cursor-pointer focus-ring-dark"
+              >
+                Carte de vœux
+              </button>
+            )}
+            {holidayActive && onToggleHolidayAnimations && (
+              <button
+                type="button"
+                onClick={onToggleHolidayAnimations}
+                aria-pressed={holidayAnimationsEnabled}
+                data-testid="footer-holiday-toggle"
+                className="py-1 min-h-[44px] sm:min-h-0 text-[#F7D97E] hover:text-[#F6F3EC] underline-offset-4 hover:underline cursor-pointer focus-ring-dark"
+              >
+                {holidayAnimationsEnabled
+                  ? 'Ambiance fêtes : activée'
+                  : 'Ambiance fêtes : désactivée'}
+              </button>
+            )}
             {content.legalLinks.map((item) => (
               <button
                 key={item.id}

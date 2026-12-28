@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Locale, SiteContent } from '../i18n/content';
 import { HecmLogo } from './HecmLogo';
+import { HolidayGarland } from './HolidayGarland';
 
 interface HeaderProps {
   locale: Locale;
@@ -12,6 +13,8 @@ interface HeaderProps {
   onOpenEnrol: () => void;
   drawerOpen: boolean;
   onDrawerOpenChange: (open: boolean) => void;
+  holidayGarlandActive?: boolean;
+  reducedMotion?: boolean;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -23,6 +26,8 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenEnrol,
   drawerOpen,
   onDrawerOpenChange,
+  holidayGarlandActive = false,
+  reducedMotion = false,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -199,6 +204,7 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
           </div>
         </div>
+        <HolidayGarland active={holidayGarlandActive} reducedMotion={reducedMotion} />
       </header>
 
       {/* Voile et tiroir de navigation mobile (z-300) */}

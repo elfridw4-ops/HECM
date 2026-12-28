@@ -16,8 +16,18 @@ import { NewsSection } from './components/NewsSection';
 import { NewsPage } from './components/NewsPage';
 import { Footer } from './components/Footer';
 import { ActiveModal, Modals } from './components/Modals';
+import { HolidayGreetingBanner } from './components/HolidayGreetingBanner';
+import { HolidayConfettiCanvas } from './components/HolidayConfettiCanvas';
+import { HolidayWishesModal } from './components/HolidayWishesModal';
 import { AppRoute, parseAppRoute } from './utils/newsRouter';
 import { buildRouteSeoMetadata } from './utils/seoMetadata';
+import {
+  getHolidayCopy,
+  HolidayPreferences,
+  isHolidaySeasonActive,
+  loadHolidayPreferences,
+  saveHolidayPreferences,
+} from './utils/holidaySeason';
 
 function getInitialRoute(): AppRoute {
   if (typeof window === 'undefined') return { view: 'home' };
@@ -32,8 +42,17 @@ export default function App() {
   const [modal, setModal] = useState<ActiveModal>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [holidayPrefs, setHolidayPrefs] = useState<HolidayPreferences>(() =>
+    loadHolidayPreferences()
+  );
+  const [confettiBurstKey, setConfettiBurstKey] = useState(0);
+  const [wishesCardOpen, setWishesCardOpen] = useState(false);
 
   const content = SITE_CONTENT[locale];
+  const holidaySeasonActive = isHolidaySeasonActive();
+  const holidayCopy = getHolidayCopy();
+  const holidayAnimationsActive =
+    holidaySeasonActive && holidayPrefs.animationsEnabled && !reducedMotion;
 
   // Respecte dynamiquement la préférence système de réduction des animations
   useEffect(() => {
@@ -42,6 +61,36 @@ export default function App() {
     const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  // Expose l’état festif sur <html> pour la lueur dorée au survol des boutons
+  useEffect(() => {
+    document.documentElement.dataset.holidayAnimations = holidayAnimationsActive
+      ? 'true'
+      : 'false';
+  }, [holidayAnimationsActive]);
+
+  const handleToggleHolidayAnimations = useCallback(() => {
+    setHolidayPrefs((prev) => {
+      const next: HolidayPreferences = {
+        ...prev,
+        animationsEnabled: !prev.animationsEnabled,
+      };
+      saveHolidayPreferences(next);
+      return next;
+    });
+  }, []);
+
+  const handleDismissHolidayBanner = useCallback(() => {
+    setHolidayPrefs((prev) => {
+      const next: HolidayPreferences = { ...prev, bannerDismissed: true };
+      saveHolidayPreferences(next);
+      return next;
+    });
+  }, []);
+
+  const handleCelebrateNewYear = useCallback(() => {
+    setConfettiBurstKey((k) => k + 1);
   }, []);
 
   // Écoute la navigation Précédent / Suivant de l’historique du navigateur
@@ -237,7 +286,7 @@ export default function App() {
     return () => window.clearTimeout(t);
   }, [toastMessage]);
 
-  const isOverlayOpen = drawerOpen || modal !== null;
+  const isOverlayOpen = drawerOpen || modal !== null || wishesCardOpen;
   const isDetailWhiteHeader =
     route.view === 'news-article' ||
     route.view === 'formations-detail' ||
@@ -262,6 +311,8 @@ export default function App() {
         onOpenEnrol={() => setModal({ type: 'enrol' })}
         drawerOpen={drawerOpen}
         onDrawerOpenChange={setDrawerOpen}
+        holidayGarlandActive={holidaySeasonActive && holidayPrefs.animationsEnabled}
+        reducedMotion={reducedMotion}
       />
 
       <main
@@ -276,7 +327,22 @@ export default function App() {
               onOpenEnrol={() => setModal({ type: 'enrol' })}
               onNavigate={navigateTo}
               reducedMotion={reducedMotion}
+              holidaySparklesActive={
+                holidaySeasonActive && holidayPrefs.animationsEnabled
+              }
             />
+
+            {holidaySeasonActive && !holidayPrefs.bannerDismissed && (
+              <HolidayGreetingBanner
+                copy={holidayCopy}
+                animationsEnabled={holidayPrefs.animationsEnabled}
+                celebrated={confettiBurstKey > 0}
+                onToggleAnimations={handleToggleHolidayAnimations}
+                onCelebrate={handleCelebrateNewYear}
+                onOpenCard={() => setWishesCardOpen(true)}
+                onDismiss={handleDismissHolidayBanner}
+              />
+            )}
 
             <PassportSection
               content={content.passport}
@@ -379,6 +445,11 @@ export default function App() {
           onOpenEnrol={() => setModal({ type: 'enrol' })}
           onOpenAdviser={() => setModal({ type: 'adviser' })}
           onOpenLegal={(kind) => setModal({ type: 'legal', kind })}
+          holidayActive={holidaySeasonActive}
+          holidayAnimationsEnabled={holidayPrefs.animationsEnabled}
+          reducedMotion={reducedMotion}
+          onToggleHolidayAnimations={handleToggleHolidayAnimations}
+          onOpenHolidayCard={() => setWishesCardOpen(true)}
         />
       </div>
 
@@ -392,6 +463,20 @@ export default function App() {
           setModal({ type: 'enrol', defaultCycle })
         }
         onNotify={(msg) => setToastMessage(msg)}
+      />
+
+      <HolidayWishesModal
+        open={wishesCardOpen}
+        copy={holidayCopy}
+        reducedMotion={reducedMotion}
+        onClose={() => setWishesCardOpen(false)}
+        onCelebrate={handleCelebrateNewYear}
+        onOpenEnrol={() => setModal({ type: 'enrol' })}
+      />
+
+      <HolidayConfettiCanvas
+        burstKey={confettiBurstKey}
+        reducedMotion={reducedMotion}
       />
 
       {/* Notification aria-live polie (z-400) */}

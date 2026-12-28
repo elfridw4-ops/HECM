@@ -1,12 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { GraduationCap } from 'lucide-react';
 import { SiteContent } from '../i18n/content';
+import { HolidaySparkles } from './HolidaySparkles';
+import { HolidayHeroFrame } from './HolidayHeroFrame';
 
 interface HeroProps {
   content: SiteContent['hero'];
   onOpenEnrol: () => void;
   onNavigate?: (url: string) => void;
   reducedMotion: boolean;
+  holidaySparklesActive?: boolean;
 }
 
 const REAL_HERO_CAMPUS = {
@@ -34,6 +37,7 @@ export const Hero: React.FC<HeroProps> = ({
   onOpenEnrol,
   onNavigate,
   reducedMotion,
+  holidaySparklesActive = false,
 }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const [parallaxY, setParallaxY] = useState(0);
@@ -200,6 +204,23 @@ export const Hero: React.FC<HeroProps> = ({
             background:
               'linear-gradient(180deg, rgba(11, 42, 28, 0.52) 0%, rgba(11, 42, 28, 0.22) 13%, rgba(11, 42, 28, 0) 28%, rgba(11, 42, 28, 0) 64%, rgba(11, 42, 28, 0.56) 87%, #0B2A1C 100%)',
           }}
+        />
+
+        {/* Couche festive : orbes bokeh, cristaux de neige, étoiles et traînée dorée interactive */}
+        <div aria-hidden="true" className="absolute inset-0 z-[4] pointer-events-none">
+          <HolidaySparkles
+            active={holidaySparklesActive}
+            reducedMotion={reducedMotion}
+            density="hero"
+            interactive
+            testId="hero-holiday-sparkles"
+          />
+        </div>
+
+        {/* Rameau et boules HECM suspendus dans l'angle supérieur droit sur grand écran */}
+        <HolidayHeroFrame
+          active={holidaySparklesActive}
+          reducedMotion={reducedMotion}
         />
 
         {/* Contenu principal : marge haute généreuse sur mobile pour dégager la façade */}
