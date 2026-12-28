@@ -3,6 +3,37 @@ import type { FormationTrack } from '../data/formationsCatalog';
 export const ALL_FORMATIONS_CYCLE = 'Toutes';
 export const ALL_FORMATIONS_DOMAIN = 'Tous les domaines';
 
+export interface CatalogBreakdown {
+  licenceCount: number;
+  masterCount: number;
+  specialCount: number;
+  totalEntries: number;
+}
+
+/** Calcule la répartition exacte par cycle sans additionner artificiellement Licence et Master comme des filières indépendantes */
+export function getCatalogBreakdown(tracks: readonly FormationTrack[]): CatalogBreakdown {
+  let licenceCount = 0;
+  let masterCount = 0;
+  let specialCount = 0;
+
+  for (const track of tracks) {
+    if (track.cycle === 'Licence (BAC+3)') {
+      licenceCount += 1;
+    } else if (track.cycle === 'Master (BAC+5)') {
+      masterCount += 1;
+    } else {
+      specialCount += 1;
+    }
+  }
+
+  return {
+    licenceCount,
+    masterCount,
+    specialCount,
+    totalEntries: licenceCount + masterCount + specialCount,
+  };
+}
+
 /** Normalise les filtres de cycle de manière robuste */
 export function getFormationCycles(tracks: readonly FormationTrack[]): string[] {
   const seen = new Set<string>();

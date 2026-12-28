@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { SiteContent } from '../i18n/content';
 import { useRevealOnce } from '../hooks/useRevealOnce';
 import { FORMATIONS_CATALOG } from '../data/formationsCatalog';
-import { buildFormationsUrl } from '../utils/formationsRouter';
+import { buildFormationsUrl, getCatalogBreakdown } from '../utils/formationsRouter';
 
 interface FormationsSectionProps {
   content: SiteContent['formations'];
@@ -23,6 +23,7 @@ export const FormationsSection: React.FC<FormationsSectionProps> = ({
   reducedMotion,
 }) => {
   const { ref, visible } = useRevealOnce<HTMLElement>(reducedMotion);
+  const { licenceCount, masterCount } = getCatalogBreakdown(FORMATIONS_CATALOG);
 
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -63,7 +64,7 @@ export const FormationsSection: React.FC<FormationsSectionProps> = ({
             onClick={(e) => handleLinkClick(e, buildFormationsUrl())}
             className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#00743A] hover:text-[#00552B] py-2 min-h-[44px] focus-ring-light"
           >
-            <span>Toutes les filières ({FORMATIONS_CATALOG.length})</span>
+            <span>Répertoire complet ({licenceCount} Licences · {masterCount} Masters)</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>

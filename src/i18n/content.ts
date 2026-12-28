@@ -406,7 +406,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         { value: '25+', label: 'années d’existence (depuis 1999)' },
         { value: '50 000+', label: 'apprenants formés' },
         { value: '10', label: 'campus officiels au Bénin' },
-        { value: '40', label: 'filières Licence (25) & Master (15)' },
+        { value: '25 / 15', label: 'Licences (BAC+3) & spécialités Master (BAC+5)' },
       ],
       graphicAlt:
         'Trois étudiants de HECM — École Leader en chemise blanche et cravate rayée échangeant sur la galerie du campus au Bénin.',
@@ -436,28 +436,28 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           badge: 'Étape 02 · Réseau',
           title: 'Stage ou alternance.',
           description:
-            'Entreprises et partenaires (membre de la CCIB), dès le premier cycle.',
+            'Conventions école-entreprise (CCIB, ANPE, Orabank, ETE SA, Bookconekt, Agoualand, hôpitaux) et terrains de stages attestés dès le premier cycle (SOBEBRA, Port Autonome de Cotonou, CLCAM, Comtel).',
           stampTop: 'VALIDÉ · ÉTAPE 02',
           stampWord: 'STAGE',
           scrollTarget: 0.5,
           imageSrc: '/assets/passeport/etape-02-pratique.jpg',
           altText: 'Séance pratique encadrée sur poste informatique entre HECM et partenaires',
-          photoCaption: 'Mise en pratique encadrée et accompagnement par les équipes pédagogiques.',
-          proofHighlight: 'Stages en entreprise · Partenaires CCIB · Projets appliqués',
+          photoCaption: 'Mise en pratique encadrée et immersion en entreprises et structures partenaires.',
+          proofHighlight: 'ANPE & Orabank · SOBEBRA & PAC · Conventions 2021–2025',
         },
         {
           index: '03',
           badge: 'Étape 03 · International',
           title: 'Master ou mobilité.',
           description:
-            'Master professionnel ou mobilité internationale 1‑2‑1 avec l’Université Polytechnique de Shandong (Chine).',
+            'Master professionnel ou mobilité internationale avec l’Université Polytechnique de Shandong (Chine), ESDES Lyon Business School (France), le Collège Ellis (Canada) et l’IPSIC (Niger).',
           stampTop: 'VALIDÉ · ÉTAPE 03',
           stampWord: 'MASTER',
           scrollTarget: 0.68,
           imageSrc: '/assets/passeport/etape-03-mobilite.jpg',
           altText: 'Cohorte de six étudiants béninois de HECM en partance pour Shandong en Chine',
           photoCaption: 'Cohorte HECM — Université Polytechnique de Shandong (formule 1‑2‑1, août 2026).',
-          proofHighlight: '15 spécialités Master · Programme 1‑2‑1 Chine · E‑learning',
+          proofHighlight: '15 spécialités Master · Chine · France · Canada · Niger',
         },
         {
           index: '04',
@@ -963,7 +963,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           links: [
             { label: 'Licence (25 filières)', href: '/formations?cycle=Licence+%28BAC%2B3%29' },
             { label: 'Master (15 spécialités)', href: '/formations?cycle=Master+%28BAC%2B5%29' },
-            { label: 'Toutes les filières (42)', href: '/formations' },
+            { label: 'Toutes les formations', href: '/formations' },
             {
               label: 'Plateforme e-learning',
               href: 'https://www.hecm-elearning.net',
@@ -1026,7 +1026,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         'Déposez votre demande de pré-inscription pour recevoir la liste des pièces justificatives et confirmer votre campus.',
       adviserTitle: 'Parler à un conseiller',
       adviserSubtitle:
-        'Posez votre question sur les 40 filières, le calendrier 2026–2027 ou les droits d’inscription (dès 35 000 F CFA). Ou appelez le +229 01 95 42 41 71.',
+        'Posez votre question sur nos 25 Licences, 15 spécialités de Master, le calendrier 2026–2027 ou les droits d’inscription (dès 35 000 F CFA). Ou appelez le +229 01 95 42 41 71.',
       fullNameLabel: 'Nom et prénoms',
       fullNamePlaceholder: 'Ex. : Afiavi Kouassi',
       emailLabel: 'Adresse e-mail',
@@ -1101,7 +1101,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         { value: '25+', label: 'years of heritage (since 1999)' },
         { value: '50,000+', label: 'students trained' },
         { value: '10', label: 'official campuses in Benin' },
-        { value: '40', label: 'Bachelor’s (25) & Master’s (15) tracks' },
+        { value: '25 / 15', label: 'Bachelor’s (BAC+3) & Master’s (BAC+5) tracks' },
       ],
       graphicAlt:
         'HECM — École Leader institutional composition on Night Green with Passport rosette motif.',

@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { CampusItem, Locale, SiteContent } from '../i18n/content';
 import { FORMATIONS_CATALOG } from '../data/formationsCatalog';
+import { getCatalogBreakdown } from '../utils/formationsRouter';
 import {
   LICENCE_L1_L2_TUITION,
   LICENCE_L3_TUITION,
@@ -48,6 +49,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
   onOpenAdviser,
   onNotify,
 }) => {
+  const { licenceCount, masterCount } = getCatalogBreakdown(FORMATIONS_CATALOG);
   const formRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -251,7 +253,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                     onClick={(e) => handleNavClick(e, '/formations')}
                     className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#00743A] hover:text-[#00552B] underline-offset-4 hover:underline focus-ring-light rounded-sm self-start"
                   >
-                    <span>Explorer les {FORMATIONS_CATALOG.length} filières</span>
+                    <span>Explorer les {licenceCount} Licences &amp; {masterCount} Masters</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </a>
                 )}

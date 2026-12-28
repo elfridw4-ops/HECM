@@ -106,7 +106,7 @@ export function buildRouteSeoMetadata(params: {
 
     canonicalPath = buildFormationsUrl(undefined, route.cycle, route.domain);
     ogImagePath = '/assets/campus/abomey-calavi.jpg';
-    ogImageAlt = `Campus HECM Abomey-Calavi — Répertoire des ${formations.length} filières Licence et Master`;
+    ogImageAlt = `Campus HECM Abomey-Calavi — ${licenceCount} Licences, ${masterCount} spécialités de Master, mobilité 1‑2‑1 et e-learning`;
 
     if (cycleFilter && domainFilter) {
       title = `${cycleFilter} · ${domainFilter} | Formations HECM`;
@@ -272,9 +272,9 @@ export function buildRouteSeoMetadata(params: {
     };
   } else if (route.view === 'international') {
     canonicalPath = '/international';
-    title = 'International & Mobilité 1‑2‑1 Chine | Passeport HECM';
+    title = 'International, Partenaires & Stages | Passeport HECM';
     description =
-      'Découvrez le Passeport HECM en 4 étapes, la mobilité 1‑2‑1 avec l’Université Polytechnique de Shandong, ICDL et le laboratoire LACQE.';
+      'Découvrez le Passeport HECM, les partenariats (Shandong, ESDES Lyon, Collège Ellis, ANPE, Orabank, CCIB, Bookconekt) et les terrains de stages déjà réalisés.';
     ogImagePath = '/assets/passeport/etape-03-mobilite.jpg';
     ogImageAlt =
       'Première cohorte béninoise de HECM sélectionnée pour le programme 1‑2‑1 vers Shandong en Chine';

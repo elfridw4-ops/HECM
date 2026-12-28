@@ -7,21 +7,24 @@ import {
   buildFormationsUrl,
   filterFormationsCatalog,
   getAdjacentFormations,
+  getCatalogBreakdown,
   getFormationCycles,
   getFormationDomains,
   searchFormationsCatalog,
 } from './formationsRouter';
 import { parseAppRoute } from './newsRouter';
 
-test('FORMATIONS_CATALOG includes all 25 verified Licences, 15 Masters, and 2 special tracks (42 total)', () => {
-  const licences = FORMATIONS_CATALOG.filter((f) => f.cycle === 'Licence (BAC+3)');
-  const masters = FORMATIONS_CATALOG.filter((f) => f.cycle === 'Master (BAC+5)');
-  const mobility = FORMATIONS_CATALOG.filter((f) => f.cycle === 'Mobilité & E-learning');
+test('FORMATIONS_CATALOG breakdown distinguishes 25 Licences, 15 Masters, and 2 transversal dispositifs cleanly', () => {
+  const breakdown = getCatalogBreakdown(FORMATIONS_CATALOG);
 
-  assert.equal(licences.length, 25);
-  assert.equal(masters.length, 15);
-  assert.equal(mobility.length, 2);
-  assert.equal(FORMATIONS_CATALOG.length, 42);
+  assert.equal(breakdown.licenceCount, 25);
+  assert.equal(breakdown.masterCount, 15);
+  assert.equal(breakdown.specialCount, 2);
+  assert.equal(breakdown.totalEntries, 42);
+  assert.equal(
+    breakdown.licenceCount + breakdown.masterCount + breakdown.specialCount,
+    FORMATIONS_CATALOG.length
+  );
 
   // Vérifie l’unicité des identifiants (slugs) sur tout le catalogue
   const slugSet = new Set(FORMATIONS_CATALOG.map((f) => f.slug));

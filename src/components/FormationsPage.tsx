@@ -21,6 +21,7 @@ import {
   ALL_FORMATIONS_DOMAIN,
   buildFormationsUrl,
   getAdjacentFormations,
+  getCatalogBreakdown,
   getFormationCycles,
   getFormationDomains,
   searchFormationsCatalog,
@@ -159,12 +160,9 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
       activeDomain,
       searchQuery
     );
-    const licenceCount = FORMATIONS_CATALOG.filter(
-      (f) => f.cycle === 'Licence (BAC+3)'
-    ).length;
-    const masterCount = FORMATIONS_CATALOG.filter(
-      (f) => f.cycle === 'Master (BAC+5)'
-    ).length;
+    const { licenceCount, masterCount, specialCount } =
+      getCatalogBreakdown(FORMATIONS_CATALOG);
+    const filteredBreakdown = getCatalogBreakdown(filtered);
     const hasActiveFilters =
       activeCycle !== ALL_FORMATIONS_CYCLE ||
       activeDomain !== ALL_FORMATIONS_DOMAIN ||
@@ -221,21 +219,13 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                 <span className="block italic">un choix clair.</span>
               </h1>
               <p className="mt-4 text-[17px] lg:text-[18px] leading-[1.6] text-[#F6F3EC]/88 max-w-[60ch]">
-                Explorez nos {licenceCount} Licences professionnelles, {masterCount} spécialités de Master, la mobilité internationale 1‑2‑1 Chine et la formation à distance sur{' '}
+                Explorez nos {licenceCount} Licences professionnelles (BAC+3) et nos {masterCount} spécialités de Master (BAC+5) qui en prolongent l’expertise, ainsi que la mobilité 1‑2‑1 Chine et le e-learning sur{' '}
                 <span translate="no">hecm-elearning.net</span>.
               </p>
             </div>
 
-            {/* Bandeau des chiffres clés académiques */}
+            {/* Bandeau des chiffres clés académiques par cycle distinct */}
             <dl className="lg:col-span-4 grid grid-cols-3 gap-4 pt-5 lg:pt-0 lg:border-l lg:border-[#F6F3EC]/22 lg:pl-8 border-t border-[#F6F3EC]/20 lg:border-t-0">
-              <div>
-                <dt className="text-[12px] uppercase tracking-[0.07em] text-[#F6F3EC]/75">
-                  Parcours
-                </dt>
-                <dd className="mt-1 font-display text-[36px] leading-none text-[#F6F3EC] tabular-nums">
-                  {FORMATIONS_CATALOG.length}
-                </dd>
-              </div>
               <div>
                 <dt className="text-[12px] uppercase tracking-[0.07em] text-[#F6F3EC]/75">
                   Licences
@@ -250,6 +240,14 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                 </dt>
                 <dd className="mt-1 font-display text-[36px] leading-none text-[#F6F3EC] tabular-nums">
                   {masterCount}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[12px] uppercase tracking-[0.07em] text-[#F6F3EC]/75">
+                  Dispositifs
+                </dt>
+                <dd className="mt-1 font-display text-[36px] leading-none text-[#F6F3EC] tabular-nums">
+                  {specialCount}
                 </dd>
               </div>
             </dl>
@@ -441,7 +439,10 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                 <strong className="font-semibold text-[#14181A]">
                   {filtered.length}
                 </strong>{' '}
-                {filtered.length > 1 ? 'parcours affichés' : 'parcours affiché'}
+                {filtered.length > 1 ? 'fiches affichées' : 'fiche affichée'}
+                {!hasActiveFilters
+                  ? ` (${filteredBreakdown.licenceCount} Licences · ${filteredBreakdown.masterCount} spécialités Master · ${filteredBreakdown.specialCount} dispositifs)`
+                  : ''}
                 {activeCycle !== ALL_FORMATIONS_CYCLE ? ` · ${activeCycle}` : ''}
                 {activeDomain !== ALL_FORMATIONS_DOMAIN
                   ? ` · ${activeDomain}`
@@ -469,7 +470,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
                   Aucune filière ne correspond à cette recherche.
                 </p>
                 <p className="mt-3 text-[16px] text-[#4A524E]">
-                  Effacez le mot-clé ou réinitialisez les filtres pour parcourir les {FORMATIONS_CATALOG.length} parcours officiels HECM.
+                  Effacez le mot-clé ou réinitialisez les filtres pour parcourir les {licenceCount} Licences, {masterCount} Masters et {specialCount} dispositifs officiels HECM.
                 </p>
                 <div className="mt-6">
                   <button
@@ -606,7 +607,7 @@ export const FormationsPage: React.FC<FormationsPageProps> = ({
             Filière introuvable dans le répertoire
           </h1>
           <p className="mt-4 text-[17px] leading-[1.6] text-[#4A524E]">
-            La fiche demandée n’est plus active ou son adresse a été modifiée. Parcourez l’ensemble de nos {FORMATIONS_CATALOG.length} parcours officiels Licence, Master et Mobilité.
+            La fiche demandée n’est plus active ou son adresse a été modifiée. Parcourez l’ensemble de nos Licences, spécialités de Master et dispositifs de mobilité.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a

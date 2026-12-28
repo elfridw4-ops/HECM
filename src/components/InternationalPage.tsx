@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Globe, Laptop, Microscope, Play } from 'lucide-react';
 import { SiteContent } from '../i18n/content';
+import { PartnershipsShowcase } from './PartnershipsShowcase';
 
 interface InternationalPageProps {
   passportContent: SiteContent['passport'];
@@ -71,8 +72,8 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({
               </ol>
             </nav>
 
-            <p className="mt-6 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#00A54F]">
-              Passeport HECM · Bénin × Chine
+            <p className="mt-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#00A54F]">
+              Passeport HECM · International & Entreprises
             </p>
 
             <h1 className="mt-3 font-display text-[clamp(2.35rem,3.6vw,3.75rem)] leading-[1.06] tracking-[-0.015em] text-[#F6F3EC] [text-wrap:balance]">
@@ -81,7 +82,7 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({
             </h1>
 
             <p className="mt-5 text-[17px] lg:text-[18px] leading-[1.6] text-[#F6F3EC]/88 max-w-[50ch]">
-              Un parcours balisé de la Licence jusqu’au premier poste, adossé à la mobilité internationale 1‑2‑1 avec l’Université Polytechnique de Shandong (Chine), au centre de test ICDL et au réseau de la CCIB.
+              Un parcours balisé de la Licence jusqu’au premier poste, adossé aux accords avec l’Université Polytechnique de Shandong (Chine), ESDES Lyon Business School (France), le Collège Ellis (Canada) et l’IPSIC (Niger), au centre ICDL et au réseau d’entreprises partenaires au Bénin.
             </p>
 
             <div className="mt-8 flex flex-wrap lg:justify-center items-center gap-3.5">
@@ -273,7 +274,10 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({
         </div>
       </section>
 
-      {/* BANDEAU 4 — Reportages vidéo officiels (chargement au clic) */}
+      {/* BANDEAU 4 & 5 — Partenaires officiels (logos) et terrains de stages attestés */}
+      <PartnershipsShowcase />
+
+      {/* BANDEAU 6 — Reportages vidéo officiels (chargement au clic) */}
       {featuredVideos.length > 0 && (
         <section aria-labelledby="intl-videos-heading" className="bg-[#F6F3EC] py-20 px-[4.4%]">
           <div className="max-w-[1320px] mx-auto">
