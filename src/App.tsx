@@ -10,6 +10,7 @@ import { AdmissionsSection } from './components/AdmissionsSection';
 import { AdmissionsPage } from './components/AdmissionsPage';
 import { CampusSection } from './components/CampusSection';
 import { CampusPage } from './components/CampusPage';
+import { HeritageSection } from './components/HeritageSection';
 import { InternationalPage } from './components/InternationalPage';
 import { VoicesSection } from './components/VoicesSection';
 import { NewsSection } from './components/NewsSection';
@@ -102,6 +103,19 @@ export default function App() {
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Défilement initial vers l’ancre éventuelle lors d’un accès direct (ex. /#histoire)
+  useEffect(() => {
+    const rawHash = window.location.hash.replace(/^#/, '');
+    if (!rawHash) return;
+    const t = window.setTimeout(() => {
+      const el = document.getElementById(rawHash);
+      if (el) {
+        el.scrollIntoView({ behavior: 'auto' });
+      }
+    }, 80);
+    return () => window.clearTimeout(t);
   }, []);
 
   // Helper central de navigation SPA gérant /, /#section, /formations* et /actualites*
@@ -254,7 +268,7 @@ export default function App() {
       return;
     }
 
-    const sectionIds = ['hero', 'formations', 'admissions', 'campus', 'passeport', 'actualites'];
+    const sectionIds = ['hero', 'formations', 'admissions', 'campus', 'histoire', 'passeport', 'actualites'];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -268,6 +282,7 @@ export default function App() {
             const id = entry.target.id;
             if (id === 'hero') setActiveSection('');
             else if (id === 'passeport') setActiveSection('international');
+            else if (id === 'histoire') setActiveSection('campus');
             else setActiveSection(id);
           }
         }
@@ -368,6 +383,11 @@ export default function App() {
             <CampusSection
               content={content.campus}
               onNavigate={navigateTo}
+              reducedMotion={reducedMotion}
+            />
+
+            <HeritageSection
+              sectionId="histoire"
               reducedMotion={reducedMotion}
             />
 

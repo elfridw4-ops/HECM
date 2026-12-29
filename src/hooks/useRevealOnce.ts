@@ -12,6 +12,17 @@ export function useRevealOnce<T extends HTMLElement>(reducedMotion: boolean) {
     const el = ref.current;
     if (!el) return;
 
+    const checkNow = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 60 && rect.bottom > 0) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (checkNow()) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
@@ -19,7 +30,7 @@ export function useRevealOnce<T extends HTMLElement>(reducedMotion: boolean) {
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px 60px 0px' }
     );
 
     observer.observe(el);

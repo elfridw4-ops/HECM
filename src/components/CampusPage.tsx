@@ -22,6 +22,7 @@ import {
   getCampusZone,
   stepCarouselIndex,
 } from '../utils/campusCarousel';
+import { HeritageSection } from './HeritageSection';
 
 interface CampusPageProps {
   campusContent: SiteContent['campus'];
@@ -553,6 +554,11 @@ export const CampusPage: React.FC<CampusPageProps> = ({
           </div>
         </div>
       </section>
+
+      <HeritageSection
+        sectionId="campus-histoire"
+        reducedMotion={reducedMotion}
+      />
 
       {/* BANDEAU 3 — Vie étudiante et formats courts TikTok */}
       <section aria-labelledby="campus-life-heading" className="bg-white py-20 px-[4.4%]">

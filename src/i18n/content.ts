@@ -988,6 +988,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           id: 'ecole',
           title: 'École',
           links: [
+            { label: 'Histoire & fondateur', href: '#histoire' },
             { label: 'Passeport HECM', href: '#passeport' },
             { label: 'Les 10 campus', href: '#campus' },
             { label: 'Actualités', href: '#actualites' },
