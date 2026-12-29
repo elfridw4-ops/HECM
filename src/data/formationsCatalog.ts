@@ -768,8 +768,8 @@ const BASE_LICENCES: FormationTrack[] = [
     campusesNote:
       'Filière dispensée sur les pôles équipés de laboratoires scientifiques (Cotonou / Abomey-Calavi).',
     imageSrc: '/assets/formations/licence-cqga.jpg',
-    altText: 'Ligne automatisée de transformation et contrôle qualité en industrie agroalimentaire',
-    imageCaption: 'Procédés agroalimentaires, analyses physico-chimiques et normes HACCP / ISO 22000.',
+    altText: 'Microbiologiste effectuant une analyse de contrôle qualité alimentaire sous hotte de laboratoire',
+    imageCaption: 'Contrôle microbiologique, analyses physico-chimiques et normes HACCP / ISO 22000.',
     excerpt:
       'Garantir la sécurité sanitaire des aliments, maîtriser les procédés de transformation et piloter le contrôle qualité en laboratoire.',
     overview: [
@@ -1084,7 +1084,7 @@ const BASE_MASTERS: FormationTrack[] = [
     campusesNote:
       'Disponible en cours du soir et sur la plateforme officielle e-learning.',
     imageSrc: '/assets/formations/master-grh.jpg',
-    altText: 'Équipe de cadres et professionnels collaborant autour d’une table de direction RH',
+    altText: 'Atelier collaboratif de cadres et professionnels travaillant sur ordinateurs portables',
     imageCaption: 'Politique sociale, négociation collective, SIRH et gestion des talents.',
     excerpt:
       'Définir la politique sociale, piloter la performance humaine, négocier le dialogue social et conduire le changement organisationnel.',
@@ -1146,7 +1146,7 @@ const BASE_MASTERS: FormationTrack[] = [
     campusesNote:
       'Cours du soir sur Cotonou / Abomey-Calavi / Porto-Novo et accès e-learning.',
     imageSrc: '/assets/formations/master-banque-assurance.jpg',
-    altText: 'Siège d’une banque d’investissement illustrant le Master Banque et Assurance',
+    altText: 'Siège de la Banque Africaine de Développement illustrant la haute finance et l’assurance en Afrique de l’Ouest',
     imageCaption: 'Corporate banking, risques prudentiels BCEAO/Bâle III et actuariat CIMA.',
     excerpt:
       'Maîtriser le pilotage des risques bancaires et assurantiels, les marchés de capitaux UMOA et le financement des grandes entreprises.',

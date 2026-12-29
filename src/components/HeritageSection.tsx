@@ -3,7 +3,6 @@ import { Award, BookOpen, Building2, GraduationCap, Landmark } from 'lucide-reac
 import {
   ACADEMIC_GOVERNANCE,
   FOUNDER_PROFILE,
-  HERITAGE_EPOCHS,
   HERITAGE_MILESTONES,
   HeritageEpochId,
 } from '../data/heritage';
@@ -12,15 +11,18 @@ import {
   countMilestonesByEpoch,
   filterHeritageMilestones,
 } from '../utils/heritageTimeline';
+import { HeritageScrollyTimeline } from './HeritageScrollyTimeline';
 
 interface HeritageSectionProps {
   sectionId?: string;
   reducedMotion: boolean;
+  showTimeline?: boolean;
 }
 
 export const HeritageSection: React.FC<HeritageSectionProps> = ({
   sectionId = 'histoire',
   reducedMotion,
+  showTimeline = true,
 }) => {
   const { ref, visible } = useRevealOnce<HTMLElement>(reducedMotion);
   const [selectedEpoch, setSelectedEpoch] = useState<HeritageEpochId>('toutes');
@@ -84,7 +86,7 @@ export const HeritageSection: React.FC<HeritageSectionProps> = ({
                   height={675}
                   loading="lazy"
                   decoding="async"
-                  className="w-full aspect-[16/9] object-cover"
+                  className="w-full aspect-[16/9] object-cover object-top"
                 />
                 <figcaption className="px-5 sm:px-6 py-2.5 text-[13px] text-[#4A524E] bg-[#FBF9F4] border-t border-[#14181A]/8">
                   {FOUNDER_PROFILE.photoCaption}
@@ -195,15 +197,30 @@ export const HeritageSection: React.FC<HeritageSectionProps> = ({
                 <span>{ACADEMIC_GOVERNANCE.kicker}</span>
               </div>
 
-              <h3 className="mt-2.5 font-display text-[28px] leading-[1.15] text-[#F6F3EC]">
-                {ACADEMIC_GOVERNANCE.director.name}
-              </h3>
-              <p className="mt-1 text-[15px] font-medium text-[#FFF2B8]">
-                {ACADEMIC_GOVERNANCE.director.title}
-              </p>
-              <p className="mt-1 text-[13px] text-[#F6F3EC]/80 tabular-nums">
-                {ACADEMIC_GOVERNANCE.director.appointed} · {ACADEMIC_GOVERNANCE.director.formerRole}
-              </p>
+              <div className="mt-3 flex items-start gap-4">
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-display text-[28px] leading-[1.15] text-[#F6F3EC]">
+                    {ACADEMIC_GOVERNANCE.director.name}
+                  </h3>
+                  <p className="mt-1 text-[15px] font-medium text-[#FFF2B8]">
+                    {ACADEMIC_GOVERNANCE.director.title}
+                  </p>
+                  <p className="mt-1 text-[13px] text-[#F6F3EC]/80 tabular-nums">
+                    {ACADEMIC_GOVERNANCE.director.appointed} · {ACADEMIC_GOVERNANCE.director.formerRole}
+                  </p>
+                </div>
+                <div className="w-24 sm:w-28 aspect-[4/3] shrink-0 rounded-sm overflow-hidden border border-[#F6F3EC]/25 bg-[#071D13]">
+                  <img
+                    src={ACADEMIC_GOVERNANCE.director.photoSrc}
+                    alt={ACADEMIC_GOVERNANCE.director.photoAlt}
+                    width={320}
+                    height={240}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </div>
 
               <p className="mt-4 pt-4 border-t border-[#F6F3EC]/15 text-[15px] leading-[1.6] text-[#F6F3EC]/90">
                 {ACADEMIC_GOVERNANCE.director.summary}
@@ -254,93 +271,16 @@ export const HeritageSection: React.FC<HeritageSectionProps> = ({
           </div>
         </div>
 
-        {/* Chronologie institutionnelle filtrable (1999–2026) */}
-        <div
-          className={`mt-12 pt-10 border-t border-[#14181A]/12 reveal-item ${
-            visible ? 'is-visible' : ''
-          }`}
-          style={{ transitionDelay: visible ? '140ms' : '0ms' }}
-        >
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
-            <div>
-              <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-[#00743A]">
-                Repères chronologiques (1999–2026)
-              </p>
-              <h3 className="mt-1.5 font-display text-[clamp(1.65rem,2.6vw,2.25rem)] leading-[1.15] text-[#14181A]">
-                Une trajectoire vérifiée sur près de trois décennies.
-              </h3>
-            </div>
-
-            <div
-              role="group"
-              aria-label="Filtrer la chronologie institutionnelle de HECM"
-              className="flex flex-wrap gap-2"
-            >
-              {HERITAGE_EPOCHS.map((epoch) => {
-                const isActive = selectedEpoch === epoch.id;
-                return (
-                  <button
-                    key={epoch.id}
-                    type="button"
-                    onClick={() => setSelectedEpoch(epoch.id)}
-                    aria-pressed={isActive}
-                    data-testid={`heritage-filter-${epoch.id}`}
-                    className={`btn-hecm inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-sm border text-[13.5px] font-medium cursor-pointer focus-ring-light ${
-                      isActive
-                        ? 'bg-[#0B2A1C] border-[#0B2A1C] text-[#F6F3EC]'
-                        : 'bg-white border-[#14181A]/18 text-[#14181A] hover:border-[#00743A] hover:text-[#00743A]'
-                    }`}
-                  >
-                    <span>{epoch.label}</span>
-                    <span
-                      className={`text-[12px] tabular-nums ${
-                        isActive ? 'text-[#F7D97E]' : 'text-[#4A524E]'
-                      }`}
-                    >
-                      ({epochCounts[epoch.id]})
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div
-            data-testid="heritage-timeline-grid"
-            className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
-          >
-            {visibleMilestones.map((item) => (
-              <article
-                key={item.id}
-                data-testid={`heritage-card-${item.id}`}
-                className="bg-white border border-[#14181A]/12 rounded-sm p-5 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#14181A]/8">
-                    <span className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#B5121B] tabular-nums">
-                      {item.dateLabel}
-                    </span>
-                    <span className="text-[12px] text-[#4A524E] text-right">
-                      {item.location}
-                    </span>
-                  </div>
-
-                  <h4 className="mt-3 font-display text-[20px] leading-[1.22] text-[#14181A]">
-                    {item.title}
-                  </h4>
-
-                  <p className="mt-2 text-[14px] leading-[1.55] text-[#4A524E]">
-                    {item.summary}
-                  </p>
-                </div>
-
-                <p className="mt-4 pt-3 border-t border-[#14181A]/10 text-[13px] font-medium text-[#00743A] tabular-nums">
-                  {item.highlight}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
+        {/* Chronologie institutionnelle filtrable en scrollytelling (1999–2026) */}
+        {showTimeline && (
+          <HeritageScrollyTimeline
+            milestones={visibleMilestones}
+            selectedEpoch={selectedEpoch}
+            onSelectEpoch={setSelectedEpoch}
+            epochCounts={epochCounts}
+            reducedMotion={reducedMotion}
+          />
+        )}
       </div>
     </section>
   );

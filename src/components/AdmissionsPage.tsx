@@ -192,8 +192,8 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
           <figure className="relative bg-[#0B2A1C] flex flex-col justify-between">
             <div className="aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[540px] w-full overflow-hidden">
               <img
-                src="/assets/passeport/etape-04-carriere.jpg"
-                alt="Remise officielle de distinctions académiques en toges vert et blanc HECM"
+                src="/assets/actualites/recrutement-enseignants-docteurs.jpg"
+                alt="Investiture officielle de deux directeurs de site en toges vert et blanc HECM"
                 width={1200}
                 height={900}
                 loading="eager"
@@ -203,7 +203,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
               />
             </div>
             <figcaption className="bg-[#F6F3EC] border-t border-[#14181A]/12 px-[4.4%] lg:px-8 py-3.5 text-[15px] leading-[1.45] text-[#4A524E]">
-              Remise officielle de distinctions académiques en toges vert et blanc HECM.
+              Investiture officielle de deux directeurs de site en toges vert et blanc HECM.
             </figcaption>
           </figure>
         </div>

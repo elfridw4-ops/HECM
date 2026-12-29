@@ -274,7 +274,7 @@ export const NEW_LICENCE_TERTIAIRES: FormationTrack[] = [
     campusesNote:
       'Dispensée sur les campus de Cotonou / Abomey-Calavi / Porto-Novo selon effectifs.',
     imageSrc: '/assets/formations/licence-ri.jpg',
-    altText: 'Architecture institutionnelle dédiée aux relations diplomatiques internationales',
+    altText: 'Assemblée plénière d’un sommet diplomatique de l’Union Africaine illustrant les relations internationales',
     imageCaption: 'Géopolitique contemporaine, organisations internationales et coopération économique.',
     excerpt:
       'Comprendre les enjeux géopolitiques, le droit international public et les mécanismes de la coopération et diplomatie économique.',
@@ -403,7 +403,7 @@ export const NEW_LICENCE_INDUSTRIELLES: FormationTrack[] = [
     campusesNote:
       'Dispensée sur les pôles techniques HECM équipés pour les sciences de l’ingénieur.',
     imageSrc: '/assets/formations/licence-genie-civil.jpg',
-    altText: 'Grue de chantier et charpente structurelle illustrant la Licence Génie Civil',
+    altText: 'Armatures métalliques, poteaux béton et fondations d’un chantier de bâtiment et génie civil',
     imageCaption: 'Conception de bâtiments, calcul de structures, matériaux et conduite de travaux BTP.',
     excerpt:
       'Concevoir, dimensionner et conduire la réalisation d’ouvrages de bâtiment et travaux publics dans le respect des normes de sécurité.',
@@ -972,7 +972,7 @@ export const NEW_MASTER_TRACKS: FormationTrack[] = [
     campusesNote:
       'Accessible en cours du soir et en e-learning sur l’ensemble des départements du Bénin.',
     imageSrc: '/assets/formations/master-gestion-collectivites-locales.jpg',
-    altText: 'Session de conseil municipal illustrant la gouvernance des collectivités territoriales',
+    altText: 'Entrée officielle de la Mairie de Porto-Novo au Bénin illustrant la gestion des collectivités locales',
     imageCaption: 'Direction administrative, finances locales et développement durable des territoires.',
     excerpt:
       'Assurer la direction stratégique et financière des communes, l’intercommunalité et le pilotage des investissements territoriaux.',

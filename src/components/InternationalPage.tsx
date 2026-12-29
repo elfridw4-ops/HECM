@@ -37,7 +37,7 @@ export const InternationalPage: React.FC<InternationalPageProps> = ({
           <figure className="hidden lg:block lg:mt-14">
             <div className="aspect-[4/3] w-full overflow-hidden rounded-sm border border-[#F6F3EC]/18 bg-[#0B2A1C]">
               <img
-                src="/assets/passeport/etape-02-pratique.jpg"
+                src="/assets/international/shandong-atelier.jpg"
                 alt="Séance pratique encadrée entre HECM et ses partenaires de l’Université Polytechnique de Shandong"
                 width={800}
                 height={600}

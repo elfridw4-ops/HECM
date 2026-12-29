@@ -52,11 +52,11 @@ export const FOUNDER_PROFILE = {
   name: 'Dr Bonaventure Aké Natondé',
   role: 'Promoteur de HECM — École Leader (fondée en 1999)',
   lead: 'Formé aux techniques quantitatives de gestion puis chef comptable dans l’industrie et enseignant-intendant avant de fonder HECM en 1999 avec environ 80 étudiants, il a structuré un réseau national de 10 campus accueillant aujourd’hui plus de 4 000 apprenants par an.',
-  photoSrc: '/assets/actualites/24eme-edition-soiree-hecm.jpg',
+  photoSrc: '/assets/heritage/ake-natonde.jpg',
   photoAlt:
-    'Cérémonie institutionnelle de la Soirée de l’Excellence de HECM — École Leader au Palais des Congrès',
+    'Portrait du Dr Bonaventure Aké Natondé, fondateur et promoteur de HECM — École Leader',
   photoCaption:
-    'Soirée de l’Excellence HECM : célébration annuelle des lauréats et des parcours académiques depuis 1999.',
+    'Dr Bonaventure Aké Natondé, fondateur et promoteur de HECM — École Leader depuis 1999.',
   academicPath: [
     {
       year: '1988',
@@ -117,6 +117,9 @@ export const ACADEMIC_GOVERNANCE = {
     title: 'Directeur Académique de HECM — École Leader',
     appointed: 'Nommé le 31 juillet 2026',
     formerRole: 'Ancien Recteur de l’Université d’Abomey-Calavi (2017–2021)',
+    photoSrc: '/assets/heritage/maxime-da-cruz.jpg',
+    photoAlt:
+      'Pr Maxime Da Cruz au pupitre officiel de HECM — École Leader lors de sa prise de fonction comme Directeur Académique',
     summary:
       'Son arrivée consolide le pilotage LMD, la structuration du Conseil scientifique et l’encadrement des nouvelles filières d’ingénierie et de gestion sur l’ensemble des dix campus.',
   },
@@ -211,10 +214,10 @@ export const HERITAGE_MILESTONES: readonly HeritageMilestone[] = [
     dateLabel: 'Oct. 2023',
     epoch: 'gouvernance',
     epochLabel: 'Gouvernance & CAMES',
-    title: 'Assermentation de docteurs directeurs des études',
+    title: 'Assermentation de docteurs directeurs de site',
     location: 'Kandi & Akpakpa',
     summary:
-      'Le 28 octobre 2023, à l’occasion de la 24e Soirée de l’Excellence, deux docteurs prêtent serment pour diriger les études sur les campus de Kandi et d’Akpakpa.',
+      'Le 28 octobre 2023, à l’occasion de la 24e Soirée de l’Excellence, deux docteurs prêtent serment comme directeurs de site sur les campus de Kandi et d’Akpakpa.',
     highlight: 'Pilotage décentralisé des campus',
   },
   {

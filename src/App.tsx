@@ -389,6 +389,7 @@ export default function App() {
             <HeritageSection
               sectionId="histoire"
               reducedMotion={reducedMotion}
+              showTimeline={false}
             />
 
             <VoicesSection
