@@ -199,6 +199,7 @@ export interface SiteContent {
     }>;
     legalLinks: Array<{ id: 'privacy' | 'legal'; label: string }>;
     copyright: string;
+    authorNote: string;
   };
   modals: {
     close: string;
@@ -1019,6 +1020,8 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         { id: 'legal', label: 'Mentions légales' },
       ],
       copyright: '© 1999–2026 HECM — École Leader. Tous droits réservés.',
+      authorNote:
+        'Note d’auteur — Ce site n’est pas le site officiel de HECM et n’aspire nullement à le devenir. Je m’appelle Horacio CHINKOUN, étudiant en SSI1 à Atrokpocodji, et ce projet est tout simplement la concrétisation d’un vieux caprice.',
     },
     modals: {
       close: 'Fermer',
@@ -1553,6 +1556,8 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         { id: 'legal', label: 'Legal notice' },
       ],
       copyright: '© 1999–2026 HECM — École Leader. All rights reserved.',
+      authorNote:
+        'Author’s note — This site is not the official HECM website and does not aspire to become it. I am Horacio CHINKOUN, an SSI1 student at the Atrokpocodji campus, and this project is simply the realization of a long-standing personal whim.',
     },
     modals: {
       close: 'Close',

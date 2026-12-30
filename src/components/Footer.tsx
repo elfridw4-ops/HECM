@@ -159,6 +159,36 @@ export const Footer: React.FC<FooterProps> = ({
           })}
         </div>
 
+        {/* Note personnelle de l’auteur (hors site officiel) */}
+        <div
+          data-testid="footer-author-note"
+          className="py-6 border-b border-[#F6F3EC]/14"
+        >
+          <p className="text-[14px] leading-[1.65] text-[#F6F3EC]/85 max-w-[82ch]">
+            {(() => {
+              const authorName = 'Horacio CHINKOUN';
+              const parts = content.authorNote.split(authorName);
+              if (parts.length !== 2) return content.authorNote;
+              return (
+                <>
+                  {parts[0]}
+                  <a
+                    href="https://horaciochinkoun.site"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid="footer-author-link"
+                    title="Visiter horaciochinkoun.site"
+                    className="font-medium text-[#F7D97E] hover:text-[#F6F3EC] underline underline-offset-4 decoration-[#F7D97E]/60 hover:decoration-[#F6F3EC] transition-colors focus-ring-dark"
+                  >
+                    {authorName}
+                  </a>
+                  {parts[1]}
+                </>
+              );
+            })()}
+          </p>
+        </div>
+
         {/* Barre inférieure : droits d’auteur à gauche, liens légaux à droite */}
         <div className="pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[14px] text-[#F6F3EC]/75">
           <p>{content.copyright}</p>
