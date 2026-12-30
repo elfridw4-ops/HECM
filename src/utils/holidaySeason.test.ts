@@ -8,14 +8,15 @@ import {
   saveHolidayPreferences,
 } from './holidaySeason';
 
-test('isHolidaySeasonActive activates only between Dec 10 and Jan 10', () => {
+test('isHolidaySeasonActive stays active Dec 10 to Jan 3 and disables automatically on Jan 4', () => {
   assert.equal(isHolidaySeasonActive(new Date(2026, 11, 9)), false);
   assert.equal(isHolidaySeasonActive(new Date(2026, 11, 10)), true);
   assert.equal(isHolidaySeasonActive(new Date(2026, 11, 25)), true);
   assert.equal(isHolidaySeasonActive(new Date(2026, 11, 31)), true);
   assert.equal(isHolidaySeasonActive(new Date(2027, 0, 1)), true);
-  assert.equal(isHolidaySeasonActive(new Date(2027, 0, 10)), true);
-  assert.equal(isHolidaySeasonActive(new Date(2027, 0, 11)), false);
+  assert.equal(isHolidaySeasonActive(new Date(2027, 0, 3, 23, 59, 59)), true);
+  assert.equal(isHolidaySeasonActive(new Date(2027, 0, 4, 0, 0, 0)), false);
+  assert.equal(isHolidaySeasonActive(new Date(2027, 0, 10)), false);
   assert.equal(isHolidaySeasonActive(new Date(2026, 6, 15)), false);
 });
 

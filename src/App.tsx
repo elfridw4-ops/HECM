@@ -48,12 +48,34 @@ export default function App() {
   );
   const [confettiBurstKey, setConfettiBurstKey] = useState(0);
   const [wishesCardOpen, setWishesCardOpen] = useState(false);
+  const [currentDate, setCurrentDate] = useState<Date>(() => new Date());
 
   const content = SITE_CONTENT[locale];
-  const holidaySeasonActive = isHolidaySeasonActive();
-  const holidayCopy = getHolidayCopy();
+  const holidaySeasonActive = isHolidaySeasonActive(currentDate);
+  const holidayCopy = getHolidayCopy(currentDate);
   const holidayAnimationsActive =
     holidaySeasonActive && holidayPrefs.animationsEnabled && !reducedMotion;
+
+  // Vérifie périodiquement la date pour désactiver automatiquement l’ambiance dès le 4 janvier
+  useEffect(() => {
+    const syncDate = () => setCurrentDate(new Date());
+    const intervalId = window.setInterval(syncDate, 60_000);
+    const onVisibilityChange = () => {
+      if (!document.hidden) syncDate();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, []);
+
+  // Ferme automatiquement la carte de vœux hors période festive
+  useEffect(() => {
+    if (!holidaySeasonActive && wishesCardOpen) {
+      setWishesCardOpen(false);
+    }
+  }, [holidaySeasonActive, wishesCardOpen]);
 
   // Respecte dynamiquement la préférence système de réduction des animations
   useEffect(() => {
@@ -487,7 +509,7 @@ export default function App() {
       />
 
       <HolidayWishesModal
-        open={wishesCardOpen}
+        open={holidaySeasonActive && wishesCardOpen}
         copy={holidayCopy}
         reducedMotion={reducedMotion}
         onClose={() => setWishesCardOpen(false)}
@@ -496,7 +518,7 @@ export default function App() {
       />
 
       <HolidayConfettiCanvas
-        burstKey={confettiBurstKey}
+        burstKey={holidaySeasonActive ? confettiBurstKey : 0}
         reducedMotion={reducedMotion}
       />
 
