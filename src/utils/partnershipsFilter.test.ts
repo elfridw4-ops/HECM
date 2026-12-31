@@ -58,18 +58,28 @@ test('getPartnerSectors and filterPartnersBySector work accurately', () => {
 
 test('official logos collection includes verified institutional and corporate partners', () => {
   const withLogos = getPartnersWithOfficialLogo(PARTNER_RECORDS);
-  assert.ok(withLogos.length >= 9);
+  assert.ok(withLogos.length >= 19);
   const logoIds = new Set(withLogos.map((p) => p.id));
   for (const expectedId of [
+    'shandong-polytechnic',
     'esdes-lyon',
     'college-ellis',
     'ccib-benin',
     'anpe-benin',
     'icdl-international',
-    'bookconekt-group',
-    'agoualand',
-    'benin-web-tv',
     'speak-up-africa',
+    'orabank',
+    'esa-recrutement',
+    'savoir-plus-conseils',
+    'cabinet-ese',
+    'bookconekt-group',
+    'benin-web-tv',
+    'citech-groupe',
+    'evenement-precis',
+    'ete-sa-fifa',
+    'clinique-fenou',
+    'hopital-saint-jean',
+    'agoualand',
   ]) {
     assert.ok(logoIds.has(expectedId), `Expected official logo for ${expectedId}`);
   }

@@ -51,6 +51,8 @@ export const PARTNER_RECORDS: readonly PartnerRecord[] = [
     summary:
       'Mobilité internationale 1‑2‑1 : 1re année à HECM (fondamentaux, chinois, anglais) suivie de 2 ans en robotique et informatique en Chine. Première cohorte de 6 étudiants partie fin août 2026.',
     monogram: 'SPU',
+    logoSrc: '/assets/partners/shandong-polytechnic.png',
+    logoSurface: 'dark',
     featured: true,
   },
   {
@@ -153,6 +155,8 @@ export const PARTNER_RECORDS: readonly PartnerRecord[] = [
     summary:
       'Partenariat bancaire et financier conclu pour l’accueil de stagiaires des filières Finance, Comptabilité, Audit et Banque-Assurance.',
     monogram: 'ORA',
+    logoSrc: '/assets/partners/orabank.jpg',
+    logoSurface: 'light',
     featured: true,
   },
   {
@@ -164,6 +168,8 @@ export const PARTNER_RECORDS: readonly PartnerRecord[] = [
     summary:
       'Cabinet de ressources humaines et d’intérim associé à la préparation à l’entretien et à la mise en relation avec les recruteurs.',
     monogram: 'ESA',
+    logoSrc: '/assets/partners/esa-recrutement.svg',
+    logoSurface: 'light',
   },
   {
     id: 'cabinet-ascenciel',
@@ -184,6 +190,8 @@ export const PARTNER_RECORDS: readonly PartnerRecord[] = [
     summary:
       'Cabinet d’expertise et de conseil intégré à la vague de conventions école-entreprise d’octobre 2024.',
     monogram: 'SPC',
+    logoSrc: '/assets/partners/savoir-plus-conseils.png',
+    logoSurface: 'dark',
   },
   {
     id: 'mehd-consulting',
@@ -214,6 +222,8 @@ export const PARTNER_RECORDS: readonly PartnerRecord[] = [
     summary:
       'Partenaire d’orientation et d’accompagnement pour la mobilité étudiante internationale.',
     monogram: 'ESE',
+    logoSrc: '/assets/partners/cabinet-ese.svg',
+    logoSurface: 'dark',
   },
 
   // Numérique & Médias
@@ -262,6 +272,8 @@ export const PARTNER_RECORDS: readonly PartnerRecord[] = [
     summary:
       'Entreprise technologique et de services partenaire sur les parcours informatiques, réseaux et systèmes d’information.',
     monogram: 'CIT',
+    logoSrc: '/assets/partners/citech-groupe.png',
+    logoSurface: 'light',
   },
   {
     id: 'evenement-precis',
@@ -272,6 +284,8 @@ export const PARTNER_RECORDS: readonly PartnerRecord[] = [
     summary:
       'Quotidien national partenaire offrant des terrains d’immersion aux promotions de Journalisme et Communication.',
     monogram: 'EP',
+    logoSrc: '/assets/partners/evenement-precis.jpg',
+    logoSurface: 'light',
   },
 
   // Santé & Agroalimentaire
@@ -284,6 +298,8 @@ export const PARTNER_RECORDS: readonly PartnerRecord[] = [
     summary:
       'Industrie agroalimentaire certifiée ISO 22000:2018 ouvrant régulièrement des places de stage pratiques aux étudiants de Licence et Master HECM.',
     monogram: 'ETE',
+    logoSrc: '/assets/partners/ete-sa-fifa.png',
+    logoSurface: 'light',
     featured: true,
   },
   {
@@ -305,6 +321,8 @@ export const PARTNER_RECORDS: readonly PartnerRecord[] = [
     summary:
       'Établissement de santé partenaire accueillant des stagiaires en Analyses Biomédicales et gestion hospitalière.',
     monogram: 'FEN',
+    logoSrc: '/assets/partners/clinique-fenou.jpg',
+    logoSurface: 'light',
   },
   {
     id: 'hopital-zone-calavi',
@@ -345,6 +363,8 @@ export const PARTNER_RECORDS: readonly PartnerRecord[] = [
     summary:
       'Structure de santé partenaire pour l’accueil des stagiaires de HECM.',
     monogram: 'HSJ',
+    logoSrc: '/assets/partners/hopital-saint-jean.png',
+    logoSurface: 'light',
   },
 
   // Hôtellerie & Tourisme

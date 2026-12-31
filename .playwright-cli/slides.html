@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>HECM Presentation Slides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1920px;
+      background: #0B2A1C;
+      font-family: 'IBM Plex Sans', 'Noto Sans', system-ui, sans-serif;
+      color: #14181A;
+    }
+    .serif { font-family: 'EB Garamond', 'DejaVu Serif', Georgia, serif; }
+    .slide {
+      width: 1920px;
+      height: 1080px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ---------- INTRO & OUTRO DARK EDITORIAL ---------- */
+    .dark-slide {
+      background: #0B2A1C;
+      color: #F6F3EC;
+      padding: 76px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-image:
+        radial-gradient(circle at 88% 14%, rgba(0, 165, 79, 0.22), transparent 44%),
+        radial-gradient(circle at 10% 90%, rgba(247, 217, 126, 0.10), transparent 40%);
+    }
+    .top-rule {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(246, 243, 236, 0.18);
+    }
+    .kicker {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #F7D97E;
+    }
+    .badge-right {
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      color: rgba(246, 243, 236, 0.78);
+    }
+    .hero-title {
+      font-size: 86px;
+      line-height: 1.06;
+      font-weight: 600;
+      color: #F6F3EC;
+      max-width: 1480px;
+      margin-top: 24px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: #F7D97E;
+    }
+    .hero-sub {
+      margin-top: 26px;
+      font-size: 28px;
+      line-height: 1.45;
+      color: rgba(246, 243, 236, 0.85);
+      max-width: 1380px;
+    }
+    .intro-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      margin-top: 24px;
+    }
+    .intro-card {
+      background: rgba(246, 243, 236, 0.06);
+      border: 1px solid rgba(246, 243, 236, 0.18);
+      border-radius: 6px;
+      padding: 34px 38px;
+    }
+    .intro-card.ours {
+      border-color: rgba(247, 217, 126, 0.55);
+      background: rgba(0, 116, 58, 0.24);
+    }
+    .card-label {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F7D97E;
+      margin-bottom: 12px;
+    }
+    .intro-card:first-child .card-label {
+      color: #FF8D93;
+    }
+    .card-h {
+      font-size: 34px;
+      font-weight: 600;
+      color: #F6F3EC;
+      margin-bottom: 14px;
+    }
+    .card-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 20px;
+      line-height: 1.4;
+      color: rgba(246, 243, 236, 0.88);
+    }
+    .card-list li::before {
+      content: "— ";
+      color: #F7D97E;
+      font-weight: 700;
+    }
+
+    /* ---------- SPLIT-SCREEN IVORY TEMPLATE ---------- */
+    .split-slide {
+      background: #F6F3EC;
+      color: #14181A;
+      padding: 26px 36px 24px 36px;
+    }
+    .split-header {
+      height: 82px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(20, 24, 26, 0.14);
+    }
+    .split-eyebrow {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #00743A;
+      margin-bottom: 4px;
+    }
+    .split-title {
+      font-size: 40px;
+      line-height: 1.1;
+      color: #0B2A1C;
+      font-weight: 600;
+    }
+    .split-meta {
+      font-size: 18px;
+      color: #4A524E;
+      font-weight: 500;
+    }
+    .panel-labels {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 912px 912px;
+      gap: 24px;
+      align-items: center;
+    }
+    .panel-tag {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .panel-tag.official {
+      background: #FFFFFF;
+      border: 1px solid rgba(181, 18, 27, 0.35);
+      color: #B5121B;
+    }
+    .panel-tag.ours {
+      background: #0B2A1C;
+      border: 1px solid #0B2A1C;
+      color: #F7D97E;
+    }
+    .panel-tag span.url {
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0.01em;
+      opacity: 0.85;
+      font-size: 15px;
+    }
+    .panel-slots {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 912px 912px;
+      gap: 24px;
+    }
+    .slot-box {
+      width: 912px;
+      height: 732px;
+      border: 2px solid rgba(20, 24, 26, 0.16);
+      border-radius: 4px;
+      background: #E8E3D8;
+    }
+    .slot-box.ours {
+      border-color: #00743A;
+    }
+    .split-footer {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 912px 912px;
+      gap: 24px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(20, 24, 26, 0.14);
+    }
+    .foot-note {
+      font-size: 19px;
+      line-height: 1.4;
+      color: #2B332F;
+    }
+    .foot-note strong.off { color: #B5121B; }
+    .foot-note strong.ours { color: #00743A; }
+
+    /* ---------- SPOTLIGHT DARK STUDIO ---------- */
+    .spot-slide {
+      background: #0B2A1C;
+      color: #F6F3EC;
+      padding: 26px 192px;
+    }
+    .spot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(246, 243, 236, 0.18);
+    }
+    .spot-kicker {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F7D97E;
+    }
+    .spot-title {
+      font-size: 36px;
+      color: #F6F3EC;
+      margin-top: 4px;
+    }
+    .spot-frame {
+      margin-top: 14px;
+      width: 1536px;
+      height: 864px;
+      border: 2px solid rgba(247, 217, 126, 0.55);
+      border-radius: 6px;
+      background: #061A11;
+    }
+    .spot-caption {
+      margin-top: 14px;
+      font-size: 20px;
+      color: rgba(246, 243, 236, 0.90);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .spot-caption strong { color: #F7D97E; }
+
+    /* ---------- OUTRO MATRIX ---------- */
+    .matrix {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+    .matrix th {
+      text-align: left;
+      padding: 16px 22px;
+      font-size: 16px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-bottom: 2px solid rgba(247, 217, 126, 0.45);
+      color: #F7D97E;
+    }
+    .matrix td {
+      padding: 18px 22px;
+      font-size: 21px;
+      line-height: 1.38;
+      border-bottom: 1px solid rgba(246, 243, 236, 0.14);
+      vertical-align: top;
+    }
+    .matrix td.crit {
+      font-weight: 700;
+      color: #FFFFFF;
+      width: 22%;
+    }
+    .matrix td.off {
+      color: rgba(246, 243, 236, 0.80);
+      width: 37%;
+    }
+    .matrix td.ours {
+      color: #F6F3EC;
+      background: rgba(0, 116, 58, 0.18);
+      width: 41%;
+    }
+    .outro-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 22px;
+      border-top: 1px solid rgba(246, 243, 236, 0.20);
+      font-size: 21px;
+      color: rgba(246, 243, 236, 0.90);
+    }
+    .outro-bar .gold {
+      color: #F7D97E;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 0: INTRO -->
+  <section id="slide_intro" class="slide dark-slide">
+    <div class="top-rule">
+      <span class="kicker">Présentation &amp; Comparaison · HECM — École Leader</span>
+      <span class="badge-right">Projet étudiant · Horacio CHINKOUN (SSI1 · Atrokpocodji)</span>
+    </div>
+
+    <div>
+      <h1 class="hero-title serif">Deux visions numériques pour<br /><em>HECM — École Leader</em></h1>
+      <p class="hero-sub">
+        Mise en perspective du site institutionnel officiel (<strong>hecm-afrique.net</strong>) et de cette refonte éditoriale imaginée par un étudiant de l’école.
+      </p>
+    </div>
+
+    <div class="intro-cards">
+      <div class="intro-card">
+        <div class="card-label">Site officiel · Référence en ligne</div>
+        <div class="card-h serif">hecm-afrique.net</div>
+        <ul class="card-list">
+          <li>Portail multi-pages PHP classique, clair et direct</li>
+          <li>Charte institutionnelle vert, rouge et blanc</li>
+          <li>Aperçu Licence / Master et fiches campus Google Maps</li>
+          <li>Liens rapides vers Webmail et inscription officielle</li>
+        </ul>
+      </div>
+      <div class="intro-card ours">
+        <div class="card-label">Projet étudiant · Caprice concrétisé</div>
+        <div class="card-h serif">Maquette éditoriale HECM</div>
+        <ul class="card-list">
+          <li>Application React / TypeScript (bilingue FR / EN)</li>
+          <li>Répertoire interactif de 42 filières + pages détaillées</li>
+          <li>Carte SVG des 10 campus &amp; scrollytelling 1999–2026</li>
+          <li>Barème 2026–2027 détaillé et note d’auteur transparente</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 1: ACCUEIL -->
+  <section id="slide_split_1" class="slide split-slide">
+    <header class="split-header">
+      <div>
+        <div class="split-eyebrow">Comparaison 01 · Page d’accueil</div>
+        <h2 class="split-title serif">Identité visuelle, architecture et récit d’entrée</h2>
+      </div>
+      <div class="split-meta">1999–2026 · 10 campus · 50 000+ apprenants</div>
+    </header>
+    <div class="panel-labels">
+      <div class="panel-tag official"><span>Site officiel</span><span class="url">hecm-afrique.net</span></div>
+      <div class="panel-tag ours"><span>Projet étudiant</span><span class="url">Horacio CHINKOUN · SSI1 Atrokpocodji</span></div>
+    </div>
+    <div class="panel-slots">
+      <div class="slot-box"></div>
+      <div class="slot-box ours"></div>
+    </div>
+    <footer class="split-footer">
+      <p class="foot-note"><strong class="off">Officiel :</strong> bannière dorée compacte, 4 indicateurs clés, cartes d’accès rapide et flux YouTube / Actualités.</p>
+      <p class="foot-note"><strong class="ours">Projet :</strong> architecture vitrée réelle en plein écran, Passeport HECM en 4 étapes, carte interactive et gouvernance.</p>
+    </footer>
+  </section>
+
+  <!-- SLIDE 2: FORMATIONS -->
+  <section id="slide_split_2" class="slide split-slide">
+    <header class="split-header">
+      <div>
+        <div class="split-eyebrow">Comparaison 02 · Offre de formation</div>
+        <h2 class="split-title serif">De l’aperçu synthétique au catalogue interactif</h2>
+      </div>
+      <div class="split-meta">25 Licences · 15 Masters · Mobilité 1‑2‑1 Chine &amp; E-learning</div>
+    </header>
+    <div class="panel-labels">
+      <div class="panel-tag official"><span>Site officiel</span><span class="url">hecm-afrique.net/formations.php</span></div>
+      <div class="panel-tag ours"><span>Projet étudiant</span><span class="url">/formations · Filtrage en direct</span></div>
+    </div>
+    <div class="panel-slots">
+      <div class="slot-box"></div>
+      <div class="slot-box ours"></div>
+    </div>
+    <footer class="split-footer">
+      <p class="foot-note"><strong class="off">Officiel :</strong> deux grandes cartes (Licence 3 ans / Master 2 ans) offrant un accès direct à l’action « Postuler ».</p>
+      <p class="foot-note"><strong class="ours">Projet :</strong> moteur de recherche instantané, filtres par cycle et domaine, et 42 fiches détaillées avec frais officiels.</p>
+    </footer>
+  </section>
+
+  <!-- SLIDE 3: CAMPUS & HISTOIRE -->
+  <section id="slide_split_3" class="slide split-slide">
+    <header class="split-header">
+      <div>
+        <div class="split-eyebrow">Comparaison 03 · Campus &amp; Parcours 1999–2026</div>
+        <h2 class="split-title serif">Implantation territoriale et scrollytelling chronologique</h2>
+      </div>
+      <div class="split-meta">De Cotonou à Kandi &amp; Azovè · Trajectoire 1999–2026</div>
+    </header>
+    <div class="panel-labels">
+      <div class="panel-tag official"><span>Site officiel</span><span class="url">hecm-afrique.net/campus.php</span></div>
+      <div class="panel-tag ours"><span>Projet étudiant</span><span class="url">/campus · Carte Bénin &amp; Courbe en S</span></div>
+    </div>
+    <div class="panel-slots">
+      <div class="slot-box"></div>
+      <div class="slot-box ours"></div>
+    </div>
+    <footer class="split-footer">
+      <p class="foot-note"><strong class="off">Officiel :</strong> grille des 10 implantations avec façades des bâtiments et cartes Google Maps intégrées.</p>
+      <p class="foot-note"><strong class="ours">Projet :</strong> carte vectorielle du Bénin interactive et frise serpentin animée en S retraçant 1999–2026 au fil du scroll.</p>
+    </footer>
+  </section>
+
+  <!-- SLIDE 4A: SPOTLIGHT ADMISSIONS -->
+  <section id="slide_spot_admissions" class="slide spot-slide">
+    <header class="spot-head">
+      <div>
+        <div class="spot-kicker">Focus Projet 04 · Admissions &amp; Transparence</div>
+        <h2 class="spot-title serif">Scolarité détaillée par tranches (2026–2027) et pré-inscription en ligne</h2>
+      </div>
+      <div class="badge-right">Barème L1/L2/L3 &amp; M1/M2 · F CFA</div>
+    </header>
+    <div class="spot-frame"></div>
+    <div class="spot-caption">
+      <span>Consultation fluide des tarifs officiels par filière (tertiaire / industrielle) et formulaire d’orientation directe.</span>
+      <strong>horaciochinkoun.site</strong>
+    </div>
+  </section>
+
+  <!-- SLIDE 4B: SPOTLIGHT FOOTER AUTHOR NOTE -->
+  <section id="slide_spot_footer" class="slide spot-slide">
+    <header class="spot-head">
+      <div>
+        <div class="spot-kicker">Focus Projet 05 · Transparence &amp; Signature</div>
+        <h2 class="spot-title serif">Une démarche étudiante assumée en pied de page</h2>
+      </div>
+      <div class="badge-right">Horacio CHINKOUN · SSI1 Atrokpocodji</div>
+    </header>
+    <div class="spot-frame"></div>
+    <div class="spot-caption">
+      <span>Mention claire précisant que le site n’est pas officiel, avec lien direct vers le portfolio de <strong>Horacio CHINKOUN</strong>.</span>
+      <strong>https://horaciochinkoun.site</strong>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: OUTRO SUMMARY -->
+  <section id="slide_outro" class="slide dark-slide">
+    <div class="top-rule">
+      <span class="kicker">Synthèse comparative</span>
+      <span class="badge-right">hecm-afrique.net vs. Projet Horacio CHINKOUN</span>
+    </div>
+
+    <div>
+      <h2 class="hero-title serif" style="font-size: 64px; margin-top: 8px;">En résumé : <em>complémentarité</em> et regard neuf</h2>
+
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Critère</th>
+            <th>Site officiel (hecm-afrique.net)</th>
+            <th>Projet d’Horacio CHINKOUN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit">Direction artistique</td>
+            <td class="off">Multi-pages PHP fonctionnel, code couleur vert/rouge institutionnel.</td>
+            <td class="ours">Design éditorial forêt &amp; ivoire, typographie serif, animations festives auto-désactivées le 4 janvier.</td>
+          </tr>
+          <tr>
+            <td class="crit">Formations</td>
+            <td class="off">Vue synthétique en 2 cartes (Licence &amp; Master) avec accès direct.</td>
+            <td class="ours">Répertoire de 42 parcours (25 Licences, 15 Masters, Chine 1-2-1) filtrable par cycle, domaine et mot-clé.</td>
+          </tr>
+          <tr>
+            <td class="crit">Campus &amp; Histoire</td>
+            <td class="off">Grille des 10 sites avec photos réelles et cartes Google Maps intégrées.</td>
+            <td class="ours">Carte SVG interactive du Bénin + scrollytelling serpentin en S sur la trajectoire 1999–2026.</td>
+          </tr>
+          <tr>
+            <td class="crit">Admissions</td>
+            <td class="off">Présentation concise des pièces et renvoi vers le portail d’inscription.</td>
+            <td class="ours">Calendrier officiel 2026–2027, barème complet des tranches et formulaire rapide de pré-inscription.</td>
+          </tr>
+          <tr>
+            <td class="crit">Statut</td>
+            <td class="off">Canal officiel de référence de la Direction Générale HECM.</td>
+            <td class="ours">Initiative personnelle de l’étudiant Horacio CHINKOUN (SSI1 · Atrokpocodji) — sans vocation officielle.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="outro-bar">
+      <span>Réalisé par <span class="gold">Horacio CHINKOUN</span> · Étudiant en SSI1 à Atrokpocodji</span>
+      <span class="gold">horaciochinkoun.site</span>
+    </div>
+  </section>
+
+</body>
+</html>
